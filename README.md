@@ -122,9 +122,9 @@ MySQL local (Docker, puerto **3307**) también va en ese `.env`. La plantilla es
 MYSQL_ROOT_PASSWORD=
 MYSQL_HOST=127.0.0.1
 MYSQL_PORT=3307
-MYSQL_USER=jquery_user
+MYSQL_USER=framework_spa_user
 MYSQL_PASSWORD=
-MYSQL_DATABASE=jquery_mis_plugins_spa
+MYSQL_DATABASE=framework_spa_with_jquery_and_vanilla
 ```
 
 Producción usa otro archivo, `.env.production`. La plantilla versionada es `.env.production.example`: mismas claves `MYSQL_*`, más `API_HOST` y `API_PORT` (`3300`), con el MySQL del VPS en el **3306**, no el 3307 de Docker. `deploy.sh` copia ese archivo al VPS con el nombre `.env`, al web root de PHP y a `/opt/jquery-and-vanilla-node-api/.env`. El `jquery-node` legado del sitio v5 conserva su propio `.env` en `/opt/jquery-node-api/.env`.
@@ -346,13 +346,13 @@ Hay dos MySQL distintos:
 
 | | Local | VPS |
 |---|---|---|
-| Proceso | Contenedor `jquery-mis-plugins-spa-mysql` (`docker compose up -d`) | El MySQL del sistema, el mismo del curso EscuelaIT |
+| Proceso | Contenedor `framework-spa-with-jquery-and-vanilla-mysql` (`docker compose up -d`) | El MySQL del sistema del VPS (el mismo servidor del curso EscuelaIT) |
 | Puerto | **3307** | **3306** |
-| Base | `jquery_mis_plugins_spa` | `jquery_mis_plugins_spa` |
-| Usuario | `jquery_user` | `jquery_user` (el mismo usuario del curso; la base es otra) |
+| Base | `framework_spa_with_jquery_and_vanilla` | `framework_spa_with_jquery_and_vanilla` |
+| Usuario | `framework_spa_user` | `framework_spa_user` (propio de este demo) |
 | Credenciales | `.env` | `.env.production`, subido como `.env` |
 
-La base del curso, `jquery_escuelait_classicmodels`, no se usa aquí. En el VPS la tabla `stacks` se crea en `jquery_mis_plugins_spa` con el SQL de `docker/mysql/init/01-stacks.sql`, más el `CREATE DATABASE` y el `GRANT SELECT` para `jquery_user` en `localhost` y `127.0.0.1`.
+La base del curso, `jquery_escuelait_classicmodels`, no se usa aquí. En local, el entrypoint de Docker crea la base y el usuario con `MYSQL_DATABASE`, `MYSQL_USER` y `MYSQL_PASSWORD`, y el seed de `docker/mysql/init/01-stacks.sql` crea `stacks` con siete filas. En el VPS, `infra/provision/provision-mysql-database.sh` crea la base, el usuario con `SELECT` en `localhost` y `127.0.0.1`, y aplica el mismo seed. La base y el usuario legacy `jquery_mis_plugins_spa` / `jquery_user` no se tocan.
 
 `src/services/load-env.php` busca el `.env` subiendo carpetas desde el PHP. En el sitio publicado lo encuentra junto al `index.html`.
 

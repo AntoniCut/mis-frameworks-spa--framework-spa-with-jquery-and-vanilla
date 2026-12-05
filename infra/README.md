@@ -7,7 +7,7 @@ infra/
 ├── nginx/       Site file del dominio + fragmentos: estáticos de v5 y {SITE_BASE}/api Node
 ├── php-fpm/     Notas operativas (dueño/permisos del .env)
 ├── systemd/     Units jquery-and-vanilla-node.service (nuevo) y jquery-node.service (legado)
-└── provision/   Node 24, directorio /opt y enable de la unit
+└── provision/   Node 24, directorio /opt, enable de la unit y base MySQL del demo
 ```
 
 ## Las zonas
@@ -50,6 +50,7 @@ infra/
 1. Como root, con esta carpeta presente: `bash infra/provision/provision-jquery-and-vanilla-node-api.sh`.
 2. Copiar `nginx/mis-frameworks-spa.antonydev.tech-api.conf` a `/etc/nginx/snippets/`. Actualizar el site file con `nginx/mis-frameworks-spa.antonydev.tech.conf`. `nginx -t` y recargar.
 3. `./deploy.sh` arma el artefacto del API con `pnpm deploy`, lo sube a `/opt/jquery-and-vanilla-node-api`, sube el `.env.production` y hace `systemctl restart jquery-and-vanilla-node`. El VPS no instala dependencias.
-4. Verificar `curl -s http://127.0.0.1:3300/health` y `{SITE_BASE}/api/health`.
+4. Provisión de MySQL: copiar `infra/provision/provision-mysql-database.sh` y `docker/mysql/init/01-stacks.sql` al VPS y ejecutar el script con el `.env` del web root. Crea la base `framework_spa_with_jquery_and_vanilla`, el usuario `framework_spa_user` con `SELECT` en `localhost` y `127.0.0.1`, y aplica el seed de `stacks`. No toca `jquery_mis_plugins_spa` ni `jquery_user`.
+5. Verificar `curl -s http://127.0.0.1:3300/health`, los endpoints de MySQL y `{SITE_BASE}/api/health`.
 
-El provision no instala ni reemplaza el motor de base de datos.
+El provision no instala ni reemplaza el motor de base de datos; solo crea la base y el usuario del demo.

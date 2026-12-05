@@ -129,8 +129,8 @@
         mysqli_report(MYSQLI_REPORT_OFF);
 
         $host = mysql_query_env(['MYSQL_HOST', 'DB_HOST'], '127.0.0.1');
-        $user = mysql_query_env(['MYSQL_USER', 'DB_USER'], 'jquery_user');
-        $db = mysql_query_env(['MYSQL_DATABASE', 'DB_NAME'], 'jquery_mis_plugins_spa');
+        $user = mysql_query_env(['MYSQL_USER', 'DB_USER'], 'framework_spa_user');
+        $db = mysql_query_env(['MYSQL_DATABASE', 'DB_NAME'], 'framework_spa_with_jquery_and_vanilla');
         $port = (int) mysql_query_env(['MYSQL_PORT', 'DB_PORT'], '3307');
         $pass = env_get('MYSQL_PASSWORD');
 

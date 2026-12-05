@@ -47,13 +47,13 @@ const getPool = () => {
         port: Number(process.env.MYSQL_PORT || 3307),
 
         /** - `usuario de la aplicación` */
-        user: process.env.MYSQL_USER || 'jquery_user',
+        user: process.env.MYSQL_USER || 'framework_spa_user',
 
         /** - `contraseña leída de .env` */
         password: process.env.MYSQL_PASSWORD || '',
 
         /** - `base creada en el primer arranque` */
-        database: process.env.MYSQL_DATABASE || 'jquery_mis_plugins_spa',
+        database: process.env.MYSQL_DATABASE || 'framework_spa_with_jquery_and_vanilla',
 
         /** - `esperar si el pool está ocupado` */
         waitForConnections: true,
