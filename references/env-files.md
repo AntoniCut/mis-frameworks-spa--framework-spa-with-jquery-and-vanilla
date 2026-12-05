@@ -18,6 +18,16 @@ Hay dos ejes que conviene separar:
 
 Los `.example` no se cargan en runtime. Solo documentan las variables y muestran placeholders. Los archivos reales sí se cargan y nunca se commitean.
 
+## Base de datos del proyecto
+
+Este demo usa su propia base y su propio usuario:
+
+- Base: `framework_spa_with_jquery_and_vanilla`.
+- Usuario: `framework_spa_user`.
+- Local: el contenedor `framework-spa-with-jquery-and-vanilla-mysql` la crea desde `.env` en el primer arranque del volumen.
+- VPS: `infra/provision/provision-mysql-database.sh` la crea y aplica el seed de `stacks` después de `deploy.sh`.
+- La base y el usuario legacy `jquery_mis_plugins_spa` / `jquery_user` no se modifican.
+
 ## Los archivos
 
 | Archivo | ¿Versionado? | Qué contiene | Quién lo lee |
@@ -83,7 +93,7 @@ Los `.example` no se cargan en runtime. Solo documentan las variables y muestran
 | `CHOKIDAR_*` | `.env` raíz | Watch de BrowserSync |
 | `MYSQL_ROOT_PASSWORD` | `.env` raíz | Solo para el contenedor MySQL local |
 | `API_HOST`, `API_PORT` | `.env.production` y `api/.env` | Escucha del proceso Node; si falta `API_PORT`, usa `3300` |
-| `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE` | `.env` raíz y `.env.production` | PHP y Node; local en `3307`, VPS en `3306` |
+| `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE` | `.env` raíz y `.env.production` | PHP y Node; base `framework_spa_with_jquery_and_vanilla`, usuario `framework_spa_user`, local en `3307`, VPS en `3306` |
 
 `SITE_BASE`, `SPA_ENGINE`, los puertos del dev server y `CHOKIDAR_*` no van en `.env.production`: el build ya viaja hecho al VPS.
 

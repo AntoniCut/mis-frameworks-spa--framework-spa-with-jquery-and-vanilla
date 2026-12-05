@@ -19,8 +19,8 @@ configuración de pool: es la checklist que evita el fallo clásico de
 
 - `MYSQL_HOST` / `DB_HOST` (default `127.0.0.1`)
 - `MYSQL_PORT` / `DB_PORT` (default `3307`)
-- `MYSQL_USER` / `DB_USER` (default `jquery_user`)
-- `MYSQL_DATABASE` / `DB_NAME` (default `jquery_mis_plugins_spa`)
+- `MYSQL_USER` / `DB_USER` (default `framework_spa_user`)
+- `MYSQL_DATABASE` / `DB_NAME` (default `framework_spa_with_jquery_and_vanilla`)
 - `MYSQL_PASSWORD` / `DB_PASS`
 
 En producción esas variables viven en el `.env` del directorio del sitio

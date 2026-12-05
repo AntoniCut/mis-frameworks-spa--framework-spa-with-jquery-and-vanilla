@@ -1,4 +1,4 @@
--- base jquery_mis_plugins_spa, creada por MYSQL_DATABASE en el primer arranque
+-- base creada por MYSQL_DATABASE en el primer arranque del volumen
 -- el cliente de docker lee el fichero como utf8mb4
 
 SET NAMES utf8mb4;
@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS stacks (
     UNIQUE KEY uq_stacks_path (path)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO stacks (slug, title, path, sort_order) VALUES
+INSERT IGNORE INTO stacks (slug, title, path, sort_order) VALUES
     ('html', 'HTML5 — HyperText Markup Language', 'stack/html-page', 1),
     ('css', 'CSS3 — Cascading Style Sheets', 'stack/css-page', 2),
     ('javascript', 'JavaScript ES6+ — El Lenguaje de la Web', 'stack/javascript-page', 3),
