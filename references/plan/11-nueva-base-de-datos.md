@@ -71,21 +71,23 @@ curl -s -X POST "http://localhost:9876/framework-spa-with-jquery-and-vanilla/api
 
 ## Provisión del VPS
 
+> El host real no se hardcodea en el repo. Reemplazá `<VPS_HOST>` por el host o la IP de tu VPS al ejecutar.
+
 El usuario ejecuta, en este orden:
 
 ```bash
 ./deploy.sh
 scp infra/provision/provision-mysql-database.sh docker/mysql/init/01-stacks.sql \
-  root@147.93.90.127:/tmp/
-ssh root@147.93.90.127 \
+  root@<VPS_HOST>:/tmp/
+ssh root@<VPS_HOST> \
   'bash /tmp/provision-mysql-database.sh /var/www/mis-frameworks-spa.antonydev.tech/framework-spa-with-jquery-and-vanilla/.env /tmp/01-stacks.sql'
-ssh root@147.93.90.127 'systemctl restart jquery-and-vanilla-node'
+ssh root@<VPS_HOST> 'systemctl restart jquery-and-vanilla-node'
 ```
 
 Verificación:
 
 ```bash
-ssh root@147.93.90.127 "mysql -uroot -e \"SHOW GRANTS FOR 'framework_spa_user'@'localhost'; SELECT COUNT(*) FROM framework_spa_with_jquery_and_vanilla.stacks;\""
+ssh root@<VPS_HOST> "mysql -uroot -e \"SHOW GRANTS FOR 'framework_spa_user'@'localhost'; SELECT COUNT(*) FROM framework_spa_with_jquery_and_vanilla.stacks;\""
 curl -s http://127.0.0.1:3300/health
 curl -s -X POST https://mis-frameworks-spa.antonydev.tech/framework-spa-with-jquery-and-vanilla/api/mysql/query \
   -H 'Content-Type: application/json' \
