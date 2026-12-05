@@ -1,6 +1,6 @@
 # SPEC 11 — Base de datos propia en local y en el VPS
 
-> **Estado:** Aprobada
+> **Estado:** Implementada
 > **Depende de:** SPEC 10 (`specs/10-jquery-and-vanilla-node-api.md`)
 > **Referencia:** `references/plan/11-nueva-base-de-datos.md`
 > **Fecha:** 2026-12-05
