@@ -23,6 +23,7 @@
         "packages/jquery-spa-core",
         "packages/vanilla-spa-core",
         "packages/spa-loading-effect",
+        "packages/dev-logger",
         "api"
     ],
     "exclude": [
