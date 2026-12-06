@@ -19,9 +19,14 @@
 
 (() => {
 
-    console.log('\n');
-    console.warn('-----  react-page.cjs.js  -----  CommonJS (IIFE)  -----');
-    console.log('\n');
+    /** - `logger de desarrollo del script` */
+    const log = globalThis.DevLogger.createLogger({
+        scope: 'site/pages/stack/react-page-cjs',
+        version: '1.0.0',
+    });
+
+    //  -----  separador de la demo clásica  -----
+    log.section('CommonJS (IIFE)');
 
 
     //*  -----  Constantes  -----
@@ -200,7 +205,7 @@
         const status = document.querySelector('[data-react-demo-status="cjs"]');
 
         if (!target) {
-            console.warn('⚠️ react-page.cjs.js: contenedor [data-react-demo-target="cjs"] no encontrado.');
+            log.warn('⚠️ react-page.cjs.js: contenedor [data-react-demo-target="cjs"] no encontrado.');
             return;
         }
 
@@ -220,13 +225,11 @@
             `Renderizado con react-page.cjs.js (IIFE) · ${PLUGIN} · v${VERSION} · ${new Date().toLocaleTimeString()}`
         );
 
-        console.log('-----  react-page.cjs.js — DOM renderizado en react-demo  -----');
-        console.log('Tarjetas CJS:', PAGE_FEATURES.length + 1);
+        log.success('DOM renderizado en react-demo');
+        log.info('Tarjetas CJS:', PAGE_FEATURES.length + 1);
     };
 
 
     renderPageDemoCjs();
-
-    console.log('\n');
 
 })();

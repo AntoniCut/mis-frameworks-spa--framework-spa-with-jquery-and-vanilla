@@ -1,8 +1,13 @@
 <pre class="shiki dark-plus" style="background-color:#1E1E1E;color:#D4D4D4" tabindex="0"><code><span class="line"><span style="color:#D4D4D4">(() </span><span style="color:#569CD6">=></span><span style="color:#D4D4D4"> {</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#9CDCFE">    console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">log</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'</span><span style="color:#D7BA7D">\n</span><span style="color:#CE9178">'</span><span style="color:#D4D4D4">);</span></span>
-<span class="line"><span style="color:#9CDCFE">    console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'-----  astro-page.cjs.js  -----  CommonJS (IIFE)  -----'</span><span style="color:#D4D4D4">);</span></span>
-<span class="line"><span style="color:#9CDCFE">    console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">log</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'</span><span style="color:#D7BA7D">\n</span><span style="color:#CE9178">'</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#6A9955">    /** - `logger de desarrollo del script` */</span></span>
+<span class="line"><span style="color:#569CD6">    const</span><span style="color:#4FC1FF"> log</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">globalThis</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">DevLogger</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">createLogger</span><span style="color:#D4D4D4">({</span></span>
+<span class="line"><span style="color:#9CDCFE">        scope:</span><span style="color:#CE9178"> 'site/pages/stack/astro-page-cjs'</span><span style="color:#D4D4D4">,</span></span>
+<span class="line"><span style="color:#9CDCFE">        version:</span><span style="color:#CE9178"> '1.0.0'</span><span style="color:#D4D4D4">,</span></span>
+<span class="line"><span style="color:#D4D4D4">    });</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955">    //  -----  separador de la demo clásica  -----</span></span>
+<span class="line"><span style="color:#9CDCFE">    log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">section</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'CommonJS (IIFE)'</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">    //*  -----  Constantes  -----</span></span>
@@ -202,7 +207,7 @@
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">        //  -----  Si el contenedor de las tarjetas CJS no existe, retornar  -----</span></span>
 <span class="line"><span style="color:#C586C0">        if</span><span style="color:#D4D4D4"> (!</span><span style="color:#9CDCFE">target</span><span style="color:#D4D4D4">) {</span></span>
-<span class="line"><span style="color:#9CDCFE">            console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'⚠️ astro-page.cjs.js: contenedor [data-astro-demo-target="cjs"] no encontrado.'</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">            log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'⚠️ astro-page.cjs.js: contenedor [data-astro-demo-target="cjs"] no encontrado.'</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"><span style="color:#C586C0">            return</span><span style="color:#D4D4D4">;</span></span>
 <span class="line"><span style="color:#D4D4D4">        }</span></span>
 <span class="line"></span>
@@ -227,16 +232,14 @@
 <span class="line"><span style="color:#CE9178">            `Renderizado con astro-page.cjs.js (IIFE) · </span><span style="color:#569CD6">${</span><span style="color:#4FC1FF">PLUGIN</span><span style="color:#569CD6">}</span><span style="color:#CE9178"> · v</span><span style="color:#569CD6">${</span><span style="color:#4FC1FF">VERSION</span><span style="color:#569CD6">}</span><span style="color:#CE9178"> · </span><span style="color:#569CD6">${</span><span style="color:#569CD6">new</span><span style="color:#DCDCAA"> Date</span><span style="color:#D4D4D4">().</span><span style="color:#DCDCAA">toLocaleTimeString</span><span style="color:#D4D4D4">()</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span></span>
 <span class="line"><span style="color:#D4D4D4">        );</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#9CDCFE">        console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">log</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'-----  astro-page.cjs.js — DOM renderizado en astro-demo  -----'</span><span style="color:#D4D4D4">);</span></span>
-<span class="line"><span style="color:#9CDCFE">        console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">log</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'Tarjetas CJS:'</span><span style="color:#D4D4D4">, </span><span style="color:#4FC1FF">ASTRO_FEATURES</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">length</span><span style="color:#D4D4D4"> + </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">        log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">success</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'DOM renderizado en astro-demo'</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">        log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">info</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'Tarjetas CJS:'</span><span style="color:#D4D4D4">, </span><span style="color:#4FC1FF">ASTRO_FEATURES</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">length</span><span style="color:#D4D4D4"> + </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D4D4D4">    };</span></span>
 <span class="line"></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">    //  -----  Renderizar las tarjetas CJS  -----</span></span>
 <span class="line"><span style="color:#DCDCAA">    renderAstroDemoCjs</span><span style="color:#D4D4D4">();</span></span>
-<span class="line"></span>
-<span class="line"><span style="color:#9CDCFE">    console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">log</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'</span><span style="color:#D7BA7D">\n</span><span style="color:#CE9178">'</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D4D4D4">})();</span></span>
 <span class="line"></span></code></pre>

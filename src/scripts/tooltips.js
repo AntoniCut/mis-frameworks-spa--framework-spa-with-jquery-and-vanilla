@@ -7,9 +7,14 @@
 (($) => {
 
 
-    console.log('\n')
-    console.warn('-----  tooltips.js  -----');
-    console.log('\n');
+    /** - `logger de desarrollo del script` */
+    const log = globalThis.DevLogger.createLogger({
+        scope: 'site/scripts/tooltips',
+        version: '1.0.0',
+    });
+
+    //  -----  separador del script  -----
+    log.section('tooltips');
 
 
     /*

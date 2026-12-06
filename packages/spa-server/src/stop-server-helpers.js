@@ -9,6 +9,16 @@ import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import { promisify } from 'node:util';
 
+import { createLogger } from '@antonydevtech/dev-logger';
+
+
+
+/** - `logger del cierre de instancias` */
+const log = createLogger({
+    scope: 'spa-server/stop-server-helpers',
+    version: '0.0.0',
+});
+
 
 
 /** - `ejecuta comandos del sistema y retorna su salida estándar` */
@@ -208,7 +218,7 @@ export const stopServerInstance = async ({ ports, serverScript, instanceLabel, p
     if (processIds.length === 0) {
 
         //  -----  avisar de que no hay instancia activa  -----
-        console.log(`No hay ninguna instancia activa de ${serverScript} escuchando entre los puertos ${ports[0]} y ${ports[ports.length - 1]}.`);
+        log.info(`No hay ninguna instancia activa de ${serverScript} escuchando entre los puertos ${ports[0]} y ${ports[ports.length - 1]}.`);
 
         //  -----  salir sin error  -----
         return;
@@ -252,21 +262,21 @@ export const stopServerInstance = async ({ ports, serverScript, instanceLabel, p
     if (ownProcessIds.length === 0) {
 
         //  -----  avisar de que no hay instancia de este proyecto  -----
-        console.error(`No se encontró ninguna instancia de ${serverScript} de este proyecto para detener.`);
+        log.error(`No se encontró ninguna instancia de ${serverScript} de este proyecto para detener.`);
 
 
         //  -----  si hay procesos ajenos, listarlos  -----
         if (foreignProcesses.length > 0) {
 
             //  -----  avisar de que los puertos están ocupados por otros procesos  -----
-            console.error('Los puertos inspeccionados están ocupados por otros procesos:');
+            log.error('Los puertos inspeccionados están ocupados por otros procesos:');
 
 
             //  -----  recorrer cada proceso ajeno  -----
             for (const foreignProcess of foreignProcesses)
 
                 //  -----  mostrar el pid y el comando del proceso ajeno  -----
-                console.error(`- PID ${foreignProcess.processId}: ${foreignProcess.command}`);
+                log.error(`- PID ${foreignProcess.processId}: ${foreignProcess.command}`);
         }
 
 
@@ -290,7 +300,7 @@ export const stopServerInstance = async ({ ports, serverScript, instanceLabel, p
     if (!stoppedSuccessfully) {
 
         //  -----  avisar de que no se pudo detener la instancia  -----
-        console.error(`No se pudo detener la instancia de ${instanceLabel} tras enviar SIGTERM.`);
+        log.error(`No se pudo detener la instancia de ${instanceLabel} tras enviar SIGTERM.`);
 
         //  -----  terminar con código de error  -----
         process.exit(1);
@@ -298,5 +308,5 @@ export const stopServerInstance = async ({ ports, serverScript, instanceLabel, p
 
 
     //  -----  confirmar que la instancia se detuvo  -----
-    console.log(`Instancia de ${instanceLabel} detenida. PID: ${ownProcessIds.join(', ')}.`);
+    log.success(`Instancia de ${instanceLabel} detenida. PID: ${ownProcessIds.join(', ')}.`);
 };

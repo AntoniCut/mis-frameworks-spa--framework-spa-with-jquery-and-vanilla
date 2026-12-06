@@ -30,16 +30,19 @@ const DEFAULT_COLOR = 'auto';
  * -----  `createLogger(options)`  -----
  * -------------------------------------
  * - Crea un logger de desarrollo con alcance, nivel y color propios.
- * @param {DevLoggerOptions} [options={}] - Opciones del logger.
+ * @param {Partial<DevLoggerOptions>} [options={}] - Opciones del logger.
  * @return {DevLogger} - `Logger congelado con siete métodos de salida`.
  */
-export const createLogger = ({
-    scope,
-    version = '',
-    level = DEFAULT_LEVEL,
-    color = DEFAULT_COLOR,
-    console: consoleLike = globalThis.console,
-} = {}) => {
+export const createLogger = (options = {}) => {
+
+    /** - `opciones normalizadas del logger` */
+    const {
+        scope,
+        version = '',
+        level = DEFAULT_LEVEL,
+        color = DEFAULT_COLOR,
+        console: consoleLike = globalThis.console,
+    } = options;
 
     //  -----  exigir un alcance no vacío  -----
     if (typeof scope !== 'string' || scope.trim() === '')

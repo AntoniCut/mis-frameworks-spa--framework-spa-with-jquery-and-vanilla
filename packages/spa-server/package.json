@@ -21,6 +21,7 @@
     },
     "license": "ISC",
     "dependencies": {
+        "@antonydevtech/dev-logger": "workspace:*",
         "browser-sync": "catalog:",
         "dotenv": "catalog:",
         "express": "catalog:"

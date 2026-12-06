@@ -19,9 +19,14 @@
 
 (() => {
 
-    console.log('\n');
-    console.warn('-----  jquery-page.cjs.js  -----  CommonJS (IIFE)  -----');
-    console.log('\n');
+    /** - `logger de desarrollo del script` */
+    const log = globalThis.DevLogger.createLogger({
+        scope: 'site/pages/stack/jquery-page-cjs',
+        version: '1.0.0',
+    });
+
+    //  -----  separador de la demo clásica  -----
+    log.section('CommonJS (IIFE)');
 
 
     //*  -----  Constantes  -----
@@ -200,7 +205,7 @@
         const status = document.querySelector('[data-jquery-demo-status="cjs"]');
 
         if (!target) {
-            console.warn('⚠️ jquery-page.cjs.js: contenedor [data-jquery-demo-target="cjs"] no encontrado.');
+            log.warn('⚠️ jquery-page.cjs.js: contenedor [data-jquery-demo-target="cjs"] no encontrado.');
             return;
         }
 
@@ -220,13 +225,11 @@
             `Renderizado con jquery-page.cjs.js (IIFE) · ${PLUGIN} · v${VERSION} · ${new Date().toLocaleTimeString()}`
         );
 
-        console.log('-----  jquery-page.cjs.js — DOM renderizado en jquery-demo  -----');
-        console.log('Tarjetas CJS:', PAGE_FEATURES.length + 1);
+        log.success('DOM renderizado en jquery-demo');
+        log.info('Tarjetas CJS:', PAGE_FEATURES.length + 1);
     };
 
 
     renderPageDemoCjs();
-
-    console.log('\n');
 
 })();
