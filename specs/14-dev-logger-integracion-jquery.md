@@ -158,12 +158,12 @@ const log = createLogger({
 - [x] El `index.html` servido y el `dist/index.html` incluyen `@antonydevtech/dev-logger` en el import map del motor elegido.
 - [x] `packages/jquery-spa-core/package.json` declara la dependencia workspace y `pnpm-lock.yaml` la resuelve.
 - [x] `paths.devLogger` usa `packages/dev-logger/src` y `app/framework/dev-logger` por defecto y acepta overrides.
-- [ ] Los diez archivos del piloto no tienen `console.*`; los vendors minificados quedan intactos.
-- [ ] El reemplazo respeta 18 `error`, 16 `warn`, 11 `success`, 7 `info`, 4 `debug`, 2 `section` y 1 `banner`, y elimina 37 separadores `\n`.
-- [ ] El banner del plugin muestra scope, `versión 5.0.0` y el mensaje.
-- [ ] `pnpm test` pasa con los 28 tests actuales más los 2 de `spa-build` (30/30).
+- [x] Los diez archivos del piloto no tienen `console.*`; los vendors minificados quedan intactos.
+- [x] El reemplazo respeta 18 `error`, 16 `warn`, 11 `success`, 7 `info`, 4 `debug`, 2 `section` y 1 `banner`, y elimina 37 separadores `\n`.
+- [x] El banner del plugin muestra scope, `versión 5.0.0` y el mensaje.
+- [x] `pnpm test` pasa con los 28 tests actuales más los 2 de `spa-build` (30/30).
 - [ ] Smoke en navegador: arranque, navegación, 404, theme y precarga de jQuery UI sin errores nuevos.
-- [ ] `git diff --check` limpio con `core.whitespace=cr-at-eol`.
+- [x] `git diff --check` limpio con `core.whitespace=cr-at-eol`.
 
 ## Verificación
 
@@ -174,8 +174,8 @@ const log = createLogger({
 | `pnpm refresh` + `ls app/framework/dev-logger` | 3 archivos (2026-12-06) |
 | `pnpm build` + `ls dist/app/framework/dev-logger` | 3 archivos minificados (2026-12-06) |
 | `resolveEngineShell` + `JSON.parse` del import map | `@antonydevtech/dev-logger` en jquery y vanilla (2026-12-06) |
-| `grep -rn "console\\." <diez archivos>` | Pendiente |
-| Smoke en navegador | Pendiente |
+| `grep -rn "console\\." <diez archivos>` | 0 coincidencias; vendors sin cambios (2026-12-06) |
+| Smoke en navegador | Parcial T4-T5: arranque, navegación y precarga sin errores; 404 y theme en T6 |
 
 ## Decisiones
 

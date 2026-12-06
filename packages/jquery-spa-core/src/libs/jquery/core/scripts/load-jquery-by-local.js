@@ -5,6 +5,19 @@
 */
 
 
+//  -----  logger de desarrollo del loader  -----
+import { createLogger } from '@antonydevtech/dev-logger';
+
+
+
+/** - `logger del loader local` */
+const log = createLogger({
+    scope: 'jquery-spa-core/load-jquery-by-local',
+    version: '5.0.0',
+});
+
+
+
 /**
  * ---------------------------------------------------------------
  * -----  `loadJQueryByLocal(localJQuery, resolve, reject)`  -----
@@ -34,7 +47,7 @@ export const loadJQueryByLocal = (localJQuery, resolve, reject) => {
 
         if (jQuery && jQuery.fn && jQuery.fn.jquery) {
             
-            console.warn("jQuery cargado desde local - Versión:", jQuery.fn.jquery);
+            log.success("jQuery cargado desde local - Versión:", jQuery.fn.jquery);
             resolve(jQuery);
 
         } 
@@ -48,7 +61,7 @@ export const loadJQueryByLocal = (localJQuery, resolve, reject) => {
     //  -----  Eventos de Error  -----
     localScript.onerror = () => {
         
-        console.error("Error al cargar jQuery local.");
+        log.error("Error al cargar jQuery local.");
         reject(new Error("No se pudo cargar jQuery"));
     };
 

@@ -5,7 +5,18 @@
 */
 
 
+//  -----  logger de desarrollo del loader  -----
+import { createLogger } from '@antonydevtech/dev-logger';
+
 import { loadJQueryUIByLocal } from './load-jquery-ui-by-local.js';
+
+
+
+/** - `logger del loader por CDN de jQuery UI` */
+const log = createLogger({
+    scope: 'jquery-spa-core/load-jquery-ui-by-cdn',
+    version: '5.0.0',
+});
 
 
 /** 
@@ -53,7 +64,7 @@ export const loadJQueryUIByCdn = (cdnJQueryUI, localJQueryUI, resolve, reject) =
 
         if (jQuery.ui) {
             
-            console.warn("jQuery UI cargado desde CDN");
+            log.success("jQuery UI cargado desde CDN");
             resolve(jQuery);
             
         } else {
@@ -65,7 +76,7 @@ export const loadJQueryUIByCdn = (cdnJQueryUI, localJQueryUI, resolve, reject) =
     //  -----  Evento de error en la carga  -----
     script.onerror = () => {
 
-        console.error("Error al cargar jQuery UI desde CDN. Intentando cargar localmente...");
+        log.warn("Error al cargar jQuery UI desde CDN. Intentando cargar localmente...");
         
         //  -----  Si el CDN falla, carga jQuery UI localmente  -----
         loadJQueryUIByLocal(localJQueryUI, resolve, reject);

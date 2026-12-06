@@ -5,11 +5,22 @@
 */
 
 
+//  -----  logger de desarrollo del fallback  -----
+import { createLogger } from '@antonydevtech/dev-logger';
+
 import { cdnJQuery_4_0_0_min } from '../core/cdn/cdn-jquery-4.0.0.min.js';
 import { loadJQueryByCdnOLocal } from '../core/scripts/load-jquery-by-cdn-local.js';
 
 import { cdnJQueryUI_1_14_1_min } from '../ui/cdn/cdn-jquery-ui-1.14.1.min.js';
 import { loadJQueryUIByCdnOLocal } from "../ui/scripts/load-jquery-ui-by-cdn-local.js";
+
+
+
+/** - `logger del fallback de jQuery y jQuery UI` */
+const log = createLogger({
+    scope: 'jquery-spa-core/fallback',
+    version: '5.0.0',
+});
 
 
 
@@ -47,9 +58,7 @@ const localJQueryUI = 'app/framework/jquery-spa-core/libs/jquery/ui/local/jquery
 
 export const fallbackJQueryJQueryUI = async () => {
 
-    console.log('\n');
-    console.warn("-----  Iniciando Fallback para la carga de jQuery y jQueryUI  -----");
-    console.log('\n');
+    log.section("Iniciando Fallback para la carga de jQuery y jQueryUI");
 
     //  -----  Cargar jQuery con fallback (CDN → local)  -----
     const jQuery = await loadJQueryByCdnOLocal(cdnJQuery, localJQuery);
@@ -58,7 +67,7 @@ export const fallbackJQueryJQueryUI = async () => {
         throw new Error("jQuery no se inicializó correctamente");
     }
 
-    console.warn("jQuery cargado - versión:", $.fn.jquery);
+    log.success("jQuery cargado - versión:", $.fn.jquery);
 
     //  -----  Cargar jQuery UI con fallback (CDN → local)  -----
     return await loadJQueryUIByCdnOLocal(cdnJQueryUI, localJQueryUI);

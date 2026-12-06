@@ -5,6 +5,19 @@
 */
 
 
+//  -----  logger de desarrollo del loader  -----
+import { createLogger } from '@antonydevtech/dev-logger';
+
+
+
+/** - `logger del loader de jQuery UI` */
+const log = createLogger({
+    scope: 'jquery-spa-core/jquery-ui-loader',
+    version: '5.0.0',
+});
+
+
+
 /** @type {string[]} - `Módulos core de jQuery UI (sin widgets, solo infraestructura base)` */
 const jqueryUiCoreModules = [
     '../jquery-ui/ui/version.js',
@@ -96,7 +109,7 @@ export const loadJQueryUICoreModules = () => {
 
         for (const modulePath of jqueryUiCoreModules) {
             await import(modulePath);
-            console.log(`Módulo jQuery UI core cargado: ${modulePath.split('/').pop()}`);
+            log.debug(`Módulo jQuery UI core cargado: ${modulePath.split('/').pop()}`);
         }
 
     })().catch((err) => {
@@ -137,13 +150,13 @@ export const loadJQueryUILib = async (name) => {
     const deps = jqueryUIWidgetDeps[name];
 
     if (!deps) {
-        console.warn(`loadJQueryUILib: módulo desconocido "${name}"`);
+        log.warn(`loadJQueryUILib: módulo desconocido "${name}"`);
         return;
     }
 
     for (const modulePath of deps) {
         await import(modulePath);
-        console.log(`Módulo jQuery UI widget cargado: ${modulePath.split('/').pop()}`);
+        log.debug(`Módulo jQuery UI widget cargado: ${modulePath.split('/').pop()}`);
     }
 
     loadedLibs.add(name);
@@ -165,17 +178,13 @@ export const loadJQueryUILib = async (name) => {
 
 export const preloadAllJQueryUI = async () => {
 
-    console.log('\n');
-    console.warn('-----  Pre-cargando jQuery UI en background...  -----');
-    console.log('\n');
+    log.section('Pre-cargando jQuery UI en background...');
 
     //  -----  Pre-cargar todos los widgets (core se carga automáticamente en el primero)  -----
     for (const name of Object.keys(jqueryUIWidgetDeps)) {
         await loadJQueryUILib(name);
     }
 
-    console.log('\n');
-    console.warn('-----  jQuery UI pre-cargado completamente  -----');
-    console.log('\n');
+    log.success('jQuery UI pre-cargado completamente');
 
 };
