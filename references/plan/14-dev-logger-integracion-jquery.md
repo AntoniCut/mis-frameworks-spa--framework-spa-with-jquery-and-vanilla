@@ -75,7 +75,7 @@ README.md
 | `pnpm --filter @antonydevtech/spa-build test` | 2/2 |
 | `pnpm test` | 30/30 (API 11 + `spa-server` 4 + `dev-logger` 13 + `spa-build` 2) |
 | `pnpm refresh` + `ls app/framework/dev-logger` | `index.js`, `levels.js`, `renderers.js` |
-| `pnpm build` + `ls dist/framework/dev-logger` | Copia minificada presente |
+| `pnpm build` + `ls dist/app/framework/dev-logger` | Copia minificada presente |
 | `grep -rn "console\\." <diez archivos>` | Sin coincidencias |
 | `grep -rn "console\\." packages/jquery-spa-core/src/libs/jquery-ui` | Sin cambios respecto de `main` |
 | Smoke en navegador | Arranque, navegación, 404, theme y precarga sin errores nuevos |

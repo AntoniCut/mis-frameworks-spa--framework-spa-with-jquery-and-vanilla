@@ -12,5 +12,8 @@
     "engines": {
         "node": ">=24.0.0"
     },
-    "license": "ISC"
+    "license": "ISC",
+    "dependencies": {
+        "@antonydevtech/dev-logger": "workspace:*"
+    }
 }

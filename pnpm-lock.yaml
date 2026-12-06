@@ -114,7 +114,11 @@ importers:
 
   packages/dev-logger: {}
 
-  packages/jquery-spa-core: {}
+  packages/jquery-spa-core:
+    dependencies:
+      '@antonydevtech/dev-logger':
+        specifier: workspace:*
+        version: link:../dev-logger
 
   packages/spa-build:
     dependencies:
