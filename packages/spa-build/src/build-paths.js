@@ -73,6 +73,12 @@ export const buildPaths = (config) => {
     /** - `destino del loading effect en app/framework` */
     const spaLoadingEffectApp = config.framework?.spaLoadingEffectApp ?? path.join(app, 'framework', 'spa-loading-effect');
 
+    /** - `raíz publicable del logger de desarrollo (SPEC 14)` */
+    const devLoggerRoot = config.framework?.devLogger ?? 'packages/dev-logger/src';
+
+    /** - `destino del logger en app/framework` */
+    const devLoggerApp = config.framework?.devLoggerApp ?? path.join(app, 'framework', 'dev-logger');
+
     //  -----  devolver el mapa de rutas del pipeline  -----
     return {
 
@@ -215,6 +221,16 @@ export const buildPaths = (config) => {
             appDir: spaLoadingEffectApp,
 
             publish: path.posix.join(spaLoadingEffectRoot, '**/*'),
+
+        },
+
+        devLogger: {
+
+            root: devLoggerRoot,
+
+            appDir: devLoggerApp,
+
+            publish: path.posix.join(devLoggerRoot, '**/*'),
 
         },
 

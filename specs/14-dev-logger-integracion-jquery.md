@@ -157,7 +157,7 @@ const log = createLogger({
 - [ ] `pnpm build` deja `dist/framework/dev-logger/` presente (hasta que la SPEC 16 ponga el no-op).
 - [ ] El `index.html` servido y el `dist/index.html` incluyen `@antonydevtech/dev-logger` en el import map del motor elegido.
 - [ ] `packages/jquery-spa-core/package.json` declara la dependencia workspace y `pnpm-lock.yaml` la resuelve.
-- [ ] `paths.devLogger` usa `packages/dev-logger/src` y `app/framework/dev-logger` por defecto y acepta overrides.
+- [x] `paths.devLogger` usa `packages/dev-logger/src` y `app/framework/dev-logger` por defecto y acepta overrides.
 - [ ] Los diez archivos del piloto no tienen `console.*`; los vendors minificados quedan intactos.
 - [ ] El reemplazo respeta 18 `error`, 16 `warn`, 11 `success`, 7 `info`, 4 `debug`, 2 `section` y 1 `banner`, y elimina 37 separadores `\n`.
 - [ ] El banner del plugin muestra scope, `versión 5.0.0` y el mensaje.
@@ -169,8 +169,8 @@ const log = createLogger({
 
 | Comando / comprobación | Resultado |
 | --- | --- |
-| `pnpm --filter @antonydevtech/spa-build test` | Pendiente |
-| `pnpm test` | Pendiente |
+| `pnpm --filter @antonydevtech/spa-build test` | 2/2 (2026-12-06) |
+| `pnpm test` | 30/30 (2026-12-06) |
 | `pnpm refresh` + `ls app/framework/dev-logger` | Pendiente |
 | `pnpm build` + `ls dist/framework/dev-logger` | Pendiente |
 | `grep -rn "console\\." <diez archivos>` | Pendiente |

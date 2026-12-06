@@ -117,6 +117,18 @@
 
 
 /**
+ * --------------------------------------
+ * -----  `SpaBuildPathsDevLogger`  -----
+ * --------------------------------------
+ * @typedef {Object} SpaBuildPathsDevLogger - Rutas del paquete dev-logger.
+ * @property {string} root - Fuente publicable en packages/.
+ * @property {string} appDir - Destino en app/framework.
+ * @property {string} publish - Glob de publicación.
+ */
+
+
+
+/**
  * -------------------------------------------
  * -----  `SpaBuildPathsVanillaSpaCore`  -----
  * -------------------------------------------
@@ -156,6 +168,7 @@
  * @property {SpaBuildPathsSrc} src - Origen bajo src/.
  * @property {SpaBuildPathsJquerySpaCore} jquerySpaCore - Framework jquery-spa-core.
  * @property {SpaBuildPathsSpaLoadingEffect} spaLoadingEffect - Loader inicial.
+ * @property {SpaBuildPathsDevLogger} devLogger - Logger de desarrollo.
  * @property {SpaBuildPathsVanillaSpaCore} vanillaSpaCore - Motor vanilla.
  * @property {SpaBuildPathsApp} app - Salida de desarrollo para minificar.
  */

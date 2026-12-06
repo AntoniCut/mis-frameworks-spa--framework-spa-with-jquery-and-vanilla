@@ -88,6 +88,8 @@ const spaBuildConfig = {
         vanillaSpaCoreApp: 'app/framework/vanilla-spa-core',
         spaLoadingEffect: 'packages/spa-loading-effect/src',
         spaLoadingEffectApp: 'app/framework/spa-loading-effect',
+        devLogger: 'packages/dev-logger/src',
+        devLoggerApp: 'app/framework/dev-logger',
     },
 
     extraCopy: [],
