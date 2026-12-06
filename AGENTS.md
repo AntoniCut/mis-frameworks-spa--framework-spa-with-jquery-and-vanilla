@@ -4,7 +4,7 @@ Guía para agentes que editen este repositorio. El README describe el producto; 
 
 ## Qué es este repo
 
-Monorepo **framework-spa-with-jquery-and-vanilla-js-ts**: paquetes compartidos (`spa-build`, `spa-server`, `jquery-spa-core`, `spa-loading-effect`) y un sitio demo con el plugin **jQuery SPA with Method Load from jQuery v5**. Sirve de plantilla para futuros SPA jQuery o vanilla que consuman esos paquetes. Un cambio en un paquete, el navbar, el servidor o Gulp afecta a todos los consumidores: mantenlo genérico y no lo ates a una sola vista.
+Monorepo **framework-spa-with-jquery-and-vanilla-js-ts**: paquetes compartidos (`spa-build`, `spa-server`, `jquery-spa-core`, `spa-loading-effect`, `dev-logger`) y un sitio demo con el plugin **jQuery SPA with Method Load from jQuery v5**. Sirve de plantilla para futuros SPA jQuery o vanilla que consuman esos paquetes. Un cambio en un paquete, el navbar, el servidor o Gulp afecta a todos los consumidores: mantenlo genérico y no lo ates a una sola vista.
 
 ## Forma de trabajo (ODD)
 
@@ -24,7 +24,7 @@ Todo cambio de este repo sigue **ODD (Organic Driven Development)**. El orden es
 | Carpeta | Trato |
 |---|---|
 | `src/` | Origen de verdad. Aquí va el código nuevo; las plantillas de motor viven en `src/engines/<engine>/` |
-| `index.html`, `gulpfile.js`, `spa.config.js`, `packages/spa-server/`, `packages/spa-build/`, `packages/jquery-spa-core/`, `packages/vanilla-spa-core/`, `packages/spa-loading-effect/`, `api/`, `infra/`, `types/` | Se editan cuando el cambio lo pide |
+| `index.html`, `gulpfile.js`, `spa.config.js`, `packages/spa-server/`, `packages/spa-build/`, `packages/jquery-spa-core/`, `packages/vanilla-spa-core/`, `packages/spa-loading-effect/`, `packages/dev-logger/`, `api/`, `infra/`, `types/` | Se editan cuando el cambio lo pide |
 | `app/` | Salida de Gulp. No se edita a mano |
 | `dist/` | Build de producción. No se edita a mano |
 | `src/markdown-shiki/` | HTML generado por `pnpm code-highlight`. Se regenera, no se reescribe |
@@ -156,7 +156,7 @@ pnpm stop:dev
 pnpm refresh      # regenera app/ sin quedar a la escucha
 pnpm code-highlight
 pnpm build
-pnpm test         # tests del API y del cargador de spa-server (node:test)
+pnpm test         # tests del API, del cargador de spa-server y del dev-logger (node:test)
 pnpm preview      # sirve dist/ en :8765 y abre el navegador
 ```
 

@@ -1,6 +1,6 @@
 # SPEC 13 — `@antonydevtech/dev-logger`
 
-> **Estado:** En implementación
+> **Estado:** Implementada
 > **Depende de:** SPEC 08 (`specs/08-scope-npm-y-motor.md`)
 > **Referencia:** `references/plan/13-dev-logger.md`
 > **Fecha:** 2026-12-06
@@ -100,27 +100,27 @@ log.debug('estado interno', state);
 
 ## Criterios de aceptación
 
-- [ ] Existe `packages/dev-logger/` como `@antonydevtech/dev-logger` en el workspace, sin dependencias.
-- [ ] `createLogger` valida `scope`, `level`, `color` y `console`, y devuelve un logger congelado.
-- [ ] Los siete métodos existen y respetan la tabla de niveles.
-- [ ] `level` filtra sin alterar el color; `color` estiliza sin alterar la severidad.
-- [ ] Los objetos se pasan crudos a la consola (sin `JSON.stringify`).
-- [ ] `banner()` incluye `scope`, `version` y el mensaje opcional; `section()` incluye el título.
-- [ ] En Node sin estilos la salida es plana; con `color: true` se emite `%c`.
-- [ ] Una consola sin `debug`/`warn`/`error` cae en `log`.
-- [ ] `level: 'silent'` no toca la consola en ningún método.
-- [ ] Ningún archivo del paquete importa rutas de `src/` ni de otros paquetes del repo.
-- [ ] `pnpm --filter @antonydevtech/dev-logger test` y `pnpm test` pasan.
-- [ ] `jsconfig.json` incluye el paquete y `pnpm-workspace.yaml` lo registra.
+- [x] Existe `packages/dev-logger/` como `@antonydevtech/dev-logger` en el workspace, sin dependencias.
+- [x] `createLogger` valida `scope`, `level`, `color` y `console`, y devuelve un logger congelado.
+- [x] Los siete métodos existen y respetan la tabla de niveles.
+- [x] `level` filtra sin alterar el color; `color` estiliza sin alterar la severidad.
+- [x] Los objetos se pasan crudos a la consola (sin `JSON.stringify`).
+- [x] `banner()` incluye `scope`, `version` y el mensaje opcional; `section()` incluye el título.
+- [x] En Node sin estilos la salida es plana; con `color: true` se emite `%c`.
+- [x] Una consola sin `debug`/`warn`/`error` cae en `log`.
+- [x] `level: 'silent'` no toca la consola en ningún método.
+- [x] Ningún archivo del paquete importa rutas de `src/` ni de otros paquetes del repo.
+- [x] `pnpm --filter @antonydevtech/dev-logger test` y `pnpm test` pasan.
+- [x] `jsconfig.json` incluye el paquete y `pnpm-workspace.yaml` lo registra.
 
 ## Verificación
 
 | Comando / comprobación | Resultado |
 | --- | --- |
-| `pnpm --filter @antonydevtech/dev-logger test` | Pendiente |
-| `pnpm test` | Pendiente |
-| `rg "console\\s*=" packages/dev-logger` | Pendiente |
-| `rg "from ['\\\"].*src/" packages/dev-logger/src` | Pendiente |
+| `pnpm --filter @antonydevtech/dev-logger test` | 13/13 (2026-12-06) |
+| `pnpm test` | 28/28: API 11 + `spa-server` 4 + `dev-logger` 13 |
+| `rg "console\\s*=" packages/dev-logger` | Sin coincidencias (`rg` no está instalado; verificado con grep) |
+| `rg "from ['\\\"].*src/" packages/dev-logger/src` | Sin coincidencias |
 
 ## Decisiones
 

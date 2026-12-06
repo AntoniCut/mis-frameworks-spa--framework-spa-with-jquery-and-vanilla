@@ -1,6 +1,6 @@
 # Plan — `@antonydevtech/dev-logger`
 
-> Estado: en implementación (2026-12-06)
+> Estado: implementado (2026-12-06)
 > Spec: `specs/13-dev-logger.md`
 > Rama: `feat/dev-logger`
 
