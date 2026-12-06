@@ -4,8 +4,19 @@
     *  ---------------------------------------------------------------------------------------------------------  *
 */
 
+//  -----  logger de desarrollo del loader  -----
+import { createLogger } from '@antonydevtech/dev-logger';
+
 import { loadJQueryByCdn } from './load-jquery-by-cdn.js';
 import { loadJQueryByLocal } from './load-jquery-by-local.js';
+
+
+
+/** - `logger del loader CDN → local` */
+const log = createLogger({
+    scope: 'jquery-spa-core/load-jquery-by-cdn-local',
+    version: '5.0.0',
+});
 
 
 
@@ -42,7 +53,7 @@ export const loadJQueryByCdnOLocal = (cdnJQuery = null, localJQuery) => {
         //  -----  Si ya está cargado, resolver  -----
         if (jQuery && jQuery.fn && jQuery.fn.jquery) {
 
-            console.warn("jQuery ya estaba cargado:", jQuery.fn.jquery);
+            log.success("jQuery ya estaba cargado:", jQuery.fn.jquery);
             return resolve(jQuery);
         }
 
@@ -50,7 +61,7 @@ export const loadJQueryByCdnOLocal = (cdnJQuery = null, localJQuery) => {
         //  -----  Si NO se pasó CDN, cargar directo desde local  -----
         if (!cdnJQuery || !cdnJQuery.srcCdn) {
 
-            console.error("No se definió CDN de jQuery, cargando desde local...");
+            log.warn("No se definió CDN de jQuery, cargando desde local...");
             
             //  -----  Cargar jQuery desde local  -----
             loadJQueryByLocal(localJQuery, resolve, reject);

@@ -97,6 +97,8 @@
  * @property {string} [vanillaSpaCoreApp] - Destino bajo app/framework/vanilla-spa-core.
  * @property {string} [spaLoadingEffect] - Raíz publicable del paquete spa-loading-effect (SPEC 05).
  * @property {string} [spaLoadingEffectApp] - Destino bajo app/framework/spa-loading-effect/.
+ * @property {string} [devLogger] - Raíz publicable del paquete dev-logger (SPEC 14).
+ * @property {string} [devLoggerApp] - Destino bajo app/framework/dev-logger/.
  */
 
 

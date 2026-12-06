@@ -18,7 +18,7 @@
         "preview": "node packages/spa-server/src/preview-server.js --open",
         "stop:preview": "node packages/spa-server/src/stop-preview-server.js",
         "add:ts-nocheck": "cross-env NODE_ENV=development node addTsNoCheck.js",
-        "test": "pnpm --filter jquery-and-vanilla-node-api test && pnpm --filter @antonydevtech/spa-server test && pnpm --filter @antonydevtech/dev-logger test"
+        "test": "pnpm --filter jquery-and-vanilla-node-api test && pnpm --filter @antonydevtech/spa-server test && pnpm --filter @antonydevtech/spa-build test && pnpm --filter @antonydevtech/dev-logger test"
     },
     "scriptsDoc": {
         "dev": "Resetea app/ y src/markdown-shiki/, regenera todo desde src/, arranca watch + servidor de desarrollo y abre el navegador.",
@@ -34,7 +34,7 @@
         "preview": "Sirve dist/ en local y abre el navegador.",
         "stop:preview": "Cierra el servidor de preview si sigue en marcha.",
         "add:ts-nocheck": "Añade // @ts-nocheck a los JS de desarrollo que lo necesiten.",
-        "test": "Ejecuta los tests de integración del API Node, del cargador de `spa-server` y del `dev-logger` con `node:test`."
+        "test": "Ejecuta los tests del API Node, del cargador de `spa-server`, de las rutas de `spa-build` y del `dev-logger` con `node:test`."
     },
     "keywords": [
         "framework SPA",

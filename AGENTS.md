@@ -28,7 +28,7 @@ Todo cambio de este repo sigue **ODD (Organic Driven Development)**. El orden es
 | `app/` | Salida de Gulp. No se edita a mano |
 | `dist/` | Build de producción. No se edita a mano |
 | `src/markdown-shiki/` | HTML generado por `pnpm code-highlight`. Se regenera, no se reescribe |
-| `packages/jquery-spa-core/src/libs/`, vendors `*.min.js` en el core | Vendors del core. No se reformatean ni se comentan |
+| `packages/jquery-spa-core/src/libs/` | Loaders escritos a mano: se editan con las convenciones del repo. Los vendors minificados (`*.min.js`) y `libs/jquery-ui/` no se reformatean ni se comentan |
 | `specs/`, `odd/tasks/`, `references/plan/`, `references/env-files.md` | Specs, seguimiento ODD, planes y guía de variables de entorno. Se versionan y se actualizan al cambiar la funcionalidad que describen |
 | `prompts/`, `workflow/` | Notas locales (ignoradas por git). No forman parte del producto |
 
@@ -76,8 +76,9 @@ Los tipos del **proyecto** están en `types/route.d.js`, `types/route-manifest.d
 - `src/engines/jquery/` usa **`@antonydevtech/jquery-spa-core`** (`packages/jquery-spa-core/`). Runtime en **`app/framework/jquery-spa-core/`** tras `pnpm refresh` (`copyFrameworkJquerySpaCore` + `copyVendorModules` para jQuery y jQuery UI).
 - `src/engines/vanilla/` usa **`@antonydevtech/vanilla-spa-core`** (`packages/vanilla-spa-core/`). Runtime en **`app/framework/vanilla-spa-core/`** tras `pnpm refresh` (`copyFrameworkVanillaSpaCore`). En vanilla no se copian vendors de jQuery y `libs` se ignora.
 - El loader inicial es **`@antonydevtech/spa-loading-effect`** (`packages/spa-loading-effect/`). Runtime en **`app/framework/spa-loading-effect/`** tras `pnpm refresh` (`copyFrameworkSpaLoadingEffect`). No existe `src/effects/` ni copia a `app/effects/`.
+- El logger de desarrollo es **`@antonydevtech/dev-logger`** (`packages/dev-logger/`). Runtime en **`app/framework/dev-logger/`** tras `pnpm refresh` (`copyFrameworkDevLogger`). `jquery-spa-core` crea un logger por archivo con su `scope` y `version`; hasta la SPEC 16 el paquete también viaja a `dist/`.
 - `index.html` guarda bloques `@engine:*` por motor con su import map y su entry (jQuery añade un bloque para los themes de jQuery UI). El crudo no se sirve: `dev-server` (con `packages/spa-server/src/engine-shell.js`) y `minifyRootIndex` dejan solo los bloques del motor elegido; cada motor apunta a `app/engines/jquery/main.js` o `app/engines/vanilla/main.js`.
-- El import map de jQuery resuelve `@antonydevtech/jquery-spa-core` (y `/`); el de vanilla resuelve `@antonydevtech/vanilla-spa-core` (y `/`); ambos resuelven `@antonydevtech/spa-loading-effect`. URLs con `./` respecto del `<base>`.
+- El import map de jQuery resuelve `@antonydevtech/jquery-spa-core` (y `/`); el de vanilla resuelve `@antonydevtech/vanilla-spa-core` (y `/`); ambos resuelven `@antonydevtech/spa-loading-effect` y `@antonydevtech/dev-logger`. URLs con `./` respecto del `<base>`.
 - `src/engines/jquery/main.js` llama `effectLoadingPage()` y después `start({ isJQueryModule, initSpa: spa })`; la lógica de carga jQuery/plugin está en `packages/jquery-spa-core/src/start.js`.
 - `src/engines/vanilla/main.js` llama `effectLoadingPage()` y después `start({ initSpa: spa })`; el motor vanilla está en `packages/vanilla-spa-core/src/start.js`.
 - La configuración del sitio es `src/engines/<engine>/spa.js`. No metas opciones de proyecto dentro del paquete. El de jQuery importa `loadJQueryUILib` por el import map (`@antonydevtech/jquery-spa-core/libs/...`); el de vanilla pasa `routeManifest`, `routeModulesBase` y `base` a `spaLoaderContentHtml()`.
@@ -156,7 +157,7 @@ pnpm stop:dev
 pnpm refresh      # regenera app/ sin quedar a la escucha
 pnpm code-highlight
 pnpm build
-pnpm test         # tests del API, del cargador de spa-server y del dev-logger (node:test)
+pnpm test         # tests del API, de spa-server, de las rutas de spa-build y del dev-logger (node:test)
 pnpm preview      # sirve dist/ en :8765 y abre el navegador
 ```
 

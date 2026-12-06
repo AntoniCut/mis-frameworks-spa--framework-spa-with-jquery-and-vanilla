@@ -5,7 +5,18 @@
 */
 
 
+//  -----  logger de desarrollo del loader  -----
+import { createLogger } from '@antonydevtech/dev-logger';
+
 import { loadJQueryByLocal } from "./load-jquery-by-local.js";
+
+
+
+/** - `logger del loader por CDN` */
+const log = createLogger({
+    scope: 'jquery-spa-core/load-jquery-by-cdn',
+    version: '5.0.0',
+});
 
 
 /** 
@@ -36,7 +47,7 @@ export const loadJQueryByCdn = (cdnJQuery, localJQuery, resolve, reject) => {
 
 
     //  -----  Carga jQuery por Primera Vez  -----
-    console.warn("Cargando jQuery desde CDN...");
+    log.info("Cargando jQuery desde CDN...");
 
     //  -----  Crea el script del CDN  -----
     const script = document.createElement("script");
@@ -59,7 +70,7 @@ export const loadJQueryByCdn = (cdnJQuery, localJQuery, resolve, reject) => {
 
         if (jQuery && jQuery.fn) {
             
-            console.warn("jQuery cargado desde CDN - Versión:", jQuery.fn.jquery);
+            log.success("jQuery cargado desde CDN - Versión:", jQuery.fn.jquery);
             resolve(jQuery);
         } 
         
@@ -72,7 +83,7 @@ export const loadJQueryByCdn = (cdnJQuery, localJQuery, resolve, reject) => {
     //  -----  Eventos de Error  -----
     script.onerror = () => {
 
-        console.error("CDN falló. Cargando jQuery desde local...");
+        log.warn("CDN falló. Cargando jQuery desde local...");
 
         //  -----  Si el CDN falla, carga jQuery localmente  -----
         loadJQueryByLocal(localJQuery, resolve, reject);

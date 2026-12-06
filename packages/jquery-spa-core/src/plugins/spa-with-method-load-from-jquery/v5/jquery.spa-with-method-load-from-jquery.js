@@ -5,6 +5,19 @@
 */
 
 
+//  -----  logger de desarrollo del plugin  -----
+import { createLogger } from '@antonydevtech/dev-logger';
+
+
+
+/** - `logger del plugin SPA v5` */
+const log = createLogger({
+    scope: 'jquery-spa-core/plugin-v5',
+    version: '5.0.0',
+});
+
+
+
 /**
  *  ----------------------------------------------------
  *  -----  `spaWithMethodLoadFromJQueryPlugins()`  -----
@@ -331,7 +344,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                 //  -----  Si el módulo ya falló anteriormente, no reintentar el import() para evitar ciclos de error repetidos  -----
                 if (brokenRouteModules.has(file)) {
                     //  -----  avisar de que el módulo roto no se reimporta  -----
-                    console.warn(`⚠️ Módulo de ruta previamente roto, se omite reimport: ${file}`);
+                    log.warn(`⚠️ Módulo de ruta previamente roto, se omite reimport: ${file}`);
                     //  -----  salir sin volver a importar el módulo roto  -----
                     return undefined;
                 }
@@ -363,7 +376,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                 catch (error) {
 
                     //  -----  registrar el error de importación  -----
-                    console.error(`Error importando modulo de ruta: ${file}`, error);
+                    log.error(`Error importando modulo de ruta: ${file}`, error);
 
                     //  -----  Registrar el módulo como roto para no reintentar import() en futuras navegaciones  -----
                     brokenRouteModules.add(file);
@@ -410,7 +423,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
             const notifyRouteLoadError = (route, error, source) => {
 
                 //  -----  registrar el error de carga en consola  -----
-                console.error('Error cargando ruta SPA:', error);
+                log.error('Error cargando ruta SPA:', error);
 
                 //  -----  emitir el evento spa:route-load-error  -----
                 document.dispatchEvent(
@@ -457,7 +470,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                 if (!entry404) {
                     
                     //  -----  registrar que falta la ruta 404  -----
-                    console.error(`No existe ruta 404 configurada (source: ${source}).`);
+                    log.error(`No existe ruta 404 configurada (source: ${source}).`);
                     
                     //  -----  notificar el fallo de la ruta 404  -----
                     notifyRouteLoadError(undefined, new Error('No existe ruta 404 configurada.'), source);
@@ -473,7 +486,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                 if (!route404) {
                     
                     //  -----  registrar el fallo al importar la 404  -----
-                    console.error(`No se pudo importar la ruta 404 (source: ${source}).`);
+                    log.error(`No se pudo importar la ruta 404 (source: ${source}).`);
                     
                     //  -----  notificar el fallo de importación  -----
                     notifyRouteLoadError(undefined, new Error('No se pudo importar la ruta 404.'), source);
@@ -497,7 +510,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                 catch (err) {
 
                     //  -----  registrar el error de la 404  -----
-                    console.error(`Error loadContent 404 (${source}):`, err);
+                    log.error(`Error loadContent 404 (${source}):`, err);
                    
                     //  -----  notificar el error de la 404  -----
                     notifyRouteLoadError(route404, err, source);
@@ -594,7 +607,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                 if (!route) {
                     
                     //  -----  avisar de que la ruta no es válida  -----
-                    console.warn('loadContent: ruta inválida');
+                    log.warn('loadContent: ruta inválida');
                     
                     //  -----  salir sin cargar  -----
                     return;
@@ -619,7 +632,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                     if (myNavigationToken !== navigationToken) {
                         
                         //  -----  avisar de que esta navegación queda obsoleta  -----
-                        console.info(`⏭️ Navegación descartada (obsoleta): ${route?.id || '(sin id)'}`);
+                        log.info(`⏭️ Navegación descartada (obsoleta): ${route?.id || '(sin id)'}`);
                         
                         //  -----  descartar esta navegación  -----
                         return;
@@ -947,7 +960,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                         if (textStatus === 'error') {
 
                             //  -----  registrar el error de descarga  -----
-                            console.error(`❌ fetchHtmlContent: ${xhr?.status || ''} ${xhr?.statusText || ''} → ${url}`);
+                            log.error(`❌ fetchHtmlContent: ${xhr?.status || ''} ${xhr?.statusText || ''} → ${url}`);
 
                             //  -----  resolver la promesa con el html de error  -----
                             resolve(`<p>Error ${xhr?.status || ''} al cargar: ${url}</p>`);
@@ -1062,7 +1075,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                             if (!url || !target) {
                                 
                                 //  -----  avisar de que la entrada está incompleta  -----
-                                console.warn('⚠️ Entrada pagesComponents incompleta (falta url o target). Se omite.');
+                                log.warn('⚠️ Entrada pagesComponents incompleta (falta url o target). Se omite.');
                                 
                                 //  -----  pasar a la siguiente entrada  -----
                                 return;
@@ -1111,7 +1124,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                             if (!fileName || !urlOutput || !target) {
                                 
                                 //  -----  avisar de que la entrada shiki está incompleta  -----
-                                console.warn('⚠️ Entrada MarkdownShikiHtml incompleta (falta fileName, urlOutput o target). Se omite.');
+                                log.warn('⚠️ Entrada MarkdownShikiHtml incompleta (falta fileName, urlOutput o target). Se omite.');
                                 
                                 //  -----  pasar a la siguiente entrada  -----
                                 return;
@@ -1171,7 +1184,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                 if (!route.components || Object.keys(route.components).length === 0) {
 
                     //  -----  avisar de que la ruta no tiene componentes  -----
-                    console.warn(`applyPreloadedContent: la ruta ${route.id} no tiene 'components'`);
+                    log.warn(`applyPreloadedContent: la ruta ${route.id} no tiene 'components'`);
                     
                     //  -----  aplicar solo los metadatos de la ruta  -----
                     applyRouteMetaSync(route, source);
@@ -1216,7 +1229,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                 catch (err) {
                     
                     //  -----  avisar de que el navbar no se pudo iniciar  -----
-                    console.warn('actionsNavbar falló (probablemente falta .navbar__container en la vista):', err);
+                    log.warn('actionsNavbar falló (probablemente falta .navbar__container en la vista):', err);
                 }
 
 
@@ -1230,7 +1243,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                     if (!$container.length) {
                         
                         //  -----  avisar de que falta el contenedor  -----
-                        console.warn(`⚠️ Contenedor no encontrado para pageComponent: ${target} — se omite.`);
+                        log.warn(`⚠️ Contenedor no encontrado para pageComponent: ${target} — se omite.`);
                         
                         //  -----  pasar al siguiente page component  -----
                         continue;
@@ -1252,7 +1265,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                     if (!$container.length) {
                         
                         //  -----  avisar de que falta el contenedor del markdown  -----
-                        console.warn(`⚠️ Contenedor no encontrado para Markdown Shiki: ${target} — se omite.`);
+                        log.warn(`⚠️ Contenedor no encontrado para Markdown Shiki: ${target} — se omite.`);
                         
                         //  -----  pasar al siguiente markdown  -----
                         continue;
@@ -1350,9 +1363,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                     );
 
                     //  -----  avisar por consola que se navegó a la nueva ruta por la url del navegador  -----
-                    console.log('\n');
-                    console.warn('navigate ==>', route.id, newPathname);
-                    console.log('\n');
+                    log.info('navigate ==>', route.id, newPathname);
 
                 }
 
@@ -1394,7 +1405,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                 //  -----  si el cambio de theme falla, seguir con la ruta  -----
                 catch (err) {
                     //  -----  avisar de que el theme no se pudo cambiar  -----
-                    console.warn('changeThemesJQueryUI falló:', err);
+                    log.warn('changeThemesJQueryUI falló:', err);
                 }
 
                 //  -----  Habilitar elementos draggables tras cargar las libs  -----
@@ -1476,9 +1487,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                 catch (err) {
 
                     //  -----  si jQuery UI no está presente, no hacer nada  -----
-                    console.log('\n');
-                    console.warn('jQuery UI draggable no disponible o falló la inicialización.', err);
-                    console.log('\n');
+                    log.warn('jQuery UI draggable no disponible o falló la inicialización.', err);
 
                 }
 
@@ -1770,9 +1779,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                 const pathThemes = `${settings.base}/app/framework/jquery-spa-core/libs/jquery/ui/themes`;
 
                 //  -----  dejar en consola la path de las themes de jQuery UI  -----
-                console.log('\n');
-                console.log(`-----  jQuery UI Themes Path: ${pathThemes}  -----`);
-                console.log('\n');
+                log.info(`-----  jQuery UI Themes Path: ${pathThemes}  -----`);
 
                 //  -----  Evitar handlers duplicados al recargar o navegar entre rutas  -----
                 $linksThemesContainer.off('click.spaThemeChange', 'a');
@@ -1814,9 +1821,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                     $theme.attr("href", `${pathThemes}/${themeName}/jquery-ui.min.css`);
 
                     //  -----  avisar por consola el theme cambiado  -----
-                    console.log('\n');
-                    console.warn(`-----  Theme changed to: ${themeName}  -----`);
-                    console.log('\n');
+                    log.success(`-----  Theme changed to: ${themeName}  -----`);
 
                     //  -----  desactivar clase active de todos los links  -----
                     disabledActive();
@@ -2115,7 +2120,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                                     ) => {
 
                                         //  -----  avisar por consola que se cargó el módulo  -----
-                                        console.log(`Módulo cargado: ${scriptUrl}`);
+                                        log.debug(`Módulo cargado: ${scriptUrl}`);
 
                                         /** @type {unknown} - `Export pedido al módulo` */
                                         const exported = exportFunctionName ? module[exportFunctionName] : null;
@@ -2140,9 +2145,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                                     .catch((error) => {
 
                                         //  -----  avisar por consola el error al cargar el módulo  -----
-                                        console.log('\n');
-                                        console.error(`Error en módulo ${scriptUrl}:`, error);
-                                        console.log('\n');
+                                        log.error(`Error en módulo ${scriptUrl}:`, error);
 
                                         //  -----  resolver la promesa aunque el módulo falle  -----
                                         resolve();
@@ -2162,7 +2165,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                                 .done(() => {
 
                                     //  -----  avisar por consola que se cargó el script  -----
-                                    console.log(`Cargado: ${scriptUrl}`);
+                                    log.debug(`Cargado: ${scriptUrl}`);
 
                                     /** @type {NodeListOf<HTMLScriptElement>} - `Todos los scripts en el documento` */
                                     const scripts = document.querySelectorAll('script');
@@ -2184,9 +2187,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                                 .fail((jqxhr, settings, exception) => {
 
                                     //  -----  avisar por consola el error al cargar el script  -----
-                                    console.log('\n');
-                                    console.error(`Error en ${scriptUrl}:`, exception);
-                                    console.log('\n');
+                                    log.error(`Error en ${scriptUrl}:`, exception);
 
                                     //  -----  resolver la promesa aunque el script falle  -----
                                     resolve();
@@ -2199,9 +2200,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                         error: function () {
 
                             //  -----  avisar por consola que el script no existe  -----
-                            console.log('\n');
-                            console.warn(`No existe el script: ${scriptUrl}`);
-                            console.log('\n');
+                            log.warn(`No existe el script: ${scriptUrl}`);
 
                             //  -----  resolver la promesa si el script no existe  -----
                             resolve();
@@ -2251,9 +2250,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                     } catch (err) {
 
                         //  -----  avisar por consola el error al cargar la librería  -----
-                        console.log('\n');
-                        console.error(`Error cargando lib "${lib.name}":`, err);
-                        console.log('\n');
+                        log.error(`Error cargando lib "${lib.name}":`, err);
                     }
                 }
 
@@ -2323,7 +2320,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                     catch (err) {
 
                         //  -----  registrar el error de la ruta inicial  -----
-                        console.error('Error cargando ruta inicial', err);
+                        log.error('Error cargando ruta inicial', err);
 
                         //  -----  notificar el error de la ruta inicial  -----
                         notifyRouteLoadError(undefined, err, 'init');
@@ -2412,7 +2409,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                     } catch (err) {
 
                         //  -----  registrar el error del click  -----
-                        console.error('Error loadContent (click, data-route):', err);
+                        log.error('Error loadContent (click, data-route):', err);
                         //  -----  notificar el error del click  -----
                         notifyRouteLoadError(undefined, err, 'click');
                         //  -----  cargar la ruta 404  -----
@@ -2451,7 +2448,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                     catch (err) {
 
                         //  -----  registrar el error del click  -----
-                        console.error('Error loadContent (click):', err);
+                        log.error('Error loadContent (click):', err);
                         
                         //  -----  notificar el error del click  -----
                         notifyRouteLoadError(undefined, err, 'click');
@@ -2522,7 +2519,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                     catch (err) {
 
                         //  -----  registrar el error del popstate  -----
-                        console.error('Error loadContent (popstate, routeFile):', err);
+                        log.error('Error loadContent (popstate, routeFile):', err);
                         //  -----  notificar el error del popstate  -----
                         notifyRouteLoadError(undefined, err, 'popstate');
                         //  -----  cargar la ruta 404  -----
@@ -2560,7 +2557,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                     } catch (err) {
 
                         //  -----  registrar el error del popstate  -----
-                        console.error('Error loadContent (popstate):', err);
+                        log.error('Error loadContent (popstate):', err);
                         //  -----  notificar el error del popstate  -----
                         notifyRouteLoadError(undefined, err, 'popstate');
                         //  -----  cargar la ruta 404  -----
@@ -2584,12 +2581,7 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
 
 
             //  -----  Mensaje de plugin cargado  -----
-            console.log('\n');
-            console.log(
-                '%c ✅ ✅ ✅ plugin  -  jquery.spa-with-method-load-from-jquery.js  -  versión 5  -  cargado!!! ✅ ✅ ✅', 
-                'background:#3498db; color:gold; padding:20px; font-size:20px; font-weight:bold;'
-            );
-            console.log('\n');
+            log.banner('cargado!!! ✅ ✅ ✅');
 
 
             //  -----  Inicializar la aplicación SPA  -----

@@ -658,6 +658,21 @@ export const createGulpTasks = ({ projectRoot, config }) => {
 
 
     /**
+     * ------------------------------------------
+     * -----  `copyFrameworkDevLogger()`  -----
+     * ------------------------------------------
+     * - Copia packages/dev-logger/src/ a app/framework/dev-logger/ (SPEC 14).
+     */
+    const copyFrameworkDevLogger = createCopyTask('copyFrameworkDevLogger', {
+        glob: paths.devLogger.publish,
+        checkPath: paths.devLogger.root,
+        base: paths.devLogger.root,
+        destDir: paths.devLogger.appDir,
+    });
+
+
+
+    /**
      * ---------------------------
      * -----  `copyFonts()`  -----
      * ---------------------------
@@ -1026,6 +1041,7 @@ export const createGulpTasks = ({ projectRoot, config }) => {
         copyFonts,
         copyEngineFramework,
         copyFrameworkSpaLoadingEffect,
+        copyFrameworkDevLogger,
         copyPages,
         copyPagesComponents,
         copyPdfs,
@@ -1097,6 +1113,7 @@ export const createGulpTasks = ({ projectRoot, config }) => {
             [paths.engine.publish, copyEngine],
             [paths.src.fonts, copyFonts],
             [paths.spaLoadingEffect.publish, copyFrameworkSpaLoadingEffect],
+            [paths.devLogger.publish, copyFrameworkDevLogger],
             ...engineFrameworkWatchers,
             [paths.src.markdownShiki, copyMarkdownShiki],
             [paths.src.pages, copyPages],
@@ -1490,6 +1507,7 @@ export const createGulpTasks = ({ projectRoot, config }) => {
         copyEngine,
         copyFonts,
         copyFrameworkSpaLoadingEffect,
+        copyFrameworkDevLogger,
         copyMarkdownShiki,
         copyPages,
         copyPagesComponents,

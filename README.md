@@ -1,6 +1,6 @@
 # Framework SPA with jQuery and Vanilla JS/TS
 
-Monorepo de referencia para sitios SPA sobre paquetes compartidos (`spa-build`, `spa-server`, `jquery-spa-core`, `spa-loading-effect`). Incluye el plugin **`jquery.spa-with-method-load-from-jquery.js`** (carga con **`jQuery.load()`**), manifiesto de rutas, **jQuery UI**, **Markdown Shiki** y build con Gulp.
+Monorepo de referencia para sitios SPA sobre paquetes compartidos (`spa-build`, `spa-server`, `jquery-spa-core`, `spa-loading-effect`, `dev-logger`). Incluye el plugin **`jquery.spa-with-method-load-from-jquery.js`** (carga con **`jQuery.load()`**), manifiesto de rutas, **jQuery UI**, **Markdown Shiki** y build con Gulp.
 
 Este repositorio es la base de los plugins SPA jQuery y vanilla que consuman estos paquetes. El código que se edita vive en `src/`. `app/` y `dist/` los genera Gulp.
 
@@ -96,7 +96,7 @@ pnpm install
 | `pnpm code-highlight` | Genera los bloques HTML de Shiki en `src/markdown-shiki/` |
 | `pnpm convert-images` | Convierte las capturas PNG de `src/assets/img/clase-*` a AVIF |
 | `pnpm build` | Limpia `dist/`, `app/` y markdown-shiki, regenera `app/` y minifica a `dist/` |
-| `pnpm test` | Ejecuta los tests de integración del API con `node:test` |
+| `pnpm test` | Ejecuta los tests del API, de `spa-server`, de `spa-build` y del `dev-logger` con `node:test` |
 | `pnpm preview` | Sirve `dist/` en local y abre el navegador. El puerto de `.env` es el de partida |
 | `pnpm add:ts-nocheck` | Añade `// @ts-nocheck` a los JS de desarrollo que lo necesiten |
 
@@ -164,6 +164,8 @@ El proyecto elige un motor con `SPA_ENGINE` en `.env` (`jquery` o `vanilla`). Si
 
 El **loader** inicial (`@antonydevtech/spa-loading-effect`) es común y se publica en `app/framework/spa-loading-effect/`.
 
+El **logger** de desarrollo (`@antonydevtech/dev-logger`) se publica en `app/framework/dev-logger/` y el import map lo resuelve como `@antonydevtech/dev-logger`. `jquery-spa-core` lo usa con scope y versión por archivo; hasta la SPEC 16 también viaja a `dist/`.
+
 `index.html` guarda bloques `@engine:*` por motor con su import map y su entry (jQuery añade un bloque para los themes de jQuery UI). El crudo no se sirve: el dev server y `minifyRootIndex` dejan solo los bloques del motor elegido con `resolveEngineShell` (`packages/spa-server/src/engine-shell.js`).
 
 Bloque jQuery:
@@ -174,7 +176,8 @@ Bloque jQuery:
     "imports": {
         "@antonydevtech/jquery-spa-core": "./app/framework/jquery-spa-core/start.js",
         "@antonydevtech/jquery-spa-core/": "./app/framework/jquery-spa-core/",
-        "@antonydevtech/spa-loading-effect": "./app/framework/spa-loading-effect/effect-loading-page.js"
+        "@antonydevtech/spa-loading-effect": "./app/framework/spa-loading-effect/effect-loading-page.js",
+        "@antonydevtech/dev-logger": "./app/framework/dev-logger/index.js"
     }
 }
 </script>
@@ -190,7 +193,8 @@ Bloque vanilla:
     "imports": {
         "@antonydevtech/vanilla-spa-core": "./app/framework/vanilla-spa-core/start.js",
         "@antonydevtech/vanilla-spa-core/": "./app/framework/vanilla-spa-core/",
-        "@antonydevtech/spa-loading-effect": "./app/framework/spa-loading-effect/effect-loading-page.js"
+        "@antonydevtech/spa-loading-effect": "./app/framework/spa-loading-effect/effect-loading-page.js",
+        "@antonydevtech/dev-logger": "./app/framework/dev-logger/index.js"
     }
 }
 </script>
@@ -300,7 +304,7 @@ framework-spa-with-jquery-and-vanilla-js-ts/
 ├── docker/mysql/init/                # SQL del primer arranque del contenedor local
 ├── docker-compose.yml                # MySQL 8.4 local, puerto 3307
 ├── types/                            # Tipos JSDoc del dominio del sitio (rutas, plugin…)
-├── specs/                            # Specs ODD por funcionalidad (01..12)
+├── specs/                            # Specs ODD por funcionalidad (01..14)
 ├── odd/tasks/                        # Seguimiento de tareas ODD de las funcionalidades grandes
 ├── references/plan/                  # Planes y guías (publicar en npm, home y motores, scope npm)
 ├── references/env-files.md           # Guía de variables de entorno y archivos .env
@@ -311,6 +315,7 @@ framework-spa-with-jquery-and-vanilla-js-ts/
 ├── packages/jquery-spa-core/             # @antonydevtech/jquery-spa-core → app/framework/jquery-spa-core/, types/
 ├── packages/vanilla-spa-core/        # @antonydevtech/vanilla-spa-core → app/framework/vanilla-spa-core/, types/
 ├── packages/spa-loading-effect/      # @antonydevtech/spa-loading-effect → app/framework/, types/
+├── packages/dev-logger/              # @antonydevtech/dev-logger → app/framework/dev-logger/, types/
 ├── spa.config.js                     # Carpetas, framework.* y vendors (plantilla: .example)
 └── gulpfile.js                       # Registro fino: dotenv + spa.config + @antonydevtech/spa-build
 ```

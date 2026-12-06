@@ -9,6 +9,9 @@
         "./register-gulp.js": "./src/register-gulp.js",
         "./generate-markdown-shiki.js": "./src/generate-markdown-shiki.js"
     },
+    "scripts": {
+        "test": "node --test"
+    },
     "engines": {
         "node": ">=24.0.0"
     },

@@ -13,6 +13,9 @@
 /// <reference path="./libs/jquery/jquery-global.d.ts" />
 
 
+//  -----  logger de desarrollo del core  -----
+import { createLogger } from '@antonydevtech/dev-logger';
+
 //  -----  fallback CDN → local para jQuery clásico  -----
 import { fallbackJQueryJQueryUI } from './libs/jquery/loaders/fallback-jquery-jquery-ui.js';
 
@@ -24,6 +27,14 @@ import { preloadAllJQueryUI } from './libs/jquery-module/loader/load-jquery-ui-b
 
 //  -----  registro del plugin SPA v5  -----
 import { spaWithMethodLoadFromJQueryPlugins } from './plugins/spa-with-method-load-from-jquery/v5/jquery.spa-with-method-load-from-jquery.js';
+
+
+
+/** - `logger del arranque del core` */
+const log = createLogger({
+    scope: 'jquery-spa-core/start',
+    version: '5.0.0',
+});
 
 
 
@@ -43,14 +54,8 @@ const loadJQueryClassic = (initSpa) => {
 
         .then(() => {
 
-            //  -----  separador visual en consola  -----
-            console.log('\n');
-
             //  -----  confirmar carga correcta  -----
-            console.warn('----- jQuery y jQuery UI cargados correctamente -----');
-
-            //  -----  separador visual en consola  -----
-            console.log('\n');
+            log.success('----- jQuery y jQuery UI cargados correctamente -----');
 
             //  -----  registrar el plugin SPA v5  -----
             spaWithMethodLoadFromJQueryPlugins();
@@ -58,21 +63,12 @@ const loadJQueryClassic = (initSpa) => {
             //  -----  arrancar la SPA del sitio  -----
             initSpa();
 
-            //  -----  limpiar la consola en producción (opcional)  -----
-            //console.clear();
-
         })
 
         .catch((err) => {
 
-            //  -----  separador visual en consola  -----
-            console.log('\n');
-
             //  -----  reportar error de carga  -----
-            console.error('Error cargando jQuery / jQuery UI:', err);
-
-            //  -----  separador visual en consola  -----
-            console.log('\n');
+            log.error('Error cargando jQuery / jQuery UI:', err);
 
         });
 
@@ -102,26 +98,14 @@ const loadJQueryModule = (initSpa) => {
 
         .then(() => {
 
-            //  -----  separador visual en consola  -----
-            console.log('\n');
-
             //  -----  confirmar carga del core  -----
-            console.warn('----- jQuery core cargado correctamente desde imports -----');
+            log.success('----- jQuery core cargado correctamente desde imports -----');
 
             //  -----  avisar que UI va en background  -----
-            console.log('-----  jQuery UI se cargará en background tras window load  -----');
-
-            //  -----  separador visual en consola  -----
-            console.log('\n');
-
-            //  -----  versión de jQuery en consola  -----
-            console.log('\n');
+            log.info('-----  jQuery UI se cargará en background tras window load  -----');
 
             //  -----  leer versión desde el global expuesto por el loader  -----
-            console.log('Versión de jQuery cargada:', window.jQuery.fn.jquery);
-
-            //  -----  separador visual en consola  -----
-            console.log('\n');
+            log.info('Versión de jQuery cargada:', window.jQuery.fn.jquery);
 
             //  -----  registrar el plugin SPA v5  -----
             spaWithMethodLoadFromJQueryPlugins();
@@ -136,40 +120,25 @@ const loadJQueryModule = (initSpa) => {
                 preloadAllJQueryUI()
                     .then(() => {
 
-                        //  -----  separador visual en consola  -----
-                        console.log('\n');
-
                         //  -----  confirmar precarga de UI  -----
-                        console.warn('-----  Todos los módulos de jQuery UI pre-cargados en background  -----');
-
-                        //  -----  separador visual en consola  -----
-                        console.log('\n');
+                        log.success('-----  Todos los módulos de jQuery UI pre-cargados en background  -----');
 
                     })
                     .catch((err) => {
 
                         //  -----  reportar fallo de precarga  -----
-                        console.error('Error pre-cargando jQuery UI:', err);
+                        log.error('Error pre-cargando jQuery UI:', err);
 
                     });
 
             });
 
-            //  -----  limpiar la consola en producción (opcional)  -----
-            //console.clear();
-
         })
 
         .catch((err) => {
 
-            //  -----  separador visual en consola  -----
-            console.log('\n');
-
             //  -----  reportar error de carga del core  -----
-            console.error('Error cargando jQuery core desde imports:', err);
-
-            //  -----  separador visual en consola  -----
-            console.log('\n');
+            log.error('Error cargando jQuery core desde imports:', err);
 
         });
 
