@@ -164,9 +164,9 @@ El proyecto elige un motor con `SPA_ENGINE` en `.env` (`jquery` o `vanilla`). Si
 
 El **loader** inicial (`@antonydevtech/spa-loading-effect`) es común y se publica en `app/framework/spa-loading-effect/`.
 
-El **logger** de desarrollo (`@antonydevtech/dev-logger`) se publica en `app/framework/dev-logger/` y el import map lo resuelve como `@antonydevtech/dev-logger`. `jquery-spa-core`, `vanilla-spa-core`, `spa-server` y `src/` lo usan con scope y versión por archivo; hasta la SPEC 16 también viaja a `dist/`.
+El **logger** de desarrollo (`@antonydevtech/dev-logger`) se publica en `app/framework/dev-logger/` y el import map lo resuelve como `@antonydevtech/dev-logger`. `jquery-spa-core`, `vanilla-spa-core`, `spa-server` y `src/` lo usan con scope y versión por archivo. En `pnpm build`, `publishDevLoggerNoop` reemplaza `dist/app/framework/dev-logger/index.js` por el no-op `index.prod.js` y borra `index.prod.js`, `levels.js` y `renderers.js`; en producción solo sobreviven `warn` y `error` con prefijo `[scope]`, y `app/` conserva el logger completo para desarrollo.
 
-Los scripts clásicos de `src/` (`.cjs.js` y `tooltips.js`) no pueden importar un paquete ESM. El shell carga `app/framework/dev-logger/global.js` en cada bloque de motor, después del import map y antes del entry; el archivo publica `globalThis.DevLogger`, y los clásicos crean su logger con `globalThis.DevLogger.createLogger({ scope, version })`.
+Los scripts clásicos de `src/` (`.cjs.js` y `tooltips.js`) no pueden importar un paquete ESM. El shell carga `app/framework/dev-logger/global.js` en cada bloque de motor, después del import map y antes del entry; el archivo publica `globalThis.DevLogger`, y los clásicos crean su logger con `globalThis.DevLogger.createLogger({ scope, version })`. En `dist/`, el puente sigue cargándose y resuelve el no-op; los clásicos no cambian su modo de carga.
 
 `index.html` guarda bloques `@engine:*` por motor con su import map y su entry (jQuery añade un bloque para los themes de jQuery UI). El crudo no se sirve: el dev server y `minifyRootIndex` dejan solo los bloques del motor elegido con `resolveEngineShell` (`packages/spa-server/src/engine-shell.js`).
 
@@ -332,7 +332,7 @@ El motor está en **`@antonydevtech/spa-build`** (`packages/spa-build/`). El pro
 
 1. **`pnpm dev`** — Gulp limpia, copia y compila `src/` → `app/`, regenera Shiki al cambiar SCSS y BrowserSync recarga.
 2. **`pnpm code-highlight`** — `@antonydevtech/spa-build` genera bloques Shiki en `src/markdown-shiki/` (entradas `MarkdownShikiHtml` de las rutas).
-3. **`pnpm build`** — Limpia `dist/`, regenera `app/` y minifica HTML, CSS y JS hacia `dist/`.
+3. **`pnpm build`** — Limpia `dist/`, regenera `app/` y minifica HTML, CSS y JS hacia `dist/`. Al final, el logger de desarrollo se reemplaza por el no-op de producción.
 4. **`pnpm preview`** — Sirve `dist/` con fallback SPA.
 
 `copyEngine` publica `src/engines/<engine>/` en `app/engines/<engine>/`. `copyFrameworkJquerySpaCore` + `copyVendorModules` publican el árbol jQuery en `app/framework/jquery-spa-core/`; `copyFrameworkVanillaSpaCore` publica el vanilla en `app/framework/vanilla-spa-core/`. Solo corre la rama del `engine` elegido. El módulo ESM de jQuery y los widgets UI de `node_modules` se copian dentro del árbol jQuery (`spa.config.js` → `framework` y `vendor`). No se editan a mano en `app/`.
