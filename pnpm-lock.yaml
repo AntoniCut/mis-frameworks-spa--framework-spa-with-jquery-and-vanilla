@@ -60,6 +60,9 @@ importers:
         specifier: ^1.14.2
         version: 1.14.2
     devDependencies:
+      '@antonydevtech/dev-logger':
+        specifier: workspace:*
+        version: link:packages/dev-logger
       '@antonydevtech/jquery-spa-core':
         specifier: workspace:*
         version: link:packages/jquery-spa-core
@@ -163,6 +166,9 @@ importers:
 
   packages/spa-server:
     dependencies:
+      '@antonydevtech/dev-logger':
+        specifier: workspace:*
+        version: link:../dev-logger
       browser-sync:
         specifier: 'catalog:'
         version: 3.0.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -173,7 +179,11 @@ importers:
         specifier: 'catalog:'
         version: 5.2.1(supports-color@8.1.1)
 
-  packages/vanilla-spa-core: {}
+  packages/vanilla-spa-core:
+    dependencies:
+      '@antonydevtech/dev-logger':
+        specifier: workspace:*
+        version: link:../dev-logger
 
 packages:
 

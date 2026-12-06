@@ -52,6 +52,7 @@
         "node": ">=24.0.0"
     },
     "devDependencies": {
+        "@antonydevtech/dev-logger": "workspace:*",
         "@antonydevtech/spa-loading-effect": "workspace:*",
         "@antonydevtech/jquery-spa-core": "workspace:*",
         "@antonydevtech/vanilla-spa-core": "workspace:*",
