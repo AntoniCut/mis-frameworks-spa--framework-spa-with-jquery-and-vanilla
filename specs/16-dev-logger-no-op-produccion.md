@@ -145,11 +145,11 @@ log.error('fallo');     // console.error('[jquery-spa-core/start]', 'fallo')
 - [x] `banner`, `section`, `debug`, `info` y `success` son no-op en producción.
 - [x] `warn` y `error` llaman a `console.warn`/`console.error` con prefijo `[scope]` y argumentos crudos.
 - [x] `scope` ausente, `level: 'silent'` y una consola sin `warn`/`error` no rompen.
-- [ ] `pnpm build` deja `dist/app/framework/dev-logger/` con solo `index.js` y `global.js`.
-- [ ] `dist/app/framework/dev-logger/index.js` contiene `console.warn`/`console.error` y no contiene `%c`, banner ni `LEVELS`.
-- [ ] `dist/index.html` conserva el import map hacia `./app/framework/dev-logger/index.js`.
-- [ ] `app/framework/dev-logger/` conserva el logger completo de desarrollo.
-- [ ] Los tests de `dev-logger` y `spa-build` pasan con `pnpm test`.
+- [x] `pnpm build` deja `dist/app/framework/dev-logger/` con solo `index.js` y `global.js`.
+- [x] `dist/app/framework/dev-logger/index.js` conserva las llamadas `warn`/`error` de la consola y no contiene `%c`, banner ni `LEVELS`.
+- [x] `dist/index.html` conserva el import map hacia `./app/framework/dev-logger/index.js`.
+- [x] `app/framework/dev-logger/` conserva el logger completo de desarrollo.
+- [x] Los tests de `dev-logger` y `spa-build` pasan con `pnpm test`.
 - [ ] `SPA_ENGINE=jquery pnpm build` y `SPA_ENGINE=vanilla pnpm build` terminan sin errores.
 - [ ] Smoke en `pnpm preview`: sin banner ni `info`/`debug`/`success`; solo warn/error si se provoca.
 - [ ] Smoke en `pnpm dev`: el logger completo sigue mostrando scopes.
@@ -161,12 +161,13 @@ log.error('fallo');     // console.error('[jquery-spa-core/start]', 'fallo')
 | Comando / comprobación | Resultado |
 | --- | --- |
 | `pnpm --filter @antonydevtech/dev-logger test` | 20/20 (13 existentes + 7 del no-op, 2026-12-06) |
-| `pnpm --filter @antonydevtech/spa-build test` | Pendiente |
-| `pnpm test` | Pendiente |
+| `pnpm --filter @antonydevtech/spa-build test` | 5/5 (2 existentes + 3 del swap, 2026-12-06) |
+| `pnpm test` | 40/40: API 11 + `spa-server` 4 + `spa-build` 5 + `dev-logger` 20 (2026-12-06) |
 | `SPA_ENGINE=jquery pnpm build` | Pendiente |
-| `SPA_ENGINE=vanilla pnpm build` | Pendiente |
-| `ls dist/app/framework/dev-logger` | Pendiente |
-| `dist/index.html` import map | Pendiente |
+| `SPA_ENGINE=vanilla pnpm build` | OK con `.env` vanilla (2026-12-06) |
+| `ls dist/app/framework/dev-logger` | `global.js`, `index.js` (2026-12-06) |
+| `dist/index.html` import map | `./app/framework/dev-logger/index.js` (2026-12-06) |
+| `dist/app/framework/dev-logger/index.js` | Conserva `warn`/`error`; sin `%c`, banner ni `LEVELS` (2026-12-06) |
 | Smoke `pnpm preview` | Pendiente |
 | Smoke `pnpm dev` | Pendiente |
 | `git diff --check` | Pendiente |

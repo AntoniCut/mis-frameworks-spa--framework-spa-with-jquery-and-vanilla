@@ -50,6 +50,9 @@ import { generateMarkdownShiki } from './generate-markdown-shiki.js';
 //  -----  mapa de rutas desde spa.config.js  -----
 import { buildPaths } from './build-paths.js';
 
+//  -----  swap del logger de desarrollo por el no-op en dist/ (SPEC 16)  -----
+import { swapDevLoggerEntry } from './dev-logger-prod.js';
+
 //  -----  base pública del sitio, leída de SITE_BASE  -----
 import { base } from '@antonydevtech/spa-server/site-base.js';
 
@@ -85,7 +88,10 @@ const sassOptions = {
  * @param {{ projectRoot: string, config: import('../types/spa-build-config.d.js').SpaBuildConfig }} options - Raíz del proyecto y configuración.
  * @return {Record<string, import('gulp').TaskFunction> & { build: import('gulp').TaskFunction }} - `Tareas exportadas por el gulpfile del proyecto`.
  */
-export const createGulpTasks = ({ projectRoot, config }) => {
+export const createGulpTasks = (options) => {
+
+    /** - `raíz del proyecto y configuración del sitio` */
+    const { projectRoot, config } = options;
 
     /** - `rutas de origen y destino de las tareas` */
     const paths = buildPaths(config);
@@ -1364,6 +1370,24 @@ export const createGulpTasks = ({ projectRoot, config }) => {
 
 
     /**
+     * --------------------------------------
+     * -----  `publishDevLoggerNoop()`  -----
+     * --------------------------------------
+     * - Reemplaza el logger de desarrollo por el no-op en dist/ (SPEC 16).
+     * @return {Promise<void>} - `Promesa que Gulp usa para saber que la tarea terminó`.
+     */
+    const publishDevLoggerNoop = async () => {
+
+        /** - `carpeta del logger en dist/` */
+        const loggerDir = path.join(paths.distRoot, paths.devLogger.appDir);
+
+        //  -----  reemplazar el entrypoint y borrar el logger de desarrollo  -----
+        swapDevLoggerEntry({ loggerDir });
+    };
+
+
+
+    /**
      * --------------------------------
      * -----  `minifyServices()`  -----
      * --------------------------------
@@ -1489,6 +1513,7 @@ export const createGulpTasks = ({ projectRoot, config }) => {
         parallel(cleanDist, cleanApp, cleanMarkdownShiki),
         copyAll,
         parallel(minifyAllJs, minifyAllCss, minifyRootIndex, htaccessToDist, minifyHtml, minifyServices, copyStaticAssetsToDist),
+        publishDevLoggerNoop,
     );
 
 
