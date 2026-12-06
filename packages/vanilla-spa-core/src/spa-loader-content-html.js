@@ -8,6 +8,17 @@
 //  -----  tipos del motor vanilla  -----
 /// <reference path="../types/vanilla-spa-core-options.d.js" />
 
+//  -----  logger de desarrollo del motor vanilla  -----
+import { createLogger } from '@antonydevtech/dev-logger';
+
+
+
+/** - `logger del motor vanilla` */
+const log = createLogger({
+    scope: 'vanilla-spa-core/spa-loader-content-html',
+    version: '5.0.0',
+});
+
 
 
 /**
@@ -284,7 +295,7 @@ export const spaLoaderContentHtml = (options = {}) => {
         if (brokenRouteModules.has(file)) {
 
             //  -----  avisar de que el módulo roto se omite  -----
-            console.warn(`⚠️ Módulo de ruta previamente roto, se omite reimport: ${file}`);
+            log.warn(`⚠️ Módulo de ruta previamente roto, se omite reimport: ${file}`);
 
             //  -----  salir sin reimportar  -----
             return undefined;
@@ -320,7 +331,7 @@ export const spaLoaderContentHtml = (options = {}) => {
         catch (error) {
 
             //  -----  registrar el error de importación  -----
-            console.error(`Error importando módulo de ruta: ${file}`, error);
+            log.error(`Error importando módulo de ruta: ${file}`, error);
 
             //  -----  registrar el módulo como roto  -----
             brokenRouteModules.add(file);
@@ -651,7 +662,7 @@ export const spaLoaderContentHtml = (options = {}) => {
             const isHttpError = error instanceof Error && /^HTTP \d/.test(error.message);
 
             //  -----  registrar el error de carga  -----
-            console.error(`❌ Error al cargar ${url}:`, error);
+            log.error(`❌ Error al cargar ${url}:`, error);
 
             //  -----  devolver el fragmento de error  -----
             return createErrorFragment(
@@ -699,7 +710,7 @@ export const spaLoaderContentHtml = (options = {}) => {
             if (!route.components || Object.keys(route.components).length === 0) {
 
                 //  -----  avisar de que no hay components  -----
-                console.warn(`La ruta '${route.id}' no contiene 'components'`);
+                log.warn(`La ruta '${route.id}' no contiene 'components'`);
 
                 //  -----  salir de la precarga  -----
                 return;
@@ -719,7 +730,7 @@ export const spaLoaderContentHtml = (options = {}) => {
                 if (!el) {
 
                     //  -----  avisar de que falta el contenedor  -----
-                    console.warn(`⚠️ Contenedor no encontrado para selector: ${selector} — se omite.`);
+                    log.warn(`⚠️ Contenedor no encontrado para selector: ${selector} — se omite.`);
 
                     //  -----  pasar al siguiente componente  -----
                     continue;
@@ -730,7 +741,7 @@ export const spaLoaderContentHtml = (options = {}) => {
                 if (!url) {
 
                     //  -----  avisar de que el componente se ocultará  -----
-                    console.warn(`⏭️ Componente "${selector}" ignorado (url undefined). Se ocultará.`);
+                    log.warn(`⏭️ Componente "${selector}" ignorado (url undefined). Se ocultará.`);
 
                     //  -----  registrar el componente oculto  -----
                     payload.components.push({ el, hide: true });
@@ -789,7 +800,7 @@ export const spaLoaderContentHtml = (options = {}) => {
                 if (!url || !target) {
 
                     //  -----  avisar de que la entrada está incompleta  -----
-                    console.warn('⚠️ Entrada pagesComponents incompleta (falta url o target). Se omite.');
+                    log.warn('⚠️ Entrada pagesComponents incompleta (falta url o target). Se omite.');
 
                     //  -----  pasar a la siguiente entrada  -----
                     continue;
@@ -947,7 +958,7 @@ export const spaLoaderContentHtml = (options = {}) => {
     const notifyRouteLoadError = (route, error, source) => {
 
         //  -----  registrar el error en consola  -----
-        console.error('Error cargando ruta SPA:', error);
+        log.error('Error cargando ruta SPA:', error);
 
         //  -----  emitir el evento de error  -----
         document.dispatchEvent(
@@ -1182,14 +1193,8 @@ export const spaLoaderContentHtml = (options = {}) => {
                 newPathname
             );
 
-            //  -----  separar el aviso en consola  -----
-            console.log('\n');
-
             //  -----  avisar de la navegación  -----
-            console.warn('navigate ==>', route.id, newPathname);
-
-            //  -----  separar el aviso en consola  -----
-            console.log('\n');
+            log.info('navigate ==>', route.id, newPathname);
 
         }
 
@@ -1496,7 +1501,7 @@ export const spaLoaderContentHtml = (options = {}) => {
                 catch (error) {
 
                     //  -----  registrar el fallo  -----
-                    console.warn('⚠️ No se pudo cerrar el menú al hacer clic fuera:', error);
+                    log.warn('⚠️ No se pudo cerrar el menú al hacer clic fuera:', error);
 
                 }
 
@@ -1527,7 +1532,7 @@ export const spaLoaderContentHtml = (options = {}) => {
         if (!route.components || Object.keys(route.components).length === 0) {
 
             //  -----  avisar de que no hay components  -----
-            console.warn(`applyPreloadedContent: la ruta ${route.id} no tiene 'components'`);
+            log.warn(`applyPreloadedContent: la ruta ${route.id} no tiene 'components'`);
 
             //  -----  aplicar los metadatos de la ruta  -----
             applyRouteMetaSync(route, source);
@@ -1574,7 +1579,7 @@ export const spaLoaderContentHtml = (options = {}) => {
         catch (error) {
 
             //  -----  avisar de que el navbar no se pudo iniciar  -----
-            console.warn('actionsNavbar falló (probablemente falta .navbar__container en la vista):', error);
+            log.warn('actionsNavbar falló (probablemente falta .navbar__container en la vista):', error);
 
         }
 
@@ -1588,7 +1593,7 @@ export const spaLoaderContentHtml = (options = {}) => {
             if (!container) {
 
                 //  -----  avisar de que falta el contenedor  -----
-                console.warn(`⚠️ Contenedor no encontrado para pageComponent: ${target} — se omite.`);
+                log.warn(`⚠️ Contenedor no encontrado para pageComponent: ${target} — se omite.`);
 
                 //  -----  pasar al siguiente page component  -----
                 continue;
@@ -1613,7 +1618,7 @@ export const spaLoaderContentHtml = (options = {}) => {
             if (!container) {
 
                 //  -----  avisar de que falta el contenedor  -----
-                console.warn(`⚠️ Contenedor no encontrado para Markdown Shiki: ${target} — se omite.`);
+                log.warn(`⚠️ Contenedor no encontrado para Markdown Shiki: ${target} — se omite.`);
 
                 //  -----  pasar al siguiente bloque  -----
                 continue;
@@ -1760,7 +1765,7 @@ export const spaLoaderContentHtml = (options = {}) => {
             removeLoadedScripts(src);
 
             //  -----  avisar de la re-ejecución  -----
-            console.log(`🔄 Script clásico re-ejecutado: ${src}`);
+            log.debug(`🔄 Script clásico re-ejecutado: ${src}`);
 
         }
 
@@ -1768,7 +1773,7 @@ export const spaLoaderContentHtml = (options = {}) => {
         else if (isModule && isScriptLoaded(src)) {
 
             //  -----  avisar de que ya está cargado  -----
-            console.log(`🔁 Script ya cargado: ${src}`);
+            log.debug(`🔁 Script ya cargado: ${src}`);
 
             //  -----  salir  -----
             return;
@@ -1793,7 +1798,7 @@ export const spaLoaderContentHtml = (options = {}) => {
                 const module = await import(moduleUrl);
 
                 //  -----  avisar de la importación  -----
-                console.log(`✅ Módulo importado: ${moduleUrl}`);
+                log.debug(`✅ Módulo importado: ${moduleUrl}`);
 
                 //  -----  si hay función exportada, ejecutarla  -----
                 if (exportFunctionName) {
@@ -1814,7 +1819,7 @@ export const spaLoaderContentHtml = (options = {}) => {
             catch (error) {
 
                 //  -----  registrar el error del módulo  -----
-                console.error(`❌ Error cargando el módulo: ${src}`, error);
+                log.error(`❌ Error cargando el módulo: ${src}`, error);
 
             }
 
@@ -1839,7 +1844,7 @@ export const spaLoaderContentHtml = (options = {}) => {
             scriptElement.onload = () => {
 
                 //  -----  avisar de la carga  -----
-                console.log(`✅ Script cargado: ${urlWithCacheBypass}`);
+                log.debug(`✅ Script cargado: ${urlWithCacheBypass}`);
 
                 //  -----  resolver la promesa  -----
                 resolve(undefined);
@@ -1850,7 +1855,7 @@ export const spaLoaderContentHtml = (options = {}) => {
             scriptElement.onerror = (error) => {
 
                 //  -----  registrar el error  -----
-                console.error(`❌ Error al cargar: ${urlWithCacheBypass}`, error);
+                log.error(`❌ Error al cargar: ${urlWithCacheBypass}`, error);
 
                 //  -----  resolver igualmente  -----
                 resolve(undefined);
@@ -2024,7 +2029,7 @@ export const spaLoaderContentHtml = (options = {}) => {
             notifyRouteLoaded(route);
 
             //  -----  avisar que la ruta quedó inyectada  -----
-            console.log('-----  ruta lista:', route.id, '-----');
+            log.section(`ruta lista: ${route.id}`);
 
         }
 
@@ -2035,7 +2040,7 @@ export const spaLoaderContentHtml = (options = {}) => {
             if (error instanceof DOMException && error.name === 'AbortError') {
 
                 //  -----  avisar de la navegación abortada  -----
-                console.info(`⏭️ Navegación abortada por una nueva navegación: ${route?.id || '(sin id)'}`);
+                log.info(`⏭️ Navegación abortada por una nueva navegación: ${route?.id || '(sin id)'}`);
 
                 //  -----  salir sin notificar  -----
                 return;
@@ -2084,7 +2089,7 @@ export const spaLoaderContentHtml = (options = {}) => {
         if (!entry404) {
 
             //  -----  registrar que falta la ruta 404  -----
-            console.error(`No existe ruta 404 configurada (source: ${source}).`);
+            log.error(`No existe ruta 404 configurada (source: ${source}).`);
 
             //  -----  devolver undefined  -----
             return undefined;
@@ -2098,7 +2103,7 @@ export const spaLoaderContentHtml = (options = {}) => {
         if (!route404) {
 
             //  -----  registrar el fallo al importar la 404  -----
-            console.error(`No se pudo importar la ruta 404 (source: ${source}).`);
+            log.error(`No se pudo importar la ruta 404 (source: ${source}).`);
 
             //  -----  devolver undefined  -----
             return undefined;
@@ -2348,17 +2353,11 @@ export const spaLoaderContentHtml = (options = {}) => {
             //  -----  salir sin ejecutar el flujo de navegador  -----
             return;
 
-        //  -----  separar el aviso en consola  -----
-        console.log('\n');
-
         //  -----  avisar que el motor vanilla está cargado  -----
-        console.warn('-----  vanilla-spa-core cargado  -----');
+        log.banner('cargado');
 
         //  -----  mostrar cuántas rutas declaró el sitio  -----
-        console.log('-----  rutas en el manifiesto:', (settings.routeManifest || []).length, '-----');
-
-        //  -----  separar el aviso en consola  -----
-        console.log('\n');
+        log.section(`rutas en el manifiesto: ${(settings.routeManifest || []).length}`);
 
         //  -----  configurar click y popstate antes de la carga inicial  -----
         setupEventListeners();
@@ -2415,7 +2414,7 @@ export const spaLoaderContentHtml = (options = {}) => {
             catch (error) {
 
                 //  -----  registrar el error de la ruta inicial  -----
-                console.error('Error cargando ruta inicial', error);
+                log.error('Error cargando ruta inicial', error);
 
                 //  -----  notificar el error de la ruta inicial  -----
                 notifyRouteLoadError(undefined, error, 'init');
@@ -2444,7 +2443,7 @@ export const spaLoaderContentHtml = (options = {}) => {
     init().catch((error) => {
 
         //  -----  reportar un fallo no controlado del arranque  -----
-        console.error('Error inicializando vanilla-spa-core:', error);
+        log.error('Error inicializando vanilla-spa-core:', error);
 
     });
 

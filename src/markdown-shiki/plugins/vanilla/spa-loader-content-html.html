@@ -1,5 +1,16 @@
 <pre class="shiki dark-plus" style="background-color:#1E1E1E;color:#D4D4D4" tabindex="0"><code><span class="line"><span style="color:#6A9955">/// </span><span style="color:#808080">&#x3C;</span><span style="color:#569CD6">reference</span><span style="color:#9CDCFE"> path</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"../types/vanilla-spa-core-options.d.js"</span><span style="color:#808080"> /></span></span>
 <span class="line"></span>
+<span class="line"><span style="color:#6A9955">//  -----  logger de desarrollo del motor vanilla  -----</span></span>
+<span class="line"><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> { </span><span style="color:#9CDCFE">createLogger</span><span style="color:#D4D4D4"> } </span><span style="color:#C586C0">from</span><span style="color:#CE9178"> '@antonydevtech/dev-logger'</span><span style="color:#D4D4D4">;</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955">/** - `logger del motor vanilla` */</span></span>
+<span class="line"><span style="color:#569CD6">const</span><span style="color:#4FC1FF"> log</span><span style="color:#D4D4D4"> = </span><span style="color:#DCDCAA">createLogger</span><span style="color:#D4D4D4">({</span></span>
+<span class="line"><span style="color:#9CDCFE">    scope:</span><span style="color:#CE9178"> 'vanilla-spa-core/spa-loader-content-html'</span><span style="color:#D4D4D4">,</span></span>
+<span class="line"><span style="color:#9CDCFE">    version:</span><span style="color:#CE9178"> '5.0.0'</span><span style="color:#D4D4D4">,</span></span>
+<span class="line"><span style="color:#D4D4D4">});</span></span>
+<span class="line"></span>
 <span class="line"></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">/**</span></span>
@@ -276,7 +287,7 @@
 <span class="line"><span style="color:#C586C0">        if</span><span style="color:#D4D4D4"> (</span><span style="color:#9CDCFE">brokenRouteModules</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">has</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">file</span><span style="color:#D4D4D4">)) {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">            //  -----  avisar de que el módulo roto se omite  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">            console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`⚠️ Módulo de ruta previamente roto, se omite reimport: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">file</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">            log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`⚠️ Módulo de ruta previamente roto, se omite reimport: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">file</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">            //  -----  salir sin reimportar  -----</span></span>
 <span class="line"><span style="color:#C586C0">            return</span><span style="color:#569CD6"> undefined</span><span style="color:#D4D4D4">;</span></span>
@@ -312,7 +323,7 @@
 <span class="line"><span style="color:#C586C0">        catch</span><span style="color:#D4D4D4"> (</span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">) {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">            //  -----  registrar el error de importación  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">            console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">error</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`Error importando módulo de ruta: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">file</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">            log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">error</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`Error importando módulo de ruta: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">file</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">            //  -----  registrar el módulo como roto  -----</span></span>
 <span class="line"><span style="color:#9CDCFE">            brokenRouteModules</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">add</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">file</span><span style="color:#D4D4D4">);</span></span>
@@ -643,7 +654,7 @@
 <span class="line"><span style="color:#569CD6">            const</span><span style="color:#4FC1FF"> isHttpError</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">error</span><span style="color:#569CD6"> instanceof</span><span style="color:#4EC9B0"> Error</span><span style="color:#D4D4D4"> &#x26;&#x26;</span><span style="color:#D16969"> /</span><span style="color:#DCDCAA">^</span><span style="color:#D16969">HTTP \d/</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">test</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">message</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">            //  -----  registrar el error de carga  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">            console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">error</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`❌ Error al cargar </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">url</span><span style="color:#569CD6">}</span><span style="color:#CE9178">:`</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">            log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">error</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`❌ Error al cargar </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">url</span><span style="color:#569CD6">}</span><span style="color:#CE9178">:`</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">            //  -----  devolver el fragmento de error  -----</span></span>
 <span class="line"><span style="color:#C586C0">            return</span><span style="color:#DCDCAA"> createErrorFragment</span><span style="color:#D4D4D4">(</span></span>
@@ -691,7 +702,7 @@
 <span class="line"><span style="color:#C586C0">            if</span><span style="color:#D4D4D4"> (!</span><span style="color:#9CDCFE">route</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">components</span><span style="color:#D4D4D4"> || </span><span style="color:#9CDCFE">Object</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">keys</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">route</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">components</span><span style="color:#D4D4D4">).</span><span style="color:#9CDCFE">length</span><span style="color:#D4D4D4"> === </span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">) {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                //  -----  avisar de que no hay components  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">                console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`La ruta '</span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">route</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">id</span><span style="color:#569CD6">}</span><span style="color:#CE9178">' no contiene 'components'`</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">                log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`La ruta '</span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">route</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">id</span><span style="color:#569CD6">}</span><span style="color:#CE9178">' no contiene 'components'`</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                //  -----  salir de la precarga  -----</span></span>
 <span class="line"><span style="color:#C586C0">                return</span><span style="color:#D4D4D4">;</span></span>
@@ -711,7 +722,7 @@
 <span class="line"><span style="color:#C586C0">                if</span><span style="color:#D4D4D4"> (!</span><span style="color:#9CDCFE">el</span><span style="color:#D4D4D4">) {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                    //  -----  avisar de que falta el contenedor  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">                    console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`⚠️ Contenedor no encontrado para selector: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">selector</span><span style="color:#569CD6">}</span><span style="color:#CE9178"> — se omite.`</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">                    log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`⚠️ Contenedor no encontrado para selector: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">selector</span><span style="color:#569CD6">}</span><span style="color:#CE9178"> — se omite.`</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                    //  -----  pasar al siguiente componente  -----</span></span>
 <span class="line"><span style="color:#C586C0">                    continue</span><span style="color:#D4D4D4">;</span></span>
@@ -722,7 +733,7 @@
 <span class="line"><span style="color:#C586C0">                if</span><span style="color:#D4D4D4"> (!</span><span style="color:#9CDCFE">url</span><span style="color:#D4D4D4">) {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                    //  -----  avisar de que el componente se ocultará  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">                    console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`⏭️ Componente "</span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">selector</span><span style="color:#569CD6">}</span><span style="color:#CE9178">" ignorado (url undefined). Se ocultará.`</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">                    log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`⏭️ Componente "</span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">selector</span><span style="color:#569CD6">}</span><span style="color:#CE9178">" ignorado (url undefined). Se ocultará.`</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                    //  -----  registrar el componente oculto  -----</span></span>
 <span class="line"><span style="color:#9CDCFE">                    payload</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">components</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">push</span><span style="color:#D4D4D4">({ </span><span style="color:#9CDCFE">el</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">hide:</span><span style="color:#569CD6"> true</span><span style="color:#D4D4D4"> });</span></span>
@@ -781,7 +792,7 @@
 <span class="line"><span style="color:#C586C0">                if</span><span style="color:#D4D4D4"> (!</span><span style="color:#9CDCFE">url</span><span style="color:#D4D4D4"> || !</span><span style="color:#9CDCFE">target</span><span style="color:#D4D4D4">) {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                    //  -----  avisar de que la entrada está incompleta  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">                    console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'⚠️ Entrada pagesComponents incompleta (falta url o target). Se omite.'</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">                    log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'⚠️ Entrada pagesComponents incompleta (falta url o target). Se omite.'</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                    //  -----  pasar a la siguiente entrada  -----</span></span>
 <span class="line"><span style="color:#C586C0">                    continue</span><span style="color:#D4D4D4">;</span></span>
@@ -939,7 +950,7 @@
 <span class="line"><span style="color:#569CD6">    const</span><span style="color:#DCDCAA"> notifyRouteLoadError</span><span style="color:#D4D4D4"> = (</span><span style="color:#9CDCFE">route</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">source</span><span style="color:#D4D4D4">) </span><span style="color:#569CD6">=></span><span style="color:#D4D4D4"> {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">        //  -----  registrar el error en consola  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">        console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">error</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'Error cargando ruta SPA:'</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">        log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">error</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'Error cargando ruta SPA:'</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">        //  -----  emitir el evento de error  -----</span></span>
 <span class="line"><span style="color:#9CDCFE">        document</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">dispatchEvent</span><span style="color:#D4D4D4">(</span></span>
@@ -1174,14 +1185,8 @@
 <span class="line"><span style="color:#9CDCFE">                newPathname</span></span>
 <span class="line"><span style="color:#D4D4D4">            );</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#6A9955">            //  -----  separar el aviso en consola  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">            console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">log</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'</span><span style="color:#D7BA7D">\n</span><span style="color:#CE9178">'</span><span style="color:#D4D4D4">);</span></span>
-<span class="line"></span>
 <span class="line"><span style="color:#6A9955">            //  -----  avisar de la navegación  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">            console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'navigate ==>'</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">route</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">id</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">newPathname</span><span style="color:#D4D4D4">);</span></span>
-<span class="line"></span>
-<span class="line"><span style="color:#6A9955">            //  -----  separar el aviso en consola  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">            console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">log</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'</span><span style="color:#D7BA7D">\n</span><span style="color:#CE9178">'</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">            log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">info</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'navigate ==>'</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">route</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">id</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">newPathname</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D4D4D4">        }</span></span>
 <span class="line"></span>
@@ -1488,7 +1493,7 @@
 <span class="line"><span style="color:#C586C0">                catch</span><span style="color:#D4D4D4"> (</span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">) {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                    //  -----  registrar el fallo  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">                    console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'⚠️ No se pudo cerrar el menú al hacer clic fuera:'</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">                    log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'⚠️ No se pudo cerrar el menú al hacer clic fuera:'</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D4D4D4">                }</span></span>
 <span class="line"></span>
@@ -1519,7 +1524,7 @@
 <span class="line"><span style="color:#C586C0">        if</span><span style="color:#D4D4D4"> (!</span><span style="color:#9CDCFE">route</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">components</span><span style="color:#D4D4D4"> || </span><span style="color:#9CDCFE">Object</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">keys</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">route</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">components</span><span style="color:#D4D4D4">).</span><span style="color:#9CDCFE">length</span><span style="color:#D4D4D4"> === </span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">) {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">            //  -----  avisar de que no hay components  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">            console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`applyPreloadedContent: la ruta </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">route</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">id</span><span style="color:#569CD6">}</span><span style="color:#CE9178"> no tiene 'components'`</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">            log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`applyPreloadedContent: la ruta </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">route</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">id</span><span style="color:#569CD6">}</span><span style="color:#CE9178"> no tiene 'components'`</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">            //  -----  aplicar los metadatos de la ruta  -----</span></span>
 <span class="line"><span style="color:#DCDCAA">            applyRouteMetaSync</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">route</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">source</span><span style="color:#D4D4D4">);</span></span>
@@ -1566,7 +1571,7 @@
 <span class="line"><span style="color:#C586C0">        catch</span><span style="color:#D4D4D4"> (</span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">) {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">            //  -----  avisar de que el navbar no se pudo iniciar  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">            console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'actionsNavbar falló (probablemente falta .navbar__container en la vista):'</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">            log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'actionsNavbar falló (probablemente falta .navbar__container en la vista):'</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D4D4D4">        }</span></span>
 <span class="line"></span>
@@ -1580,7 +1585,7 @@
 <span class="line"><span style="color:#C586C0">            if</span><span style="color:#D4D4D4"> (!</span><span style="color:#9CDCFE">container</span><span style="color:#D4D4D4">) {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                //  -----  avisar de que falta el contenedor  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">                console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`⚠️ Contenedor no encontrado para pageComponent: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">target</span><span style="color:#569CD6">}</span><span style="color:#CE9178"> — se omite.`</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">                log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`⚠️ Contenedor no encontrado para pageComponent: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">target</span><span style="color:#569CD6">}</span><span style="color:#CE9178"> — se omite.`</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                //  -----  pasar al siguiente page component  -----</span></span>
 <span class="line"><span style="color:#C586C0">                continue</span><span style="color:#D4D4D4">;</span></span>
@@ -1605,7 +1610,7 @@
 <span class="line"><span style="color:#C586C0">            if</span><span style="color:#D4D4D4"> (!</span><span style="color:#9CDCFE">container</span><span style="color:#D4D4D4">) {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                //  -----  avisar de que falta el contenedor  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">                console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`⚠️ Contenedor no encontrado para Markdown Shiki: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">target</span><span style="color:#569CD6">}</span><span style="color:#CE9178"> — se omite.`</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">                log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`⚠️ Contenedor no encontrado para Markdown Shiki: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">target</span><span style="color:#569CD6">}</span><span style="color:#CE9178"> — se omite.`</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                //  -----  pasar al siguiente bloque  -----</span></span>
 <span class="line"><span style="color:#C586C0">                continue</span><span style="color:#D4D4D4">;</span></span>
@@ -1752,7 +1757,7 @@
 <span class="line"><span style="color:#DCDCAA">            removeLoadedScripts</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">src</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">            //  -----  avisar de la re-ejecución  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">            console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">log</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`🔄 Script clásico re-ejecutado: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">src</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">            log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">debug</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`🔄 Script clásico re-ejecutado: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">src</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D4D4D4">        }</span></span>
 <span class="line"></span>
@@ -1760,7 +1765,7 @@
 <span class="line"><span style="color:#C586C0">        else</span><span style="color:#C586C0"> if</span><span style="color:#D4D4D4"> (</span><span style="color:#9CDCFE">isModule</span><span style="color:#D4D4D4"> &#x26;&#x26; </span><span style="color:#DCDCAA">isScriptLoaded</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">src</span><span style="color:#D4D4D4">)) {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">            //  -----  avisar de que ya está cargado  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">            console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">log</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`🔁 Script ya cargado: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">src</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">            log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">debug</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`🔁 Script ya cargado: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">src</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">            //  -----  salir  -----</span></span>
 <span class="line"><span style="color:#C586C0">            return</span><span style="color:#D4D4D4">;</span></span>
@@ -1785,7 +1790,7 @@
 <span class="line"><span style="color:#569CD6">                const</span><span style="color:#4FC1FF"> module</span><span style="color:#D4D4D4"> = </span><span style="color:#C586C0">await</span><span style="color:#DCDCAA"> import</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">moduleUrl</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                //  -----  avisar de la importación  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">                console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">log</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`✅ Módulo importado: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">moduleUrl</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">                log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">debug</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`✅ Módulo importado: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">moduleUrl</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                //  -----  si hay función exportada, ejecutarla  -----</span></span>
 <span class="line"><span style="color:#C586C0">                if</span><span style="color:#D4D4D4"> (</span><span style="color:#9CDCFE">exportFunctionName</span><span style="color:#D4D4D4">) {</span></span>
@@ -1806,7 +1811,7 @@
 <span class="line"><span style="color:#C586C0">            catch</span><span style="color:#D4D4D4"> (</span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">) {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                //  -----  registrar el error del módulo  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">                console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">error</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`❌ Error cargando el módulo: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">src</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">                log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">error</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`❌ Error cargando el módulo: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">src</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D4D4D4">            }</span></span>
 <span class="line"></span>
@@ -1831,7 +1836,7 @@
 <span class="line"><span style="color:#9CDCFE">            scriptElement</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">onload</span><span style="color:#D4D4D4"> = () </span><span style="color:#569CD6">=></span><span style="color:#D4D4D4"> {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                //  -----  avisar de la carga  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">                console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">log</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`✅ Script cargado: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">urlWithCacheBypass</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">                log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">debug</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`✅ Script cargado: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">urlWithCacheBypass</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                //  -----  resolver la promesa  -----</span></span>
 <span class="line"><span style="color:#DCDCAA">                resolve</span><span style="color:#D4D4D4">(</span><span style="color:#569CD6">undefined</span><span style="color:#D4D4D4">);</span></span>
@@ -1842,7 +1847,7 @@
 <span class="line"><span style="color:#9CDCFE">            scriptElement</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">onerror</span><span style="color:#D4D4D4"> = (</span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">) </span><span style="color:#569CD6">=></span><span style="color:#D4D4D4"> {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                //  -----  registrar el error  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">                console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">error</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`❌ Error al cargar: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">urlWithCacheBypass</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">                log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">error</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`❌ Error al cargar: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">urlWithCacheBypass</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                //  -----  resolver igualmente  -----</span></span>
 <span class="line"><span style="color:#DCDCAA">                resolve</span><span style="color:#D4D4D4">(</span><span style="color:#569CD6">undefined</span><span style="color:#D4D4D4">);</span></span>
@@ -2016,7 +2021,7 @@
 <span class="line"><span style="color:#DCDCAA">            notifyRouteLoaded</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">route</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">            //  -----  avisar que la ruta quedó inyectada  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">            console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">log</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'-----  ruta lista:'</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">route</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">id</span><span style="color:#D4D4D4">, </span><span style="color:#CE9178">'-----'</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">            log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">section</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`ruta lista: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">route</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">id</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D4D4D4">        }</span></span>
 <span class="line"></span>
@@ -2027,7 +2032,7 @@
 <span class="line"><span style="color:#C586C0">            if</span><span style="color:#D4D4D4"> (</span><span style="color:#9CDCFE">error</span><span style="color:#569CD6"> instanceof</span><span style="color:#4EC9B0"> DOMException</span><span style="color:#D4D4D4"> &#x26;&#x26; </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">name</span><span style="color:#D4D4D4"> === </span><span style="color:#CE9178">'AbortError'</span><span style="color:#D4D4D4">) {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                //  -----  avisar de la navegación abortada  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">                console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">info</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`⏭️ Navegación abortada por una nueva navegación: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">route</span><span style="color:#D4D4D4">?.</span><span style="color:#9CDCFE">id</span><span style="color:#D4D4D4"> || </span><span style="color:#CE9178">'(sin id)'</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">                log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">info</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`⏭️ Navegación abortada por una nueva navegación: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">route</span><span style="color:#D4D4D4">?.</span><span style="color:#9CDCFE">id</span><span style="color:#D4D4D4"> || </span><span style="color:#CE9178">'(sin id)'</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                //  -----  salir sin notificar  -----</span></span>
 <span class="line"><span style="color:#C586C0">                return</span><span style="color:#D4D4D4">;</span></span>
@@ -2076,7 +2081,7 @@
 <span class="line"><span style="color:#C586C0">        if</span><span style="color:#D4D4D4"> (!</span><span style="color:#9CDCFE">entry404</span><span style="color:#D4D4D4">) {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">            //  -----  registrar que falta la ruta 404  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">            console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">error</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`No existe ruta 404 configurada (source: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">source</span><span style="color:#569CD6">}</span><span style="color:#CE9178">).`</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">            log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">error</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`No existe ruta 404 configurada (source: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">source</span><span style="color:#569CD6">}</span><span style="color:#CE9178">).`</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">            //  -----  devolver undefined  -----</span></span>
 <span class="line"><span style="color:#C586C0">            return</span><span style="color:#569CD6"> undefined</span><span style="color:#D4D4D4">;</span></span>
@@ -2090,7 +2095,7 @@
 <span class="line"><span style="color:#C586C0">        if</span><span style="color:#D4D4D4"> (!</span><span style="color:#9CDCFE">route404</span><span style="color:#D4D4D4">) {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">            //  -----  registrar el fallo al importar la 404  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">            console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">error</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`No se pudo importar la ruta 404 (source: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">source</span><span style="color:#569CD6">}</span><span style="color:#CE9178">).`</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">            log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">error</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`No se pudo importar la ruta 404 (source: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">source</span><span style="color:#569CD6">}</span><span style="color:#CE9178">).`</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">            //  -----  devolver undefined  -----</span></span>
 <span class="line"><span style="color:#C586C0">            return</span><span style="color:#569CD6"> undefined</span><span style="color:#D4D4D4">;</span></span>
@@ -2340,17 +2345,11 @@
 <span class="line"><span style="color:#6A9955">            //  -----  salir sin ejecutar el flujo de navegador  -----</span></span>
 <span class="line"><span style="color:#C586C0">            return</span><span style="color:#D4D4D4">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#6A9955">        //  -----  separar el aviso en consola  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">        console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">log</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'</span><span style="color:#D7BA7D">\n</span><span style="color:#CE9178">'</span><span style="color:#D4D4D4">);</span></span>
-<span class="line"></span>
 <span class="line"><span style="color:#6A9955">        //  -----  avisar que el motor vanilla está cargado  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">        console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'-----  vanilla-spa-core cargado  -----'</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">        log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">banner</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'cargado'</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">        //  -----  mostrar cuántas rutas declaró el sitio  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">        console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">log</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'-----  rutas en el manifiesto:'</span><span style="color:#D4D4D4">, (</span><span style="color:#9CDCFE">settings</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">routeManifest</span><span style="color:#D4D4D4"> || []).</span><span style="color:#9CDCFE">length</span><span style="color:#D4D4D4">, </span><span style="color:#CE9178">'-----'</span><span style="color:#D4D4D4">);</span></span>
-<span class="line"></span>
-<span class="line"><span style="color:#6A9955">        //  -----  separar el aviso en consola  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">        console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">log</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'</span><span style="color:#D7BA7D">\n</span><span style="color:#CE9178">'</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">        log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">section</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`rutas en el manifiesto: </span><span style="color:#569CD6">${</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">settings</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">routeManifest</span><span style="color:#D4D4D4"> || []).</span><span style="color:#9CDCFE">length</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">        //  -----  configurar click y popstate antes de la carga inicial  -----</span></span>
 <span class="line"><span style="color:#DCDCAA">        setupEventListeners</span><span style="color:#D4D4D4">();</span></span>
@@ -2407,7 +2406,7 @@
 <span class="line"><span style="color:#C586C0">            catch</span><span style="color:#D4D4D4"> (</span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">) {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                //  -----  registrar el error de la ruta inicial  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">                console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">error</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'Error cargando ruta inicial'</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">                log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">error</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'Error cargando ruta inicial'</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                //  -----  notificar el error de la ruta inicial  -----</span></span>
 <span class="line"><span style="color:#DCDCAA">                notifyRouteLoadError</span><span style="color:#D4D4D4">(</span><span style="color:#569CD6">undefined</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">, </span><span style="color:#CE9178">'init'</span><span style="color:#D4D4D4">);</span></span>
@@ -2436,7 +2435,7 @@
 <span class="line"><span style="color:#DCDCAA">    init</span><span style="color:#D4D4D4">().</span><span style="color:#DCDCAA">catch</span><span style="color:#D4D4D4">((</span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">) </span><span style="color:#569CD6">=></span><span style="color:#D4D4D4"> {</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">        //  -----  reportar un fallo no controlado del arranque  -----</span></span>
-<span class="line"><span style="color:#9CDCFE">        console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">error</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'Error inicializando vanilla-spa-core:'</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">        log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">error</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'Error inicializando vanilla-spa-core:'</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">error</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D4D4D4">    });</span></span>
 <span class="line"></span>
