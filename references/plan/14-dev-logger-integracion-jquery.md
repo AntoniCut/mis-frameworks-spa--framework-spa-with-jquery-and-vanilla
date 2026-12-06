@@ -1,6 +1,6 @@
 # Plan — Integración de `@antonydevtech/dev-logger` en `jquery-spa-core`
 
-> Estado: en definición (2026-12-06)
+> Estado: implementado (2026-12-06)
 > Spec: `specs/14-dev-logger-integracion-jquery.md`
 > Rama: `feat/dev-logger-integracion-jquery`
 
