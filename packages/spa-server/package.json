@@ -13,6 +13,9 @@
         "./stop-dev-server.js": "./src/stop-dev-server.js",
         "./stop-preview-server.js": "./src/stop-preview-server.js"
     },
+    "scripts": {
+        "test": "node --test"
+    },
     "engines": {
         "node": ">=24.0.0"
     },

@@ -293,18 +293,18 @@ framework-spa-with-jquery-and-vanilla-js-ts/
 │   ├── assets/                       # Imágenes, fuentes y favicons (Gulp lo publica en app/assets)
 │   │   └── img/logos/                # Logos del stack (header, navbar y footer) y favicon en assets/favicon/
 │   ├── markdown-shiki/               # HTML Shiki generado (no editar a mano)
-│   └── services/                     # PHP de la consulta MySQL (load-env.php, mysql/query.php)
+│   └── services/                     # PHP opcional de la demo MySQL (load-env.php, mysql/query.php)
 │
 ├── app/                              # Copia de desarrollo generada por Gulp
 ├── dist/                             # Build de producción minificado
 ├── docker/mysql/init/                # SQL del primer arranque del contenedor local
 ├── docker-compose.yml                # MySQL 8.4 local, puerto 3307
 ├── types/                            # Tipos JSDoc del dominio del sitio (rutas, plugin…)
-├── specs/                            # Specs ODD por funcionalidad (01..10)
+├── specs/                            # Specs ODD por funcionalidad (01..12)
 ├── odd/tasks/                        # Seguimiento de tareas ODD de las funcionalidades grandes
 ├── references/plan/                  # Planes y guías (publicar en npm, home y motores, scope npm)
 ├── references/env-files.md           # Guía de variables de entorno y archivos .env
-├── api/                              # Runtime Node unificado (health, MySQL, tareas)
+├── api/                              # Runtime Node opcional (health, MySQL, tareas)
 ├── infra/                            # systemd, nginx (subdominio mis-frameworks-spa) y provision del API
 ├── packages/spa-server/              # @antonydevtech/spa-server: dev, preview y SITE_BASE
 ├── packages/spa-build/               # @antonydevtech/spa-build: Gulp, Shiki, types/
@@ -330,13 +330,25 @@ El motor está en **`@antonydevtech/spa-build`** (`packages/spa-build/`). El pro
 
 ---
 
+## API y services opcionales
+
+`api/` y `src/services/` son código del proyecto, no del framework. Un proyecto frontend-only no los necesita.
+
+- Si existe `api/src/app.js` y exporta `createApp()`, `packages/spa-server/src/dev-server.js` monta la app en `{SITE_BASE}/api` (con `SITE_BASE` vacío, `/api`). Sin el archivo, `pnpm dev` arranca sin `/api`.
+- Si el archivo existe pero no exporta `createApp()`, el arranque falla con un mensaje que nombra el archivo y el contrato.
+- `api/src/app.js` es también el entrypoint de producción (`api/src/server.js`, puerto `3300`).
+- `src/services/` se copia a `app/services/` solo si existe; el handler PHP solo ejecuta archivos `.php` existentes.
+- Un starter con backend incluye `api/`, `src/services/`, PHP/MySQL y las dependencias `express` y `mysql2`. Uno frontend-only no incluye `demos/backend/*` ni sus enlaces.
+
+---
+
 ## Consulta MySQL
 
 La página `demos/backend/php-con-mysql` no abre MySQL desde el navegador. El formulario hace `POST` a `app/services/mysql/query.php` con `{ "sql": "..." }` y pinta el JSON.
 
 `demos/backend/php` hace `POST` a `app/services/php/validate.php`. Ese PHP no usa base de datos y responde igual en `pnpm dev`, en preview y en el VPS.
 
-`demos/backend/node-express` consume `api/tasks` y `demos/backend/node-mysql` consume `api/mysql/query`, ambos relativos al `<base>`. Los routers viven en `api/src/` y los monta `pnpm dev` en `/api` (con `SITE_BASE` vacío). El mismo proceso, en `127.0.0.1:3300`, lo levanta systemd (`jquery-and-vanilla-node`) en el VPS. Nginx en `mis-frameworks-spa.antonydev.tech` proxya `/api/` hacia ese puerto (`infra/nginx/mis-frameworks-spa.antonydev.tech-api.conf`). El `jquery-node` legado del sitio v5 sigue en `127.0.0.1:3200`. `pnpm preview` no monta `/api`: esas páginas muestran el fallo en el DOM.
+`demos/backend/node-express` consume `api/tasks` y `demos/backend/node-mysql` consume `api/mysql/query`, ambos relativos al `<base>`. Los routers viven en `api/src/` y los compone `api/src/app.js`; `pnpm dev` monta esa app en `/api` (con `SITE_BASE` vacío) si existe. El mismo proceso, en `127.0.0.1:3300`, lo levanta systemd (`jquery-and-vanilla-node`) en el VPS. Nginx en `mis-frameworks-spa.antonydev.tech` proxya `/api/` hacia ese puerto (`infra/nginx/mis-frameworks-spa.antonydev.tech-api.conf`). El `jquery-node` legado del sitio v5 sigue en `127.0.0.1:3200`. `pnpm preview` no monta `/api`: esas páginas muestran el fallo en el DOM.
 
 Ese PHP es el mismo en desarrollo y en el VPS. Sin el proceso Node, un `POST` a `api/mysql/query` cae en `index.html` y responde **405** con HTML.
 

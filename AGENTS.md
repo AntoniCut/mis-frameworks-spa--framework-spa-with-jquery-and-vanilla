@@ -87,11 +87,22 @@ Los tipos del **proyecto** están en `types/route.d.js`, `types/route-manifest.d
 - En jQuery la inyección de vistas usa `jQuery.load()` y `.html()`; es el contrato del plugin y no se sustituye. En vanilla el motor usa `fetch`, `DOMParser` y `DocumentFragment`, sin `innerHTML`.
 - Una sola copia del vendor ESM: `app/framework/jquery-spa-core/libs/jquery-module/jquery/` (no duplicar en `app/libs/jquery-module/`).
 
+## API y services opcionales
+
+`api/` y `src/services/` son código del proyecto, no del framework. Un proyecto frontend-only no los necesita: no incluye `api/`, `src/services/`, PHP, MySQL ni variables `MYSQL_*`.
+
+- **API:** si existe `api/src/app.js` y exporta `createApp()`, `packages/spa-server/src/dev-server.js` monta esa app en `{SITE_BASE}/api` (con `SITE_BASE` vacío, `/api`). Sin el archivo, el dev-server arranca y no monta `/api`.
+- Si `api/src/app.js` existe pero no exporta `createApp()`, el arranque falla con un mensaje que nombra el archivo y el contrato. No se ignora en silencio.
+- `api/src/app.js` es el mismo entrypoint que usa producción (`api/src/server.js`, puerto `3300`). No dupliques la composición de routers: agrega los routers ahí.
+- **Services:** `src/services/` se copia a `app/services/` solo si la carpeta existe. El handler PHP del dev-server solo actúa sobre archivos `.php` existentes. Sin `src/services/` no hace falta `php-cgi` ni MySQL para levantar `pnpm dev`.
+- Un starter con backend (`starter-jquery-full` o equivalente) incluye `api/`, `src/services/`, PHP/MySQL y declara `express` y `mysql2` en las dependencias de `api/`.
+- Un starter frontend-only no incluye `demos/backend/*` ni sus enlaces en navbar, footer y home.
+
 ## Consulta MySQL
 
 La página `demos/backend/php-con-mysql` hace `POST` a `app/services/mysql/query.php`. Ese PHP está en `src/services/mysql/query.php` y Gulp lo copia a `app/services/` y luego a `dist/`. El navegador lo pide igual en `pnpm dev` y en Nginx.
 
-La página `demos/backend/node-mysql` hace `POST` a `api/mysql/query`, relativo al `<base>`. El handler vive en `api/src/mysql-query.js` y exporta `createApiRouter()`. `packages/spa-server/src/dev-server.js` (import dinámico desde `api/`) y el proceso de producción (`api/src/server.js`, puerto `3300`) montan ese router junto con `api/src/tasks-router.js`. `pnpm preview` no lo monta.
+La página `demos/backend/node-mysql` hace `POST` a `api/mysql/query`, relativo al `<base>`. El handler vive en `api/src/mysql-query.js` y exporta `createApiRouter()`. `api/src/app.js` compone ese router con `api/src/tasks-router.js`; `packages/spa-server/src/dev-server.js` monta `api/src/app.js` si existe y el proceso de producción (`api/src/server.js`, puerto `3300`) usa la misma app. `pnpm preview` no lo monta.
 
 - No cambies el `fetch` de la página PHP a `api/mysql/query`. Son dos entradas del mismo contrato.
 - En el VPS, el subdominio `mis-frameworks-spa.antonydev.tech` incluye `infra/nginx/mis-frameworks-spa.antonydev.tech-api.conf` como `location ^~ /framework-spa-with-jquery-and-vanilla/api/` hacia `127.0.0.1:3300`. El `3200` queda para el `jquery-node` legado. Con el `SITE_BASE` de este demo, las páginas piden `api/...` relativo al `<base>`. Sin ese proceso, el `POST` cae en `index.html` y responde 405 con HTML.
@@ -103,7 +114,7 @@ La página `demos/backend/node-mysql` hace `POST` a `api/mysql/query`, relativo 
 
 ### Dependencias de `api/`
 
-`api/` es miembro del workspace de `pnpm-workspace.yaml`. Las versiones compartidas con la raíz se declaran **solo** en el bloque `catalog` de ese archivo y los manifiestos las referencian con `"catalog:"`. Así dev y producción resuelven la misma versión y no hay dos listas que sincronizar a mano.
+`api/` es opcional: un proyecto frontend-only no lo incluye ni instala `express`/`mysql2`. En este monorepo es miembro del workspace de `pnpm-workspace.yaml`. Las versiones compartidas con la raíz se declaran **solo** en el bloque `catalog` de ese archivo y los manifiestos las referencian con `"catalog:"`. Así dev y producción resuelven la misma versión y no hay dos listas que sincronizar a mano.
 
 - `pnpm install` en la raíz cubre las dos zonas: hay un único `pnpm-lock.yaml` versionado.
 - `allowBuilds` del workspace deja correr los scripts de `sharp` y `@parcel/watcher`. pnpm 10+ los bloquea por defecto y sin ellos falla el build.
@@ -114,7 +125,7 @@ La página `demos/backend/node-mysql` hace `POST` a `api/mysql/query`, relativo 
 
 `demos/backend/php` hace `POST` a `app/services/php/validate.php` (`src/services/php/validate.php`). Gulp lo copia igual que el PHP de MySQL. No usa `.env` ni la base.
 
-`demos/backend/node-express` hace `GET`, `POST` y `DELETE` a `api/tasks`, relativo al `<base>`. El router está en `api/src/tasks-router.js`. `packages/spa-server/src/dev-server.js` lo monta en `{SITE_BASE}/api` (con `SITE_BASE` vacío, `/api`). En producción lo sirve `jquery-and-vanilla-node` detrás del fragmento nginx del subdominio. Preview no ejecuta ese proceso: la página tiene que mostrar el fallo en el DOM.
+`demos/backend/node-express` hace `GET`, `POST` y `DELETE` a `api/tasks`, relativo al `<base>`. El router está en `api/src/tasks-router.js` y lo compone `api/src/app.js`. `packages/spa-server/src/dev-server.js` monta esa app en `{SITE_BASE}/api` (con `SITE_BASE` vacío, `/api`) si existe. En producción lo sirve `jquery-and-vanilla-node` detrás del fragmento nginx del subdominio. Preview no ejecuta ese proceso: la página tiene que mostrar el fallo en el DOM.
 
 ## Convenciones de código
 
@@ -145,7 +156,7 @@ pnpm stop:dev
 pnpm refresh      # regenera app/ sin quedar a la escucha
 pnpm code-highlight
 pnpm build
-pnpm test         # tests de integración del API (node:test)
+pnpm test         # tests del API y del cargador de spa-server (node:test)
 pnpm preview      # sirve dist/ en :8765 y abre el navegador
 ```
 
@@ -159,4 +170,5 @@ El detalle de cada script está en `package.json` → `scriptsDoc` y en el READM
 - No commitear `.env`, `.env.production`, `deploy.sh`, `node_modules/` ni `prompts/`. El `pnpm-lock.yaml` sí se versiona.
 - No cambiar `base` en un solo archivo.
 - No duplicar lógica de navbar o de carga de rutas fuera del plugin que ya la posee.
+- No acoples los paquetes de `packages/` a `api/` ni a `src/services/`: son opcionales. El único contrato es `api/src/app.js` con `createApp()`.
 - No dar por hecho que el curso `escuelait` y este prototipo deben quedar idénticos: si se trae una mejora, se adapta a la estructura de v5.
