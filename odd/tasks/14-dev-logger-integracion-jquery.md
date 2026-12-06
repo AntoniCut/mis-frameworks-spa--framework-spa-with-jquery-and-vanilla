@@ -1,0 +1,63 @@
+# ODD — SPEC 14 Integración de `@antonydevtech/dev-logger` en `jquery-spa-core`
+
+Objetivo, alcance y criterios: `specs/14-dev-logger-integracion-jquery.md` (fuente de verdad, no se copia aquí).
+Rama: `feat/dev-logger-integracion-jquery` (desde `main` limpio, `10e3f02`). Entrega: commits del usuario, uno por checkpoint. Verificación: `pnpm --filter @antonydevtech/spa-build test`, `pnpm test`, `pnpm refresh`, `pnpm build`, greps y smoke en navegador.
+
+## Specs
+
+- S1 — Infraestructura: claves `devLogger`/`devLoggerApp`, `paths.devLogger`, tipos, test de `build-paths`, `copyFrameworkDevLogger`, watcher, import map en los dos motores y dependencia workspace del core.
+- S2 — Contrato de logging: `createLogger` por archivo con scope `jquery-spa-core/<archivo>` y `version: '5.0.0'`; `level` y `color` por defecto; argumentos crudos.
+- S3 — Piloto núcleo: reemplazo de las 20 llamadas de `start.js` y las 50 del plugin v5; banner del plugin con `log.banner`.
+- S4 — Piloto loaders: reemplazo de las 26 llamadas del loader ESM y de la cadena clásica de `libs/`; vendors minificados intactos; regla de `libs/` aclarada en `AGENTS.md`.
+- S5 — Documentación y cierre: `AGENTS.md`, `README.md`, spec y ODD; verificación de `app/`, `dist/`, greps, tests y smoke.
+
+## Tasks
+
+- [x] T1 — S1-S5 — inline — rama, spec, plan y ODD. Rama `feat/dev-logger-integracion-jquery` desde `main` limpio (`10e3f02`). Creados `specs/14-dev-logger-integracion-jquery.md`, `references/plan/14-dev-logger-integracion-jquery.md` y `odd/tasks/14-dev-logger-integracion-jquery.md`. Sin commit; el usuario revisa.
+- [ ] T2 — S1 — inline — config, paths y tipos. `spa.config.js` y `.example` con `devLogger`/`devLoggerApp`; `build-paths.js` con `devLogger`; tipos de config y paths; `test/build-paths.test.js` con defaults y overrides; script `test` y filtro en el `pnpm test` raíz. Sin commit; el usuario revisa.
+- [ ] T3 — S1 — inline — copia e import map. `copyFrameworkDevLogger` en `create-gulp-tasks.js`, sumada a `buildSources`, `watchers` y el mapa de tareas; entrada en los dos bloques de `index.html`; dependencia workspace en `packages/jquery-spa-core/package.json`; `pnpm install`. Verificado con `pnpm refresh`. Sin commit; el usuario revisa.
+- [ ] T4 — S2, S3 — inline — núcleo. Reemplazo de `start.js` y del plugin v5 con los scopes y niveles del inventario; banner del plugin. Sin commit; el usuario revisa.
+- [ ] T5 — S2, S4 — inline — loaders. Reemplazo del loader ESM y de la cadena clásica; vendors intactos. Sin commit; el usuario revisa.
+- [ ] T6 — S5 — inline — docs y cierre. `AGENTS.md`, `README.md`, criterios marcados, verificación completa y ODD cerrado. Sin commit; el usuario revisa.
+
+## Log
+
+- L1 (2026-12-06, pedido original, verbatim):
+
+```text
+Spec 14
+```
+
+- L2 (2026-12-06, alcance de la spec, verbatim):
+
+```text
+Estas son las 4 specs que hay que hacer:
+
+Spec	Alcance	                                                                                                                Depende de
+
+  14	    Infra de integración + piloto jquery-spa-core: copia a app/framework/dev-logger/ con spa-build, 
+            import map, scope/version por archivo, reemplazo en plugin/core. 
+            Inventario previo de console.* y a qué nivel va cada uno.	                                                               —
+
+  15	    Adopción del mismo patrón en vanilla-spa-core, spa-server y src/. Sin reabrir la infra.	                                  14
+
+  16	    No-op de producción: decidir el swap (index.prod.js copiado a un entrypoint estable vs reescribir el import map), 
+            la señal (NODE_ENV/spa.config), si sobrevive algo (warn/error) y test del build.	                                      14
+
+  17	    Publicación en npm: private, files, publishConfig, repository, README, 
+            versión y qué entrypoint se publica; pnpm pack + dry-run.	                                                             14-16
+```
+
+- L3 (2026-12-06, alcance en `libs/`, verbatim):
+
+```text
+El paso 1. todos los console.* son sustituidos por el dev-logger. los vendor de jquery UI son de la libreria de jquery UI. Ahi no tocar
+```
+
+- L4 (2026-12-06, aprobación, verbatim):
+
+```text
+Dale
+```
+
+- L5 (2026-12-06, decisiones de T1): la SPEC 14 cubre la infraestructura más el piloto completo de `jquery-spa-core`; la SPEC 15 adopta vanilla, `spa-server` y `src/` sin reabrir la infra; la 16 define el no-op y la 17 publica. La copia es engine-agnóstica en `buildSources` y el import map se agrega a los dos bloques de `index.html` para que la 15 no toque `index.html`. Cada archivo declara su logger con `scope: 'jquery-spa-core/<archivo>'` y `version: '5.0.0'`; `level` y `color` quedan por defecto. Los `console.error` de fallback recuperado bajan a `warn`; los `console.warn` de confirmación suben a `success`; los `console.log('\n')` se eliminan. Los loaders escritos a mano de `libs/` entran; los vendors minificados y `libs/jquery-ui/` no. Se agrega test de `build-paths` y dependencia workspace del core. Sin commit; el usuario revisa.
