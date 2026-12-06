@@ -13,7 +13,7 @@ Rama: `feat/dev-logger-no-op-produccion` (desde `main` limpio, `50d7b4e`). Entre
 ## Tasks
 
 - [x] T1 — S1-S4 — inline — rama, spec, plan y ODD. Rama `feat/dev-logger-no-op-produccion` desde `main` limpio (`50d7b4e`). Creados `specs/16-dev-logger-no-op-produccion.md`, `references/plan/16-dev-logger-no-op-produccion.md` y `odd/tasks/16-dev-logger-no-op-produccion.md`. Sin commit; el usuario revisa.
-- [ ] T2 — S1 — inline — no-op runtime y su test. Pendiente.
+- [x] T2 — S1 — inline — no-op runtime y su test. Creados `packages/dev-logger/src/index.prod.js` y `packages/dev-logger/test/dev-logger-prod.test.js`; 7 tests nuevos y 20/20 en el paquete. Sin commit; el usuario revisa.
 - [ ] T3 — S2, S3 — inline — helper, tarea de build y tests. Pendiente.
 - [ ] T4 — S4 — inline — docs, verificación completa y cierre. Pendiente.
 
@@ -50,3 +50,5 @@ adelante
 - L4 (2026-12-06, decisiones de T1): la SPEC 16 usa entrypoint estable en `dist/`, la tarea `build` como señal (sin `NODE_ENV` ni `spa.config`) y conserva solo `warn`/`error` con prefijo `[scope]`. El no-op no importa `levels.js` ni `renderers.js`; el build borra los tres archivos de desarrollo de `dist/` y conserva `global.js`. `app/` sigue con el logger completo. El import map no se toca. Fuera de alcance: `spa-loading-effect`, `spa-server`, `api/`, vendors y publicación npm. Sin commit; el usuario revisa.
 
 - L5 (2026-12-06, T1 verificado): rama `feat/dev-logger-no-op-produccion` desde `main` limpio (`50d7b4e`). Creados `specs/16-dev-logger-no-op-produccion.md`, `references/plan/16-dev-logger-no-op-produccion.md` y este ODD. `git status` muestra solo esos tres archivos nuevos. Sin commit; el usuario revisa antes de T2.
+
+- L6 (2026-12-06, T2 verificado): no-op runtime. `packages/dev-logger/src/index.prod.js` exporta `createLogger` con logger congelado; `banner`, `section`, `debug`, `info` y `success` son no-op; `warn` y `error` usan `console.warn`/`console.error` con prefijo plano `[scope]` y argumentos crudos; sin imports, sin `%c`, sin `LEVELS` ni renderizadores. Tolera `scope` ausente o no texto, `level: 'silent'` y consolas sin `warn`/`error`. `packages/dev-logger/test/dev-logger-prod.test.js` suma 7 tests; `pnpm --filter @antonydevtech/dev-logger test` da 20/20 (13 existentes + 7 nuevos). `node --check` pasa en los dos archivos. `Risk: none`: entrypoint nuevo, no reemplaza al logger de desarrollo ni cambia la API existente. Sin commit; el usuario revisa antes de T3.

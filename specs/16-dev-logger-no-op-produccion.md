@@ -140,11 +140,11 @@ log.error('fallo');     // console.error('[jquery-spa-core/start]', 'fallo')
 
 ## Criterios de aceptación
 
-- [ ] Existe `packages/dev-logger/src/index.prod.js` y no importa `levels.js` ni `renderers.js`.
-- [ ] `createLogger` devuelve un logger congelado con los siete métodos.
-- [ ] `banner`, `section`, `debug`, `info` y `success` son no-op en producción.
-- [ ] `warn` y `error` llaman a `console.warn`/`console.error` con prefijo `[scope]` y argumentos crudos.
-- [ ] `scope` ausente, `level: 'silent'` y una consola sin `warn`/`error` no rompen.
+- [x] Existe `packages/dev-logger/src/index.prod.js` y no importa `levels.js` ni `renderers.js`.
+- [x] `createLogger` devuelve un logger congelado con los siete métodos.
+- [x] `banner`, `section`, `debug`, `info` y `success` son no-op en producción.
+- [x] `warn` y `error` llaman a `console.warn`/`console.error` con prefijo `[scope]` y argumentos crudos.
+- [x] `scope` ausente, `level: 'silent'` y una consola sin `warn`/`error` no rompen.
 - [ ] `pnpm build` deja `dist/app/framework/dev-logger/` con solo `index.js` y `global.js`.
 - [ ] `dist/app/framework/dev-logger/index.js` contiene `console.warn`/`console.error` y no contiene `%c`, banner ni `LEVELS`.
 - [ ] `dist/index.html` conserva el import map hacia `./app/framework/dev-logger/index.js`.
@@ -160,7 +160,7 @@ log.error('fallo');     // console.error('[jquery-spa-core/start]', 'fallo')
 
 | Comando / comprobación | Resultado |
 | --- | --- |
-| `pnpm --filter @antonydevtech/dev-logger test` | Pendiente |
+| `pnpm --filter @antonydevtech/dev-logger test` | 20/20 (13 existentes + 7 del no-op, 2026-12-06) |
 | `pnpm --filter @antonydevtech/spa-build test` | Pendiente |
 | `pnpm test` | Pendiente |
 | `SPA_ENGINE=jquery pnpm build` | Pendiente |
