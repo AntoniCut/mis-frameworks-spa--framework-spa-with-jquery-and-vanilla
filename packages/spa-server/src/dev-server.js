@@ -35,6 +35,9 @@ import { resolveConfiguredEngine, resolveEngineShell } from './engine-shell.js';
 //  -----  primer puerto libre a partir del de partida  -----
 import { findAvailablePort } from './find-available-port.js';
 
+//  -----  entrypoint opcional del API del proyecto  -----
+import { loadProjectApiApp } from './project-api.js';
+
 
 /** - `prefijo URL que usa el base href del proyecto (SITE_BASE del .env)` */
 const DEV_ROUTE_BASE = base;
@@ -49,36 +52,6 @@ const PROJECT_ROOT = process.cwd();
 const SPA_ENTRY_FILE = path.join(PROJECT_ROOT, 'index.html');
 
 
-
-/**
- * ---------------------------------------------------
- * -----  `loadProjectApiRouters(projectRoot)`  -----
- * ---------------------------------------------------
- * - Carga los routers demo de `api/` del proyecto sin importar desde `src/`.
- * @param {string} projectRoot - Raíz del proyecto consumidor.
- * @return {Promise<{ createApiRouter: () => import('express').Router, createTasksRouter: () => import('express').Router }>} - Fábricas de routers del demo.
- */
-const loadProjectApiRouters = async (projectRoot) => {
-
-    /** - `url del módulo mysql-query del proyecto` */
-    const mysqlQueryModuleUrl = pathToFileURL(path.join(projectRoot, 'api/src/mysql-query.js')).href;
-
-    /** - `url del módulo tasks-router del proyecto` */
-    const tasksRouterModuleUrl = pathToFileURL(path.join(projectRoot, 'api/src/tasks-router.js')).href;
-
-    /** - `módulo de consulta mysql del demo` */
-    const mysqlQueryModule = await import(mysqlQueryModuleUrl);
-
-    /** - `módulo crud de tareas del demo` */
-    const tasksRouterModule = await import(tasksRouterModuleUrl);
-
-    //  -----  devolver las fábricas que exporta cada módulo  -----
-    return {
-
-        createApiRouter: mysqlQueryModule.createApiRouter,
-        createTasksRouter: tasksRouterModule.createTasksRouter,
-    };
-};
 
 /** 
  * -------------------------------------
@@ -134,7 +107,7 @@ const loadProjectEngine = async (projectRoot) => {
     /** - `url del config del proyecto` */
     const configModuleUrl = pathToFileURL(path.join(projectRoot, 'spa.config.js')).href;
 
-    /** - `módulo del config del proyecto` */
+    /** @type {{ default?: { engine?: unknown } }} - `módulo del config del proyecto` */
     const configModule = await import(configModuleUrl);
 
     //  -----  devolver el motor validado  -----
@@ -552,8 +525,13 @@ if (devServerPort !== DEV_SERVER_PORT) {
 }
 
 
-/** - `routers de api del proyecto, cargados desde projectRoot` */
-const { createApiRouter, createTasksRouter } = await loadProjectApiRouters(PROJECT_ROOT);
+/** - `fábrica de la app del API del proyecto, o null si no existe` */
+const createProjectApiApp = await loadProjectApiApp(PROJECT_ROOT);
+
+//  -----  avisar si el proyecto no expone API  -----
+if (!createProjectApiApp)
+    //  -----  informar que no se monta /api  -----
+    console.log('API del proyecto no montada: no existe api/src/app.js.');
 
 
 
@@ -563,11 +541,15 @@ app.use(redirectRootToBase);
 //  -----  ejecutar los php con php-cgi  -----
 app.use(makePhpHandler(PROJECT_ROOT, devServerPort));
 
-//  -----  montar health y la consulta mysql bajo la base del sitio  -----
-app.use(`${DEV_ROUTE_BASE}/api`, createApiRouter());
+//  -----  montar la API del proyecto si existe  -----
+if (createProjectApiApp) {
 
-//  -----  montar el crud de tareas bajo la base del sitio  -----
-app.use(`${DEV_ROUTE_BASE}/api`, createTasksRouter());
+    //  -----  montar la app del proyecto bajo /api  -----
+    app.use(`${DEV_ROUTE_BASE}/api`, createProjectApiApp());
+
+    //  -----  avisar la ruta de la API  -----
+    console.log(`API del proyecto montada en ${DEV_ROUTE_BASE}/api.`);
+}
 
 //  -----  servir estáticos bajo la base, sin index automático  -----
 app.use(DEV_ROUTE_BASE, express.static(PROJECT_ROOT, { index: false }));
