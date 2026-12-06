@@ -15,7 +15,7 @@ Rama: `feat/dev-logger` (desde `main` limpio, `11e2c70`). Entrega: commits del u
 
 - [x] T1 — S1-S5 — inline — rama, spec, plan y ODD. Rama `feat/dev-logger` desde `main` limpio (`11e2c70`). Creados `specs/13-dev-logger.md`, `references/plan/13-dev-logger.md` y `odd/tasks/13-dev-logger.md`. Sin commit; el usuario revisa.
 - [x] T2 — S1-S4 — inline — core del paquete. `packages/dev-logger/package.json` (`0.1.0`, ESM, sin dependencias), `src/levels.js`, `src/renderers.js`, `src/index.js` y tipos en `types/dev-logger.d.js` + `types/dev-logger-package.d.ts`. Smoke con `node --input-type=module`: salida plana, `%c`, filtro `warn`, `silent` en cero llamadas, logger congelado y objeto pasado por referencia. Sin tests formales ni registro en workspace todavía. Sin commit; el usuario revisa.
-- [ ] T3 — S1, S5 — pendiente — `test/dev-logger.test.js` con consola falsa, registro en `pnpm-workspace.yaml` y `jsconfig.json`, script `test` del paquete y `pnpm test` raíz, `pnpm install`.
+- [x] T3 — S1, S5 — inline — tests y registro. `test/dev-logger.test.js` con consola falsa y 13 casos: validaciones, logger congelado, métodos por nivel, `auto` plano en Node, `%c`, objeto crudo como primer argumento, filtro, `silent`, banner, `section`, respaldo a `log` y objetos por referencia. Registro en `pnpm-workspace.yaml` y `jsconfig.json`; script `test` del paquete y `pnpm test` raíz; `pnpm install` actualiza `pnpm-lock.yaml` con `packages/dev-logger: {}`. `pnpm --filter @antonydevtech/dev-logger test` 13/13 y `pnpm test` 28/28 (API 11 + `spa-server` 4 + `dev-logger` 13). Sin commit; el usuario revisa.
 - [ ] T4 — S5 — pendiente — `AGENTS.md` (lista de paquetes y comando de test) y tabla de verificación de la spec.
 - [ ] T5 — S1-S5 — pendiente — verificación final: tests del paquete y raíz, `rg "console\\s*="`, `rg` de imports al repo, `git diff --check`.
 
@@ -42,3 +42,11 @@ antes de commitear, añade la tarea en odd/
 
 - L5 (2026-12-06, T1): rama `feat/dev-logger` creada desde `main` limpio (`11e2c70`). Spec 13 y plan 13 escritos; la spec queda en estado "En implementación". Sin commit; el usuario revisa.
 - L6 (2026-12-06, T2 verificado): core del paquete creado. Smoke con Node 24, sin DOM: `banner`/`section` en texto plano; `info`/`success` por `log`, `warn` por `warn`, `error` por `error`, `debug` por `debug`; `color: true` emite `%c`; `level: 'warn'` deja pasar solo `warn` y `error`; `level: 'silent'` deja la consola en cero llamadas; `Object.isFrozen(log)` es `true`; el objeto pasado a `info` conserva la referencia. `node --check` no aplica al ESM del paquete, el smoke de import cubre `index.js`, `levels.js` y `renderers.js`. Sin commit; el usuario revisa.
+- L7 (2026-12-06, T3 verificado): 13 tests con `node:test` y consola falsa, todos en verde. `pnpm --filter @antonydevtech/dev-logger test` 13/13; `pnpm test` raíz 28/28 (API 11 + `spa-server` 4 + `dev-logger` 13). Registro en `pnpm-workspace.yaml` y `jsconfig.json`; `pnpm-lock.yaml` suma `packages/dev-logger: {}`. `grep` sin coincidencias para `console =` y para imports a `src/`/`packages/` desde `packages/dev-logger/src`. `git diff --check` limpio con `core.whitespace=cr-at-eol` porque `jsconfig.json` está versionado en CRLF (i/crlf, w/crlf); se preservó el fin de línea. Sin commit; el usuario revisa.
+- L8 (2026-12-06, corrección del usuario, verbatim):
+
+```text
+en la specs-13 falta el apartado del plan de implementacion
+```
+
+  Se agregó `## Plan de implementación` a `specs/13-dev-logger.md`, antes de los criterios de aceptación, con los cinco pasos del plan 13. Sin commit; el usuario revisa.

@@ -90,6 +90,14 @@ log.debug('estado interno', state);
 - Plano: `[scope] mensaje` en una sola llamada a la consola; el `banner()` y `section()` agregan separadores `-----`.
 - `banner(message?)` arma `-----  scope  -  versión X  -  message  -----` con las partes presentes.
 
+## Plan de implementación
+
+1. Crear la rama `feat/dev-logger`, esta spec, el plan y el ODD.
+2. Crear `packages/dev-logger/` con `levels.js`, `renderers.js` e `index.js` y sus tipos JSDoc.
+3. Registrar el paquete en `pnpm-workspace.yaml`, `jsconfig.json` y el `pnpm test` raíz.
+4. Escribir los tests con `node:test` y consola falsa.
+5. Documentar el paquete en `AGENTS.md` y completar la verificación de esta spec.
+
 ## Criterios de aceptación
 
 - [ ] Existe `packages/dev-logger/` como `@antonydevtech/dev-logger` en el workspace, sin dependencias.
