@@ -1,6 +1,6 @@
 # Plan — No-op de producción de `@antonydevtech/dev-logger`
 
-> Estado: en implementación (2026-12-06)
+> Estado: implementado (2026-12-06)
 > Spec: `specs/16-dev-logger-no-op-produccion.md`
 > Rama: `feat/dev-logger-no-op-produccion`
 

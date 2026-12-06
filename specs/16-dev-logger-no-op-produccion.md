@@ -1,6 +1,6 @@
 # SPEC 16 — No-op de producción de `@antonydevtech/dev-logger`
 
-> **Estado:** Aprobada
+> **Estado:** Implementada
 > **Depende de:** SPEC 14 (`specs/14-dev-logger-integracion-jquery.md`), SPEC 15 (`specs/15-dev-logger-integracion-vanilla-server-src.md`)
 > **Referencia:** `references/plan/16-dev-logger-no-op-produccion.md`
 > **Fecha:** 2026-12-06
@@ -150,11 +150,11 @@ log.error('fallo');     // console.error('[jquery-spa-core/start]', 'fallo')
 - [x] `dist/index.html` conserva el import map hacia `./app/framework/dev-logger/index.js`.
 - [x] `app/framework/dev-logger/` conserva el logger completo de desarrollo.
 - [x] Los tests de `dev-logger` y `spa-build` pasan con `pnpm test`.
-- [ ] `SPA_ENGINE=jquery pnpm build` y `SPA_ENGINE=vanilla pnpm build` terminan sin errores.
-- [ ] Smoke en `pnpm preview`: sin banner ni `info`/`debug`/`success`; solo warn/error si se provoca.
-- [ ] Smoke en `pnpm dev`: el logger completo sigue mostrando scopes.
-- [ ] `AGENTS.md` y `README.md` documentan el swap, la señal y qué sobrevive.
-- [ ] `git diff --check` limpio con `core.whitespace=cr-at-eol`.
+- [x] `SPA_ENGINE=jquery pnpm build` y `SPA_ENGINE=vanilla pnpm build` terminan sin errores.
+- [x] Smoke en `pnpm preview`: sin banner ni `info`/`debug`/`success`; solo warn/error si se provoca.
+- [x] Smoke en `pnpm dev`: el logger completo sigue mostrando scopes.
+- [x] `AGENTS.md` y `README.md` documentan el swap, la señal y qué sobrevive.
+- [x] `git diff --check` limpio con `core.whitespace=cr-at-eol`.
 
 ## Verificación
 
@@ -163,14 +163,15 @@ log.error('fallo');     // console.error('[jquery-spa-core/start]', 'fallo')
 | `pnpm --filter @antonydevtech/dev-logger test` | 20/20 (13 existentes + 7 del no-op, 2026-12-06) |
 | `pnpm --filter @antonydevtech/spa-build test` | 5/5 (2 existentes + 3 del swap, 2026-12-06) |
 | `pnpm test` | 40/40: API 11 + `spa-server` 4 + `spa-build` 5 + `dev-logger` 20 (2026-12-06) |
-| `SPA_ENGINE=jquery pnpm build` | Pendiente |
-| `SPA_ENGINE=vanilla pnpm build` | OK con `.env` vanilla (2026-12-06) |
+| `SPA_ENGINE=jquery pnpm build` | OK; `dist` con `global.js` e `index.js` (2026-12-06) |
+| `SPA_ENGINE=vanilla pnpm build` | OK; `dist` con `global.js` e `index.js` (2026-12-06) |
 | `ls dist/app/framework/dev-logger` | `global.js`, `index.js` (2026-12-06) |
-| `dist/index.html` import map | `./app/framework/dev-logger/index.js` (2026-12-06) |
+| `dist/index.html` import map | `./app/framework/dev-logger/index.js` en ambos motores (2026-12-06) |
 | `dist/app/framework/dev-logger/index.js` | Conserva `warn`/`error`; sin `%c`, banner ni `LEVELS` (2026-12-06) |
-| Smoke `pnpm preview` | Pendiente |
-| Smoke `pnpm dev` | Pendiente |
-| `git diff --check` | Pendiente |
+| Smoke `pnpm preview` | 0 errores; 2 warn del no-op con `[vanilla-spa-core/spa-loader-content-html]`; sin banner ni `info`/`debug`/`success` (2026-12-06) |
+| Smoke `pnpm dev` | 16 mensajes con scopes, banner, `section`, `success` y `debug`; 0 errores (2026-12-06) |
+| `AGENTS.md` y `README.md` | Swap, señal y supervivencia documentados (2026-12-06) |
+| `git diff --check` | Limpio (2026-12-06) |
 
 ## Decisiones
 
