@@ -19,6 +19,7 @@ packages:
   - packages/jquery-spa-core
   - packages/vanilla-spa-core
   - packages/spa-loading-effect
+  - packages/dev-logger
 
 allowBuilds:
   '@parcel/watcher': true
