@@ -5,9 +5,9 @@
 */
 
 
-
 //  -----  tipos del logger de desarrollo  -----
 /// <reference path="../types/dev-logger.d.js" />
+
 
 //  -----  niveles y método de consola de cada salida  -----
 import { CONSOLE_METHODS, LEVELS } from './levels.js';
@@ -42,7 +42,7 @@ const isBrowserConsoleAvailable = () => {
  * -----  `resolveConsoleMethod(consoleLike, methodName)`  -----
  * -------------------------------------------------------------
  * - Devuelve el método de consola pedido con respaldo a `log`.
- * @param {Console} consoleLike - Consola de salida.
+ * @param {DevLoggerConsole} consoleLike - Consola de salida.
  * @param {'log'|'debug'|'warn'|'error'} methodName - Método pedido.
  * @return {(...data: unknown[]) => void} - `Método listo para invocar`.
  */
