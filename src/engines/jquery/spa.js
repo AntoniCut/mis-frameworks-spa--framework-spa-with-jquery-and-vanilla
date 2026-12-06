@@ -9,6 +9,17 @@ import { base } from '../../routes/paths.js';
 import { routeManifest } from '../../routes/route-manifest.js';
 import { loadJQueryUILib } from '@antonydevtech/jquery-spa-core/libs/jquery-module/loader/load-jquery-ui-by-import.js';
 
+//  -----  logger de desarrollo del sitio  -----
+import { createLogger } from '@antonydevtech/dev-logger';
+
+
+
+/** - `logger del arranque del motor jquery` */
+const log = createLogger({
+    scope: 'site/engines/jquery',
+    version: '1.0.0',
+});
+
 
 
 /**
@@ -28,9 +39,7 @@ export const spa = () => {
 
     
     //  -----  avisar que se ha cargado el archivo spa.js  -----
-    console.log('\n');
-    console.warn('-----  spa.js cargado  -----');
-    console.log('\n');
+    log.section('spa.js cargado');
 
 
     /** 

@@ -8,6 +8,19 @@
 */
 
 
+//  -----  logger de desarrollo del script  -----
+import { createLogger } from '@antonydevtech/dev-logger';
+
+
+
+/** - `logger de la demo ESM` */
+const log = createLogger({
+    scope: 'site/pages/stack/astro-page-esm',
+    version: '1.0.0',
+});
+
+
+
 /**
  * -----  Características demo renderizadas por ESM  -----
  * @typedef {Object} AstroFeature
@@ -225,7 +238,7 @@ export const renderAstroDemoEsm = () => {
 
     //  -----  Si el contenedor de las tarjetas ESM no existe, retornar  -----
     if (!target) {
-        console.warn('⚠️ astro-page.esm.js: contenedor [data-astro-demo-target="esm"] no encontrado.');
+        log.warn('⚠️ astro-page.esm.js: contenedor [data-astro-demo-target="esm"] no encontrado.');
         return;
     }
 
@@ -249,8 +262,8 @@ export const renderAstroDemoEsm = () => {
         `Renderizado con astro-page.esm.js (ESM) · ${PLUGIN_NAME} v${PLUGIN_VERSION} · v${VERSION} · ${new Date().toLocaleTimeString()}`
     );
 
-    console.warn('-----  astro-page.esm.js  -----  ES Module  -----');
-    console.log('Tarjetas ESM:', ASTRO_ESM_FEATURES.length + 1);
+    log.section('ES Module');
+    log.info('Tarjetas ESM:', ASTRO_ESM_FEATURES.length + 1);
 };
 
 
@@ -269,7 +282,7 @@ export const renderClientDirectives = () => {
 
     //  -----  Si el contenedor de directivas no existe, retornar  -----
     if (!target) {
-        console.warn('⚠️ astro-page.esm.js: contenedor [data-astro-demo-target="directives"] no encontrado.');
+        log.warn('⚠️ astro-page.esm.js: contenedor [data-astro-demo-target="directives"] no encontrado.');
         return;
     }
 

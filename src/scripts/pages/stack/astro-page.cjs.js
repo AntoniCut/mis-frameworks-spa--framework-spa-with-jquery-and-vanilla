@@ -21,9 +21,14 @@
 
 (() => {
 
-    console.log('\n');
-    console.warn('-----  astro-page.cjs.js  -----  CommonJS (IIFE)  -----');
-    console.log('\n');
+    /** - `logger de desarrollo del script` */
+    const log = globalThis.DevLogger.createLogger({
+        scope: 'site/pages/stack/astro-page-cjs',
+        version: '1.0.0',
+    });
+
+    //  -----  separador de la demo clásica  -----
+    log.section('CommonJS (IIFE)');
 
 
     //*  -----  Constantes  -----
@@ -223,7 +228,7 @@
 
         //  -----  Si el contenedor de las tarjetas CJS no existe, retornar  -----
         if (!target) {
-            console.warn('⚠️ astro-page.cjs.js: contenedor [data-astro-demo-target="cjs"] no encontrado.');
+            log.warn('⚠️ astro-page.cjs.js: contenedor [data-astro-demo-target="cjs"] no encontrado.');
             return;
         }
 
@@ -248,15 +253,13 @@
             `Renderizado con astro-page.cjs.js (IIFE) · ${PLUGIN} · v${VERSION} · ${new Date().toLocaleTimeString()}`
         );
 
-        console.log('-----  astro-page.cjs.js — DOM renderizado en astro-demo  -----');
-        console.log('Tarjetas CJS:', ASTRO_FEATURES.length + 1);
+        log.success('DOM renderizado en astro-demo');
+        log.info('Tarjetas CJS:', ASTRO_FEATURES.length + 1);
 
     };
 
 
     //  -----  Renderizar las tarjetas CJS  -----
     renderAstroDemoCjs();
-
-    console.log('\n');
 
 })();

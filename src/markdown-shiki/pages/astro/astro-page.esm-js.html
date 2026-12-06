@@ -1,4 +1,34 @@
-<pre class="shiki dark-plus" style="background-color:#1E1E1E;color:#D4D4D4" tabindex="0"><code><span class="line"><span style="color:#6A9955">/** Versión del módulo */</span></span>
+<pre class="shiki dark-plus" style="background-color:#1E1E1E;color:#D4D4D4" tabindex="0"><code><span class="line"><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> { </span><span style="color:#9CDCFE">createLogger</span><span style="color:#D4D4D4"> } </span><span style="color:#C586C0">from</span><span style="color:#CE9178"> '@antonydevtech/dev-logger'</span><span style="color:#D4D4D4">;</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955">/** - `logger de la demo ESM` */</span></span>
+<span class="line"><span style="color:#569CD6">const</span><span style="color:#4FC1FF"> log</span><span style="color:#D4D4D4"> = </span><span style="color:#DCDCAA">createLogger</span><span style="color:#D4D4D4">({</span></span>
+<span class="line"><span style="color:#9CDCFE">    scope:</span><span style="color:#CE9178"> 'site/pages/stack/astro-page-esm'</span><span style="color:#D4D4D4">,</span></span>
+<span class="line"><span style="color:#9CDCFE">    version:</span><span style="color:#CE9178"> '1.0.0'</span><span style="color:#D4D4D4">,</span></span>
+<span class="line"><span style="color:#D4D4D4">});</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955">/**</span></span>
+<span class="line"><span style="color:#6A9955"> * -----  Características demo renderizadas por ESM  -----</span></span>
+<span class="line"><span style="color:#6A9955"> * </span><span style="color:#569CD6">@typedef</span><span style="color:#4EC9B0"> {Object}</span><span style="color:#4EC9B0"> AstroFeature</span></span>
+<span class="line"><span style="color:#6A9955"> * </span><span style="color:#569CD6">@property</span><span style="color:#4EC9B0"> {string}</span><span style="color:#9CDCFE"> icon</span></span>
+<span class="line"><span style="color:#6A9955"> * </span><span style="color:#569CD6">@property</span><span style="color:#4EC9B0"> {string}</span><span style="color:#9CDCFE"> title</span></span>
+<span class="line"><span style="color:#6A9955"> * </span><span style="color:#569CD6">@property</span><span style="color:#4EC9B0"> {string}</span><span style="color:#9CDCFE"> text</span></span>
+<span class="line"><span style="color:#6A9955"> */</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955">/**</span></span>
+<span class="line"><span style="color:#6A9955"> * -----  Detalle del evento spa:route-loaded  -----</span></span>
+<span class="line"><span style="color:#6A9955"> * </span><span style="color:#569CD6">@typedef</span><span style="color:#4EC9B0"> {Object}</span><span style="color:#4EC9B0"> RouteLoadedDetail</span></span>
+<span class="line"><span style="color:#6A9955"> * </span><span style="color:#569CD6">@property</span><span style="color:#4EC9B0"> {{ id?: string }}</span><span style="color:#9CDCFE"> [route]</span></span>
+<span class="line"><span style="color:#6A9955"> */</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955">//*  -----  Constantes exportadas  -----</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955">/** Versión del módulo */</span></span>
 <span class="line"><span style="color:#C586C0">export</span><span style="color:#569CD6"> const</span><span style="color:#4FC1FF"> VERSION</span><span style="color:#D4D4D4"> = </span><span style="color:#CE9178">'1.0.0'</span><span style="color:#D4D4D4">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">/** Nombre del plugin SPA */</span></span>
@@ -197,7 +227,7 @@
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">    //  -----  Si el contenedor de las tarjetas ESM no existe, retornar  -----</span></span>
 <span class="line"><span style="color:#C586C0">    if</span><span style="color:#D4D4D4"> (!</span><span style="color:#9CDCFE">target</span><span style="color:#D4D4D4">) {</span></span>
-<span class="line"><span style="color:#9CDCFE">        console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'⚠️ astro-page.esm.js: contenedor [data-astro-demo-target="esm"] no encontrado.'</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">        log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'⚠️ astro-page.esm.js: contenedor [data-astro-demo-target="esm"] no encontrado.'</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"><span style="color:#C586C0">        return</span><span style="color:#D4D4D4">;</span></span>
 <span class="line"><span style="color:#D4D4D4">    }</span></span>
 <span class="line"></span>
@@ -221,8 +251,8 @@
 <span class="line"><span style="color:#CE9178">        `Renderizado con astro-page.esm.js (ESM) · </span><span style="color:#569CD6">${</span><span style="color:#4FC1FF">PLUGIN_NAME</span><span style="color:#569CD6">}</span><span style="color:#CE9178"> v</span><span style="color:#569CD6">${</span><span style="color:#4FC1FF">PLUGIN_VERSION</span><span style="color:#569CD6">}</span><span style="color:#CE9178"> · v</span><span style="color:#569CD6">${</span><span style="color:#4FC1FF">VERSION</span><span style="color:#569CD6">}</span><span style="color:#CE9178"> · </span><span style="color:#569CD6">${</span><span style="color:#569CD6">new</span><span style="color:#DCDCAA"> Date</span><span style="color:#D4D4D4">().</span><span style="color:#DCDCAA">toLocaleTimeString</span><span style="color:#D4D4D4">()</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span></span>
 <span class="line"><span style="color:#D4D4D4">    );</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#9CDCFE">    console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'-----  astro-page.esm.js  -----  ES Module  -----'</span><span style="color:#D4D4D4">);</span></span>
-<span class="line"><span style="color:#9CDCFE">    console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">log</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'Tarjetas ESM:'</span><span style="color:#D4D4D4">, </span><span style="color:#4FC1FF">ASTRO_ESM_FEATURES</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">length</span><span style="color:#D4D4D4"> + </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">    log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">section</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'ES Module'</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">    log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">info</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'Tarjetas ESM:'</span><span style="color:#D4D4D4">, </span><span style="color:#4FC1FF">ASTRO_ESM_FEATURES</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">length</span><span style="color:#D4D4D4"> + </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"><span style="color:#D4D4D4">};</span></span>
 <span class="line"></span>
 <span class="line"></span>
@@ -241,7 +271,7 @@
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">    //  -----  Si el contenedor de directivas no existe, retornar  -----</span></span>
 <span class="line"><span style="color:#C586C0">    if</span><span style="color:#D4D4D4"> (!</span><span style="color:#9CDCFE">target</span><span style="color:#D4D4D4">) {</span></span>
-<span class="line"><span style="color:#9CDCFE">        console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'⚠️ astro-page.esm.js: contenedor [data-astro-demo-target="directives"] no encontrado.'</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">        log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">warn</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'⚠️ astro-page.esm.js: contenedor [data-astro-demo-target="directives"] no encontrado.'</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"><span style="color:#C586C0">        return</span><span style="color:#D4D4D4">;</span></span>
 <span class="line"><span style="color:#D4D4D4">    }</span></span>
 <span class="line"></span>

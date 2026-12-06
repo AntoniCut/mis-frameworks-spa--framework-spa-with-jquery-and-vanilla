@@ -6,6 +6,19 @@
 */
 
 
+//  -----  logger de desarrollo del script  -----
+import { createLogger } from '@antonydevtech/dev-logger';
+
+
+
+/** - `logger de la demo ESM` */
+const log = createLogger({
+    scope: 'site/pages/home-esm',
+    version: '1.0.0',
+});
+
+
+
 /**
  * -----  Características demo renderizadas por ESM  -----
  * @typedef {Object} PageFeature
@@ -196,7 +209,7 @@ export const renderPageDemoEsm = () => {
     const status = document.querySelector('[data-home-demo-status="esm"]');
 
     if (!target) {
-        console.warn('⚠️ home.esm.js: contenedor [data-home-demo-target="esm"] no encontrado.');
+        log.warn('⚠️ home.esm.js: contenedor [data-home-demo-target="esm"] no encontrado.');
         return;
     }
 
@@ -216,8 +229,8 @@ export const renderPageDemoEsm = () => {
         `Renderizado con home.esm.js (ESM) · ${PLUGIN_NAME} v${PLUGIN_VERSION} · v${VERSION} · ${new Date().toLocaleTimeString()}`
     );
 
-    console.warn('-----  home.esm.js  -----  ES Module  -----');
-    console.log('Tarjetas ESM:', PAGE_ESM_FEATURES.length + 1);
+    log.section('ES Module');
+    log.info('Tarjetas ESM:', PAGE_ESM_FEATURES.length + 1);
 };
 
 
@@ -234,7 +247,7 @@ export const renderPageTags = () => {
     const target = document.querySelector('[data-home-demo-target="tags"]');
 
     if (!target) {
-        console.warn('⚠️ home.esm.js: contenedor [data-home-demo-target="tags"] no encontrado.');
+        log.warn('⚠️ home.esm.js: contenedor [data-home-demo-target="tags"] no encontrado.');
         return;
     }
 

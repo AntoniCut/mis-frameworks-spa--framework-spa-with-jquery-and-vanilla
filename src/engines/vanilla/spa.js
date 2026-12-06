@@ -9,6 +9,17 @@ import { base } from '../../routes/paths.js';
 import { routeManifest } from '../../routes/route-manifest.js';
 import { spaLoaderContentHtml } from '@antonydevtech/vanilla-spa-core';
 
+//  -----  logger de desarrollo del sitio  -----
+import { createLogger } from '@antonydevtech/dev-logger';
+
+
+
+/** - `logger del arranque del motor vanilla` */
+const log = createLogger({
+    scope: 'site/engines/vanilla',
+    version: '1.0.0',
+});
+
 
 
 /**
@@ -26,9 +37,7 @@ import { spaLoaderContentHtml } from '@antonydevtech/vanilla-spa-core';
 export const spa = () => {
 
     //  -----  avisar que se ha cargado el archivo spa.js  -----
-    console.log('\n');
-    console.warn('-----  spa.js cargado (vanilla)  -----');
-    console.log('\n');
+    log.section('spa.js cargado (vanilla)');
 
     //  -----  inicializar el motor con el manifiesto y la base del proyecto  -----
     spaLoaderContentHtml({
