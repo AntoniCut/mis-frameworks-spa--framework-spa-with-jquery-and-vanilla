@@ -60,7 +60,7 @@ api/src/app.js  →  export const createApp = () => import('express').Express
 - [x] `pnpm test` pasa con los tests del API y del loader.
 - [ ] `pnpm build` sigue funcionando; `app/services/` solo existe si existe `src/services/`.
 - [ ] `pnpm preview` sigue sin montar `/api`.
-- [ ] `AGENTS.md` y `README.md` describen la API y los services como opcionales.
+- [x] `AGENTS.md` y `README.md` describen la API y los services como opcionales.
 - [x] No se modifican `references/arquitectura/` ni `api/src/app.js`.
 
 ## Decisiones
