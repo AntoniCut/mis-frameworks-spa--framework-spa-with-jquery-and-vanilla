@@ -10,6 +10,16 @@ import 'dotenv/config';
 import { getPortRange } from './find-available-port.js';
 import { stopServerInstance } from './stop-server-helpers.js';
 
+import { createLogger } from '@antonydevtech/dev-logger';
+
+
+
+/** - `logger del cierre del servidor de desarrollo` */
+const log = createLogger({
+    scope: 'spa-server/stop-dev-server',
+    version: '0.0.0',
+});
+
 
 
 /** - `puerto de partida configurado para BrowserSync (DEV_SERVER_PORT del .env)` */
@@ -55,7 +65,7 @@ main()
     .catch((/** @type {unknown} */ error) => {
 
         //  -----  mostrar el mensaje del error  -----
-         console.error(error instanceof Error ? error.message : error);
+         log.error(error instanceof Error ? error.message : error);
 
         //  -----  terminar con código de error  -----
         process.exit(1);

@@ -38,6 +38,17 @@ import { findAvailablePort } from './find-available-port.js';
 //  -----  entrypoint opcional del API del proyecto  -----
 import { loadProjectApiApp } from './project-api.js';
 
+//  -----  logger de desarrollo del servidor  -----
+import { createLogger } from '@antonydevtech/dev-logger';
+
+
+
+/** - `logger del servidor de desarrollo` */
+const log = createLogger({
+    scope: 'spa-server/dev-server',
+    version: '0.0.0',
+});
+
 
 /** - `prefijo URL que usa el base href del proyecto (SITE_BASE del .env)` */
 const DEV_ROUTE_BASE = base;
@@ -405,7 +416,7 @@ const makePhpHandler = (rootDir, serverPort) => {
             //  -----  si php escribió en stderr, mostrarlo  -----
             if (stderr)
                 //  -----  escribir el error de php  -----
-                console.error(`[php-cgi] ${stderr.trim()}`);
+                log.error(`[php-cgi] ${stderr.trim()}`);
 
             /** - `posición del separador de cabeceras` */
             let sepIndex = stdout.indexOf('\r\n\r\n');
@@ -511,7 +522,7 @@ try {
 catch (error) {
 
     //  -----  mostrar el mensaje del error  -----
-    console.error(error instanceof Error ? error.message : error);
+    log.error(error instanceof Error ? error.message : error);
 
     //  -----  terminar con código de error  -----
     process.exit(1);
@@ -521,7 +532,7 @@ catch (error) {
 if (devServerPort !== DEV_SERVER_PORT) {
 
     //  -----  mostrar el puerto ocupado y el puerto que se usa  -----
-    console.log(`El puerto ${DEV_SERVER_PORT} está ocupado. Se usa el ${devServerPort}.`);
+    log.warn(`El puerto ${DEV_SERVER_PORT} está ocupado. Se usa el ${devServerPort}.`);
 }
 
 
@@ -531,7 +542,7 @@ const createProjectApiApp = await loadProjectApiApp(PROJECT_ROOT);
 //  -----  avisar si el proyecto no expone API  -----
 if (!createProjectApiApp)
     //  -----  informar que no se monta /api  -----
-    console.log('API del proyecto no montada: no existe api/src/app.js.');
+    log.info('API del proyecto no montada: no existe api/src/app.js.');
 
 
 
@@ -548,7 +559,7 @@ if (createProjectApiApp) {
     app.use(`${DEV_ROUTE_BASE}/api`, createProjectApiApp());
 
     //  -----  avisar la ruta de la API  -----
-    console.log(`API del proyecto montada en ${DEV_ROUTE_BASE}/api.`);
+    log.success(`API del proyecto montada en ${DEV_ROUTE_BASE}/api.`);
 }
 
 //  -----  servir estáticos bajo la base, sin index automático  -----
@@ -587,14 +598,8 @@ const internalServer = app.listen(0, '127.0.0.1', () => {
         //  -----  no se puede montar el proxy  -----
         throw new Error('No se pudo resolver el puerto interno del servidor Express.');
 
-    //  -----  separar el aviso en consola  -----
-    console.log('\n');
-
     //  -----  mostrar la dirección interna  -----
-    console.log(`Servidor de desarrollo Express escuchando en http://${address.address}:${address.port}\n`);
-
-    //  -----  separar el aviso en consola  -----
-    console.log('\n');
+    log.success(`Servidor de desarrollo Express escuchando en http://${address.address}:${address.port}\n`);
 
     //  -----  publicar el proxy y el live reload  -----
     bs.init({

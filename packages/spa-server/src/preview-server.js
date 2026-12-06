@@ -26,6 +26,17 @@ import { base } from './site-base.js';
 //  -----  primer puerto libre a partir del de partida  -----
 import { findAvailablePort } from './find-available-port.js';
 
+//  -----  logger de desarrollo del preview  -----
+import { createLogger } from '@antonydevtech/dev-logger';
+
+
+
+/** - `logger del servidor de preview` */
+const log = createLogger({
+    scope: 'spa-server/preview-server',
+    version: '0.0.0',
+});
+
 
 /** - `prefijo URL que usa el base href del proyecto (SITE_BASE del .env)` */
 const DEV_ROUTE_BASE = base;
@@ -47,7 +58,7 @@ const DIST_INDEX_FILE = path.join(DIST_ROOT, 'index.html');
 if (!fs.existsSync(DIST_ROOT) || !fs.existsSync(DIST_INDEX_FILE)) {
 
     //  -----  pedir el build antes del preview  -----
-    console.error('No existe un build de producción en dist/. Ejecuta `pnpm run build` antes de `pnpm run preview`.');
+    log.error('No existe un build de producción en dist/. Ejecuta `pnpm run build` antes de `pnpm run preview`.');
 
     //  -----  salir con error  -----
     process.exit(1);
@@ -305,7 +316,7 @@ const makePhpHandler = (rootDir, serverPort) => {
             //  -----  si php escribió en stderr, mostrarlo  -----
             if (stderr) 
                 //  -----  escribir el error de php  -----
-                console.error(`[php-cgi] ${stderr.trim()}`);
+                log.error(`[php-cgi] ${stderr.trim()}`);
 
             /** @type {number} - `posición del separador de cabeceras` */
             let sepIndex = stdout.indexOf('\r\n\r\n');
@@ -414,7 +425,7 @@ try {
 catch (error) {
 
     //  -----  mostrar el mensaje del error  -----
-    console.error(error instanceof Error ? error.message : error);
+    log.error(error instanceof Error ? error.message : error);
 
     //  -----  terminar con código de error  -----
     process.exit(1);
@@ -424,7 +435,7 @@ catch (error) {
 if (previewServerPort !== PREVIEW_SERVER_PORT) {
 
     //  -----  mostrar el puerto ocupado y el puerto que se usa  -----
-    console.log(`El puerto ${PREVIEW_SERVER_PORT} está ocupado. Se usa el ${previewServerPort}.`);
+    log.warn(`El puerto ${PREVIEW_SERVER_PORT} está ocupado. Se usa el ${previewServerPort}.`);
 }
 
 
@@ -488,7 +499,7 @@ const openInBrowser = (url) => {
     opener.on('error', () => {
 
         //  -----  indicar la url para abrirla a mano  -----
-        console.warn(`No se pudo abrir el navegador. Abre ${url} a mano.`);
+        log.warn(`No se pudo abrir el navegador. Abre ${url} a mano.`);
 
     });
 
@@ -510,14 +521,8 @@ const previewServer = app.listen(previewServerPort, PREVIEW_SERVER_HOST, () => {
     /** - `url pública del preview` */
     const previewUrl = `http://localhost:${previewServerPort}${DEV_ROUTE_BASE}/`;
 
-    //  -----  separar el aviso en consola  -----
-    console.log('\n');
-
     //  -----  mostrar la url del preview  -----
-    console.log(`Preview disponible en ${previewUrl}`);
-
-    //  -----  separar el aviso en consola  -----
-    console.log('\n');
+    log.success(`Preview disponible en ${previewUrl}`);
 
     //  -----  si se pidió --open, abrir el navegador  -----
     if (SHOULD_OPEN_BROWSER) {
