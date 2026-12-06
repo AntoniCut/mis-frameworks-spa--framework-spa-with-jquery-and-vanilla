@@ -1,6 +1,7 @@
 {
     "name": "framework-spa-with-jquery-and-vanilla",
     "version": "1.0.0",
+    "private": true,
     "description": "Monorepo framework SPA: sitios con plugin jQuery o vanilla JS/TS sobre paquetes compartidos",
     "main": "index.js",
     "type": "module",
