@@ -164,7 +164,9 @@ El proyecto elige un motor con `SPA_ENGINE` en `.env` (`jquery` o `vanilla`). Si
 
 El **loader** inicial (`@antonydevtech/spa-loading-effect`) es común y se publica en `app/framework/spa-loading-effect/`.
 
-El **logger** de desarrollo (`@antonydevtech/dev-logger`) se publica en `app/framework/dev-logger/` y el import map lo resuelve como `@antonydevtech/dev-logger`. `jquery-spa-core` lo usa con scope y versión por archivo; hasta la SPEC 16 también viaja a `dist/`.
+El **logger** de desarrollo (`@antonydevtech/dev-logger`) se publica en `app/framework/dev-logger/` y el import map lo resuelve como `@antonydevtech/dev-logger`. `jquery-spa-core`, `vanilla-spa-core`, `spa-server` y `src/` lo usan con scope y versión por archivo; hasta la SPEC 16 también viaja a `dist/`.
+
+Los scripts clásicos de `src/` (`.cjs.js` y `tooltips.js`) no pueden importar un paquete ESM. El shell carga `app/framework/dev-logger/global.js` en cada bloque de motor, después del import map y antes del entry; el archivo publica `globalThis.DevLogger`, y los clásicos crean su logger con `globalThis.DevLogger.createLogger({ scope, version })`.
 
 `index.html` guarda bloques `@engine:*` por motor con su import map y su entry (jQuery añade un bloque para los themes de jQuery UI). El crudo no se sirve: el dev server y `minifyRootIndex` dejan solo los bloques del motor elegido con `resolveEngineShell` (`packages/spa-server/src/engine-shell.js`).
 
@@ -182,6 +184,7 @@ Bloque jQuery:
 }
 </script>
 
+<script type="module" src="app/framework/dev-logger/global.js"></script>
 <script type="module" src="app/engines/jquery/main.js"></script>
 ```
 
@@ -199,6 +202,7 @@ Bloque vanilla:
 }
 </script>
 
+<script type="module" src="app/framework/dev-logger/global.js"></script>
 <script type="module" src="app/engines/vanilla/main.js"></script>
 ```
 

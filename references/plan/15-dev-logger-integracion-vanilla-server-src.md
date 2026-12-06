@@ -1,6 +1,6 @@
 # Plan — Adopción de `@antonydevtech/dev-logger` en `vanilla-spa-core`, `spa-server` y `src/`
 
-> Estado: en implementación (2026-12-06)
+> Estado: implementado (2026-12-06)
 > Spec: `specs/15-dev-logger-integracion-vanilla-server-src.md`
 > Rama: `feat/dev-logger-integracion-vanilla-server-src`
 

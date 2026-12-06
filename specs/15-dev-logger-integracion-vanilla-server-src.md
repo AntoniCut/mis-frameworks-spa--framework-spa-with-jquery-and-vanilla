@@ -1,6 +1,6 @@
 # SPEC 15 — Adopción de `@antonydevtech/dev-logger` en `vanilla-spa-core`, `spa-server` y `src/`
 
-> **Estado:** Implementada, pendiente de commit del usuario
+> **Estado:** Implementada
 > **Depende de:** SPEC 14 (`specs/14-dev-logger-integracion-jquery.md`)
 > **Referencia:** `references/plan/15-dev-logger-integracion-vanilla-server-src.md`
 > **Fecha:** 2026-12-06
