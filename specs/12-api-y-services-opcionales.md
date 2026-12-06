@@ -1,6 +1,6 @@
 # SPEC 12 — API y services opcionales
 
-> **Estado:** Borrador
+> **Estado:** Implementada
 > **Depende de:** SPEC 02 (`specs/02-spa-server.md`), SPEC 03 (`specs/03-spa-build.md`), SPEC 10 (`specs/10-jquery-and-vanilla-node-api.md`)
 > **Referencia:** `references/plan/12-api-y-services-opcionales.md`
 > **Fecha:** 2026-12-06
@@ -58,10 +58,21 @@ api/src/app.js  →  export const createApp = () => import('express').Express
 - [x] Sin `api/src/app.js`, el dev-server arranca, sirve la SPA y no monta `/api`.
 - [x] Con `api/src/app.js` sin `createApp()`, el arranque falla con un mensaje que nombra el archivo y el contrato.
 - [x] `pnpm test` pasa con los tests del API y del loader.
-- [ ] `pnpm build` sigue funcionando; `app/services/` solo existe si existe `src/services/`.
-- [ ] `pnpm preview` sigue sin montar `/api`.
+- [x] `pnpm build` sigue funcionando; `app/services/` solo existe si existe `src/services/`.
+- [x] `pnpm preview` sigue sin montar `/api`.
 - [x] `AGENTS.md` y `README.md` describen la API y los services como opcionales.
 - [x] No se modifican `references/arquitectura/` ni `api/src/app.js`.
+
+## Verificación observada
+
+- `pnpm test` → API 11/11 y `spa-server` 4/4 (15/15).
+- `pnpm build` sin `src/services` → OK; `app/services` y `dist/app/services` no se generan.
+- `pnpm build` con `src/services` → OK; `app/services` y `dist/app/services` se generan.
+- `pnpm preview` → home 200 `text/html`; `GET /api/health` responde 200 `text/html` con la SPA, no la API.
+- `pnpm dev` con `api/src/app.js` (puerto 9991) → `GET /api/health` y `GET /api/tasks` responden 200.
+- Dev-server sin `api/src/app.js` → arranca y no monta `/api`.
+- `api/src/app.js` sin `createApp()` → el arranque falla con `api/src/app.js debe exportar createApp().`
+- `git diff --check` sin errores.
 
 ## Decisiones
 
