@@ -57,7 +57,7 @@ api/src/app.js  →  export const createApp = () => import('express').Express
 - [x] Con `api/src/app.js`, `pnpm dev` monta la API en `{SITE_BASE}/api`; `GET /api/health` y `GET /api/tasks` responden.
 - [x] Sin `api/src/app.js`, el dev-server arranca, sirve la SPA y no monta `/api`.
 - [x] Con `api/src/app.js` sin `createApp()`, el arranque falla con un mensaje que nombra el archivo y el contrato.
-- [ ] `pnpm test` pasa con los tests del API y del loader.
+- [x] `pnpm test` pasa con los tests del API y del loader.
 - [ ] `pnpm build` sigue funcionando; `app/services/` solo existe si existe `src/services/`.
 - [ ] `pnpm preview` sigue sin montar `/api`.
 - [ ] `AGENTS.md` y `README.md` describen la API y los services como opcionales.
