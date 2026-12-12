@@ -33,6 +33,22 @@ Usar siempre **tag anotado** (`git tag -a`): guarda autor, fecha y mensaje, y es
 
 Si falta alguno de los tres primeros, el release se puede hacer igual, pero las notas quedan sin fuente y el paquete publicado queda sin licencia hasta la versión siguiente.
 
+### Si el paquete no aparece publicado
+
+Si `npm view <paquete>@<version>` no responde, hay dos causas y se distinguen con un comando.
+
+**1. El registry todavía está procesando.** Después de un publish exitoso npm imprime *"Your package is being processed and may take a few minutes"*, y `npm view` sigue devolviendo 404 alrededor de un minuto aunque la página web ya muestre la versión. **No repitas el publish** mientras esperás: choca con la versión en proceso. Esperá y volvé a consultar.
+
+**2. No estás autenticado.** Si `npm publish` falló con `E404 Not Found - PUT`, el problema no es el paquete: npm devuelve 404 en lugar de 401/403 a un `PUT` sin credencial válida, para no revelar si el paquete existe.
+
+```bash
+npm whoami      # un 401 acá es concluyente: estás deslogueado
+npm login       # flujo web con 2FA; el token caduca y hay que renovarlo
+npm whoami      # ahora tiene que imprimir tu usuario
+```
+
+Un `PUT` rechazado **no deja rastro**: la versión sigue libre y se puede publicar después sin cambiar nada.
+
 ## Paso 1 — taggear el commit publicado
 
 El tag va sobre **el commit cuyo contenido está en npm**, no sobre el último commit de `main`.
@@ -130,6 +146,8 @@ git log --oneline -1 <tag>          # el commit publicado
 | Adjuntar el `.tgz` como asset | Dos copias del artefacto que pueden divergir | Enlazar a npm en las notas |
 | Publicar para probar | Quema una versión, que no se puede reutilizar | `npm pack` y `pnpm add ./archivo.tgz` en un proyecto de prueba |
 | Deprecar o despublicar `0.0.0-stage` | Es el placeholder del flujo de publicación con aprobación en dos pasos, no una versión propia | Ignorarlo |
+| `npm publish` falla con `E404` en el `PUT` | No es el paquete: es la credencial vencida (npm devuelve 404 en vez de 401/403) | `npm whoami` primero; si da 401, `npm login` |
+| Repetir el publish porque `npm view` todavía da 404 | Choca con la versión que el registry está procesando | Esperar ~75 s; el publish exitoso ya avisó "being processed" |
 
 ## Obtener el código de una versión publicada
 
