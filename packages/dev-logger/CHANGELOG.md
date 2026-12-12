@@ -3,6 +3,16 @@
 Versiones publicadas de `@antonydevtech/dev-logger` en npm. La versión del
 paquete es independiente de la versión del demo de este repositorio.
 
+## 0.1.1 — 2026-12-12
+
+### Añadido
+
+- El tarball incluye `LICENSE`, con el texto ISC que el manifiesto ya declaraba
+  desde la `0.1.0`. npm agrega los archivos `LICENSE*` automáticamente, así que
+  no hizo falta tocar `files`.
+
+Sin cambios en la API ni en el comportamiento.
+
 ## 0.1.0 — 2026-12-06
 
 Primera versión estable.
