@@ -1,6 +1,6 @@
 {
     "name": "@antonydevtech/dev-logger",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Logger de desarrollo para navegador y Node: niveles, colores y banner sin dependencias",
     "author": "Antonio Francisco Cutillas García",
     "license": "ISC",
