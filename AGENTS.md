@@ -30,6 +30,7 @@ Todo cambio de este repo sigue **ODD (Organic Driven Development)**. El orden es
 | `src/markdown-shiki/` | HTML generado por `pnpm code-highlight`. Se regenera, no se reescribe |
 | `packages/jquery-spa-core/src/libs/` | Loaders escritos a mano: se editan con las convenciones del repo. Los vendors minificados (`*.min.js`) y `libs/jquery-ui/` no se reformatean ni se comentan |
 | `specs/`, `odd/tasks/`, `references/plan/`, `references/env-files.md` | Specs, seguimiento ODD, planes y guía de variables de entorno. Se versionan y se actualizan al cambiar la funcionalidad que describen |
+| `references/docs/` | Guías de procedimiento, como `como-hacer-una-release.md`. Se actualizan al cambiar el proceso que describen |
 | `prompts/`, `workflow/` | Notas locales (ignoradas por git). No forman parte del producto |
 
 Tras tocar `src/`, el navegador lee `app/`. Hay que correr `pnpm refresh` o tener `pnpm dev` en marcha para ver el cambio.

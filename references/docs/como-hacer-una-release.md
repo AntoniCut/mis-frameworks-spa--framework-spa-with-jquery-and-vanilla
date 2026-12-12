@@ -1,0 +1,177 @@
+# Cómo hacer una release
+
+> **Estado:** Vigente
+> **Fecha:** 2026-12-12
+> **Objetivo:** Documentar el procedimiento completo para publicar una release de un paquete de este monorepo en GitHub: el orden de las operaciones, las verificaciones y las trampas que ya aparecieron en la práctica.
+
+## Qué es una release (y qué no)
+
+Una release de GitHub es **un tag, unas notas y assets opcionales**. Nada más.
+
+- **No publica en npm.** Publicar y releasear son operaciones independientes. Este documento asume que el paquete ya está publicado en el registry.
+- **No crea una versión.** La versión vive en `package.json` y ya salió a npm. El tag sólo marca **en qué commit** está ese contenido.
+- **No lleva binarios adjuntos.** El artefacto autoritativo está en npm, con su `dist.integrity` publicado.
+
+## Convención de tags
+
+| Cuándo | Tag | Qué marca |
+| --- | --- | --- |
+| Se publica un paquete en npm | `<paquete>@<X.Y.Z>` | el commit cuyo contenido está en el registry |
+| Se despliega el demo al VPS | `site@<YYYY.MM.DD>` | el commit que está en producción |
+| Nunca | `v<X.Y.Z>` suelto | nada: no dice a qué paquete pertenece |
+
+Con seis paquetes de versiones independientes, un tag suelto se vuelve ambiguo apenas hay más de uno publicado. El `@` deja el alcance explícito.
+
+Usar siempre **tag anotado** (`git tag -a`): guarda autor, fecha y mensaje, y es el que GitHub muestra en la página del release.
+
+## Requisitos antes de taggear
+
+- El paquete está publicado y `npm view <paquete>@<version>` responde.
+- `packages/<paquete>/CHANGELOG.md` tiene la entrada de esa versión. Es la fuente de las notas.
+- `packages/<paquete>/LICENSE` existe. npm lo incluye en el tarball aunque `files` no lo nombre.
+- `main` está limpia y al día con `origin/main`.
+
+Si falta alguno de los tres primeros, el release se puede hacer igual, pero las notas quedan sin fuente y el paquete publicado queda sin licencia hasta la versión siguiente.
+
+## Paso 1 — taggear el commit publicado
+
+El tag va sobre **el commit cuyo contenido está en npm**, no sobre el último commit de `main`.
+
+```bash
+git switch main && git pull --ff-only
+git log --oneline -5                          # ubicar el commit publicado
+git tag -a <paquete>@<version> <sha> -m "<paquete> <version>"
+```
+
+Ejemplo real:
+
+```bash
+git tag -a dev-logger@0.1.0 de19889 -m "Primera publicación de @antonydevtech/dev-logger"
+```
+
+**El orden importa.** Si después de publicar agregás archivos (una licencia, un changelog) y commiteás, el tag tiene que seguir en el commit viejo. Un tag sobre el commit nuevo afirmaría que lo publicado incluye archivos que el registry no tiene. El tag marca lo que se publicó, no lo que te gustaría haber publicado.
+
+Verificación:
+
+```bash
+git tag -n                        # mensaje del tag
+git log --oneline -1 <tag>        # a qué commit apunta
+```
+
+## Paso 2 — pushear el tag
+
+```bash
+git push origin <paquete>@<version>
+```
+
+**`git push` no empuja tags.** Viajan sólo cuando los nombrás. Es el error más común de todo el procedimiento: se pushea, no aparece nada en GitHub, y el selector de tags del formulario de release sale vacío.
+
+Verificación, leída del servidor:
+
+```bash
+git ls-remote --tags origin | grep <paquete>
+```
+
+Un tag anotado aparece **dos veces**:
+
+```
+803a192d651353c8ca182656b5827f3fe7c38129        refs/tags/dev-logger@0.1.0
+de1988989a6741aaa678d99fdcabc8e55fba93d3        refs/tags/dev-logger@0.1.0^{}
+```
+
+La primera línea es el objeto tag (autor, fecha, mensaje; tiene su propio SHA). La segunda, con `^{}`, es la versión pelada (*peeled*): el commit real. Ese es el que importa.
+
+## Paso 3 — crear el release
+
+### Opción A: consola
+
+Con las notas en un archivo Markdown:
+
+```bash
+gh release create <paquete>@<version> \
+  --title "<paquete> <version>" \
+  --notes-file <ruta>/notas.md
+```
+
+Salida esperada: la URL del release.
+
+### Opción B: página web
+
+`https://github.com/<owner>/<repo>/releases/new`
+
+1. En **Choose a tag**, **elegir el tag existente de la lista**. No escribirlo a mano.
+2. **Release title**: `<paquete> <version>`.
+3. **Describe this release**: pegar las notas. Ignorar *Generate release notes*: sin un release anterior del que partir, arma las notas con toda la historia del repo.
+4. **Attach binaries**: vacío.
+5. **Set as the latest release**: tildado si es la versión vigente. La casilla sólo aparece cuando ya hay otros releases; con uno solo, se marca *Latest* automáticamente.
+6. **Publish release**, o **Save draft** para revisarlo antes.
+
+**La trampa del selector de tags.** Si el nombre se escribe en vez de elegirse, GitHub ofrece crear un tag nuevo desde la rama seleccionada (`main`), y el release termina apuntando a un commit distinto del publicado. Antes de publicar, el formulario tiene que mostrar el tilde verde y la leyenda **Existing tag**.
+
+## Paso 4 — verificar
+
+```bash
+gh release list                     # debe mostrar la etiqueta "Latest"
+gh release view <tag> --json tagName,isDraft,isPrerelease,targetCommitish,publishedAt
+git log --oneline -1 <tag>          # el commit publicado
+```
+
+- `isLatest` no es un campo válido de `--json`; la etiqueta se lee en `gh release list`.
+- `targetCommitish` puede decir `main` porque GitHub guarda la rama que estaba seleccionada, pero sólo la usa si tiene que **crear** el tag. Con un tag existente manda el tag: la verdad la da `git log -1 <tag>`.
+
+## Trampas conocidas
+
+| Trampa | Qué pasa | Cómo evitarla |
+| --- | --- | --- |
+| `git push` sin nombrar el tag | El tag no llega a GitHub | `git push origin <tag>` |
+| Taggear el commit nuevo en vez del publicado | El release afirma algo que el registry no tiene | Taggear antes de commitear correcciones |
+| Escribir el tag a mano en el formulario web | GitHub ofrece crearlo desde la rama actual y apunta a otro commit | Elegirlo de la lista y confirmar "Existing tag" |
+| `git branch -d` después de un squash merge | Se niega: el squash crea otro commit y la rama no es ancestro | Verificar `git diff --stat main <rama>` vacío y usar `-D` |
+| Adjuntar el `.tgz` como asset | Dos copias del artefacto que pueden divergir | Enlazar a npm en las notas |
+| Publicar para probar | Quema una versión, que no se puede reutilizar | `npm pack` y `pnpm add ./archivo.tgz` en un proyecto de prueba |
+| Deprecar o despublicar `0.0.0-stage` | Es el placeholder del flujo de publicación con aprobación en dos pasos, no una versión propia | Ignorarlo |
+
+## Obtener el código de una versión publicada
+
+| Quiero | Cómo |
+| --- | --- |
+| El paquete exacto publicado | `npm pack <paquete>@<version>` y `tar -xzf` |
+| Sólo el tarball | `npm view <paquete>@<version> dist.tarball` |
+| Leer un archivo sin instalar | `https://unpkg.com/<paquete>@<version>/<ruta>` |
+| Ver el árbol publicado | pestaña *Code* de la página de npm |
+| El repo completo en ese commit | los assets *Source code* del release |
+| Mi árbol en ese tag | `git worktree add /tmp/<carpeta> <tag>` |
+
+**Los assets del release no son el paquete.** Para `dev-logger@0.1.0`, los *Source code* de GitHub traen 1052 archivos y **8** `package.json` (raíz, `api/` y los seis paquetes); el tarball de npm trae 9 archivos y 1 manifiesto.
+
+**Desde la página de npm no se puede descargar el paquete.** La pestaña *Code* es un lector: no hay botón de descarga ni enlace *raw*.
+
+## Por qué no hay carpetas por versión
+
+Se evaluó `packages/<paquete>/v-0.1.0/`, `v-0.1.1/`, … con una copia completa por versión. Se descartó:
+
+- **Una carpeta con nombre de versión es mutable.** El nombre afirma "esto es lo que está en npm" y nada lo garantiza. npm y git sí son inmutables.
+- **No puede coincidir byte a byte.** npm normaliza el manifiesto al publicar (indentado, orden de campos, sin salto de línea final) y excluye lo que `files` no lista. El `package.json` del tarball publicado difiere del del repo.
+- **Rompe las rutas fijas del build:** `spa.config.js` (`devLogger: 'packages/dev-logger/src'`), `pnpm-workspace.yaml`, `jsconfig.json` y `packages/spa-build/src/build-paths.js`.
+- **Duplica todo en cada versión**, y un fix de ocho líneas aparece como un árbol entero en el diff.
+
+El archivo por versiones ya existe: **git para el desarrollo, el registry para los bytes publicados.**
+
+## Después de la release
+
+- El tag y el release no cambian aunque `main` avance. Eso es correcto.
+- Borrar la rama de trabajo no afecta al tag: el objeto tag mantiene vivo el commit.
+- `delete_branch_on_merge` está desactivado en este repo, así que las ramas se borran a mano:
+
+```bash
+git branch -D <rama>
+git push origin --delete <rama>
+git fetch --prune
+```
+
+## Referencias
+
+- `AGENTS.md` — convenciones del repositorio y forma de trabajo.
+- `references/arquitectura/01-publicacion-npm-y-starter.md` — publicación de los paquetes y starter.
+- `specs/17-publicacion-npm-dev-logger.md` — preparación de la primera publicación de `dev-logger`.
+- `packages/dev-logger/CHANGELOG.md` — modelo de changelog por paquete.
