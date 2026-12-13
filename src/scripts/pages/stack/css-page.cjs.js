@@ -1,20 +1,9 @@
-// @ts-nocheck
 /*
     *  -----  /css-page.cjs.js  --  /src/scripts/js/pages/css-page.cjs.js  -----
     *
     *  Script CommonJS (IIFE) — Utilidades CSS3 para la página.
     *  Renderiza contenido en css-demo.html tras la carga del plugin SPA V3.1.
 */
-
-
-/**
- * -----  Características demo renderizadas por CJS  -----
- * @typedef {Object} PageFeature
- * @property {string} icon
- * @property {string} title
- * @property {string} text
- */
-
 
 
 (() => {
@@ -77,10 +66,11 @@
      * -----  `createElement(tag, attrs, text)`  -----
      * -----------------------------------------------
      * Crea un elemento con atributos y contenido opcional.
-     * @param {string} tag - Nombre del elemento
+     * @template {keyof HTMLElementTagNameMap} K
+     * @param {K} tag - Nombre del elemento
      * @param {Record<string, string>} [attrs] - Atributos del elemento
      * @param {string} [text] - Contenido del elemento
-     * @returns {HTMLElement} - Elemento creado
+     * @returns {HTMLElementTagNameMap[K]} - Elemento creado
      */
     const createElement = (tag, attrs, text) => {
 
@@ -140,7 +130,7 @@
         /** @type {HTMLArticleElement} - Tarjeta interactiva creada */
         const article = createElement('article', { class: 'css-page__feature' });
 
-        /** @type {HTMLStrongElement} - Salida de texto */
+        /** @type {HTMLElement} - Salida de texto */
         const output = createElement('strong', { class: 'css-page__feature-title' }, '0');
 
         /** @type {HTMLButtonElement} - Botón de incremento */

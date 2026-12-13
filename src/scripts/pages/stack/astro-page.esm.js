@@ -21,22 +21,6 @@ const log = createLogger({
 
 
 
-/**
- * -----  Características demo renderizadas por ESM  -----
- * @typedef {Object} AstroFeature
- * @property {string} icon
- * @property {string} title
- * @property {string} text
- */
-
-
-/**
- * -----  Detalle del evento spa:route-loaded  -----
- * @typedef {Object} RouteLoadedDetail
- * @property {{ id?: string }} [route]
- */
-
-
 //*  -----  Constantes exportadas  -----
 
 /** Versión del módulo */
