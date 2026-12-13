@@ -41,12 +41,15 @@ export const installJQuery = async () => {
     jqueryInstances += 1;
 
     //  -----  importar el módulo de jQuery con una url distinta por instancia  -----
-    const jqueryModule = await import(`${JQUERY_MODULE_URL.href}?instancia=${jqueryInstances}`);
+    //  -----  el especificador es una url calculada: sin anotar, el import dinámico cae en any  -----
+    /** @type {{ default: LabJQuery }} - `módulo de jQuery de esta instancia` */
+    const jqueryModule = /** @type {{ default: LabJQuery }} */ (await import(`${JQUERY_MODULE_URL.href}?instancia=${jqueryInstances}`));
 
     /** @type {LabJQuery} - `jQuery de esta instancia` */
     const $ = jqueryModule.default;
 
     //  -----  publicar jQuery en el window activo  -----
+    
     /** - `window de la prueba, sin tipos de jQuery propios` */
     const testWindow = /** @type {LabWindow} */ (/** @type {unknown} */ (globalThis.window));
     testWindow.jQuery = $;
