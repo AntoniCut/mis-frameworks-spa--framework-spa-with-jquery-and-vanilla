@@ -19,7 +19,7 @@ Esta spec cierra la brecha entre "funciona en el demo" y "se puede instalar desd
 **Entra:**
 
 - Generación **v6**: mover `src/plugins/spa-with-method-load-from-jquery/v5/` a `v6/`, con banner y `@version` en `6.0.0`, el `import` de `start.js`, el `.d.ts` del plugin y las referencias en docs.
-- Autolocalización de los seis puntos que asumen el host: los dos min clásicos (`fallback-jquery-jquery-ui.js:38,45`), los dos descriptores de CDN, `pathThemes` del plugin (`:1779`) y el vendor ESM del loader, más una opción `assetsBase` para lo que el host quiera pisar.
+- Autolocalización de los seis puntos que asumen el host: los dos min clásicos (`fallback-jquery-jquery-ui.js:38,45`), los dos descriptores de CDN, `pathThemes` del plugin (`:1779`) y el vendor ESM del loader. La cobertura es `import.meta.url` más `settings.pathThemes` como override; **no se agregó `assetsBase`**, porque con las rutas derivadas del propio módulo y `pathThemes` pisable, un prefijo extra no resolvía ningún caso real y sumaba API nueva a un plugin de 2600 líneas.
 - Un solo jQuery **4.1.0** en las tres copias (vendor ESM, min clásico local, descriptores de CDN) y jQuery UI **1.14.2** en el vendor clásico y sus temas.
 - Empaquetado: `version: 0.1.0`, `private` fuera, `files` con whitelist, `repository`, `author`, `publishConfig.access`, `engines` fuera, `LICENSE`, `README.md` orientado al consumidor.
 - Verificación: `pnpm pack`, revisión del tarball, `publish --dry-run` e instalación del tarball en un proyecto temporal fuera del repo.
@@ -106,6 +106,7 @@ Seis tareas, detalladas en `references/plan/19-publicacion-jquery-spa-core.md`:
 - **CA4** No queda ninguna referencia a `app/framework/jquery-spa-core` hardcodeada en `src/`; sólo resolución relativa u opciones del host.
 - **CA5** Una copia del paquete que no esté en `app/framework/jquery-spa-core/` resuelve sus assets igual (se verifica con la instalación del tarball en un proyecto temporal).
 - **CA6** `pnpm pack` produce un tarball sin `desktop.ini`, sin `test/` ni `node_modules/`, y `publish --dry-run` responde el destino correcto.
+- **CA7** Los documentos vigentes del repo nombran **v6** al producto y el `description` del `package.json` también; no queda ningún `v5` que nombre este producto, mientras el slug `plugins/v5` y las menciones al **sitio legacy** `jquery-node` siguen intactos.
 
 ## Verificación
 
@@ -129,6 +130,9 @@ La instalación del tarball se hace en un directorio temporal **fuera** del repo
 - **Autolocalizar con `import.meta.url`** en lugar de exigir una tarea de copia con ruta fija.
 - **Un solo jQuery 4.1.0**, incluido el vendor clásico, para no publicar una beta como respaldo.
 - **El vendor se publica**, con el costo de tamaño asumido. Quitarlo es v7.
+- **Sin `assetsBase`.** La autolocalización se resuelve con `import.meta.url` y `settings.pathThemes` como override; un prefijo extra no cubría ningún caso real y sumaba API nueva.
+- **El nombre del producto pasa a v6 en los documentos vigentes.** La carpeta ya es `v6/` y el código declara `@version 6.0.0`; un documento vivo que diga v5 describe código que no existe. El rename alcanza sólo las superficies vivas (`AGENTS.md`, `README.md`, `index.html`, la descripción del engine, la home y los comentarios del paquete) y **no** toca `specs/` cerradas, `odd/tasks/` ni `workflow/`, que son registro histórico de decisiones ya tomadas. `v5` se conserva donde nombra al **sitio legacy** (`jquery-node`), que es otro producto.
+- **El slug público `plugins/v5` no se mueve.** `route-jquery-spa-core-page.js` genera la página del engine en `markdown-shiki/plugins/v5/`; renombrar ese slug cambia una URL pública (ítem 3 de riesgo) y exige regenerar `markdown-shiki/`. El contenido pasa a v6; el slug queda como legado y así se comenta en la ruta.
 - **El agente no publica.** El cierre es el dry-run más la orden exacta para el dueño.
 
 ## Riesgos
