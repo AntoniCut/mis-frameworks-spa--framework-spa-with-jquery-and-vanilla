@@ -84,7 +84,7 @@ const setupSpaDom = async (html) => {
     //  -----  cargar jQuery sobre el dom de la prueba  -----
     await installJQuery();
 
-    //  -----  registrar el plugin SPA v5 en el jQuery de este dom  -----
+    //  -----  registrar el plugin SPA v6 en el jQuery de este dom  -----
     registerSpaPlugin();
 
     //  -----  devolver el dom montado  -----

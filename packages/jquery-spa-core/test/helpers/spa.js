@@ -71,7 +71,7 @@ export const installJQuery = async () => {
  */
 export const registerSpaPlugin = () => {
 
-    //  -----  ejecutar el registro del plugin v5  -----
+    //  -----  ejecutar el registro del plugin v6  -----
     spaWithMethodLoadFromJQueryPlugins();
 };
 
