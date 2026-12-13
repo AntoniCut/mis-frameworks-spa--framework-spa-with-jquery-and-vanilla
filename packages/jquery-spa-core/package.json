@@ -9,11 +9,17 @@
         ".": "./src/start.js",
         "./start.js": "./src/start.js"
     },
+    "scripts": {
+        "test": "node --test --experimental-test-module-mocks 'test/*.test.js'"
+    },
     "engines": {
         "node": ">=24.0.0"
     },
     "license": "ISC",
     "dependencies": {
         "@antonydevtech/dev-logger": "workspace:*"
+    },
+    "devDependencies": {
+        "jsdom": "^31.2.0"
     }
 }

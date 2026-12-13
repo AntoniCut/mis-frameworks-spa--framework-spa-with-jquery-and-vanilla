@@ -161,11 +161,14 @@ pnpm stop:dev
 pnpm refresh      # regenera app/ sin quedar a la escucha
 pnpm code-highlight
 pnpm build
-pnpm test         # tests del API, de spa-server, de las rutas de spa-build y del dev-logger (node:test)
+pnpm test         # tests del API, de spa-server, de las rutas de spa-build, del dev-logger y de jquery-spa-core (node:test)
+pnpm typecheck    # chequeo de tipos con el tsc de la raíz sobre jsconfig.json
 pnpm preview      # sirve dist/ en :8765 y abre el navegador
 ```
 
 El detalle de cada script está en `package.json` → `scriptsDoc` y en el README.
+
+`pnpm typecheck` usa el `typescript` de la raíz con `jsconfig.json` (`checkJs` + `strict`). VS Code apunta al mismo compilador por `.vscode/settings.json` → `typescript.tsdk`, así que editor y terminal no pueden discrepar. Estado hoy (2026-12-13): **34 errores propios preexistentes** (`spa-server`, `api/`, `src/plugins/actions-navbars-*`) más ~1719 en código de terceros (`node_modules` y vendors de `src/libs/`), por lo que **todavía no es un gate**: no está en `pnpm test` ni en CI. `packages/jquery-spa-core` — incluido su `test/` — está limpio.
 
 ## Qué no hacer
 
