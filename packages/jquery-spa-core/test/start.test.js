@@ -126,7 +126,7 @@ test('A2 — la rama ESM registra el plugin y llama a initSpa', async () => {
     try {
 
         /** - `window de la prueba, con jQuery enganchado por el arranque` */
-        const testWindow = /** @type {LabWindow} */ (dom.window);
+        const testWindow = /** @type {LabWindow} */ (/** @type {unknown} */ (dom.window));
 
         //  -----  afirmar que el arranque parte sin jQuery en el dom  -----
         assert.equal(testWindow.jQuery, undefined);
@@ -199,7 +199,7 @@ test('A3 — la rama clásica registra el plugin, llama a initSpa y no usa la ES
         assert.equal(classicRun.initSpaCalls, 1);
 
         //  -----  la rama ESM no reemplazó la instancia de jQuery del dom  -----
-        assert.equal(/** @type {LabWindow} */ (dom.window).jQuery, $own);
+        assert.equal(/** @type {LabWindow} */ (/** @type {unknown} */ (dom.window)).jQuery, $own);
     }
     finally {
 
