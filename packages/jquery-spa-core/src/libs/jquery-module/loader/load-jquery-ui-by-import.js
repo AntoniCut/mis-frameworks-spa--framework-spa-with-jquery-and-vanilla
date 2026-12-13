@@ -13,7 +13,7 @@ import { createLogger } from '@antonydevtech/dev-logger';
 /** - `logger del loader de jQuery UI` */
 const log = createLogger({
     scope: 'jquery-spa-core/jquery-ui-loader',
-    version: '5.0.0',
+    version: '6.0.0',
 });
 
 
@@ -59,6 +59,7 @@ const jqueryUIWidgetDeps = {
         '../jquery-ui/ui/data.js',
         '../jquery-ui/ui/plugin.js',
         '../jquery-ui/ui/scroll-parent.js',
+        '../jquery-ui/ui/disable-selection.js',
         '../jquery-ui/ui/widgets/mouse.js',
         '../jquery-ui/ui/widgets/resizable.js',
     ],
@@ -67,9 +68,16 @@ const jqueryUIWidgetDeps = {
         '../jquery-ui/ui/data.js',
         '../jquery-ui/ui/plugin.js',
         '../jquery-ui/ui/scroll-parent.js',
+        '../jquery-ui/ui/disable-selection.js',
+        '../jquery-ui/ui/focusable.js',
+        '../jquery-ui/ui/tabbable.js',
+        '../jquery-ui/ui/form-reset-mixin.js',
+        '../jquery-ui/ui/labels.js',
         '../jquery-ui/ui/widgets/mouse.js',
         '../jquery-ui/ui/widgets/draggable.js',
         '../jquery-ui/ui/widgets/resizable.js',
+        '../jquery-ui/ui/widgets/controlgroup.js',
+        '../jquery-ui/ui/widgets/checkboxradio.js',
         '../jquery-ui/ui/widgets/button.js',
         '../jquery-ui/ui/widgets/dialog.js',
     ],

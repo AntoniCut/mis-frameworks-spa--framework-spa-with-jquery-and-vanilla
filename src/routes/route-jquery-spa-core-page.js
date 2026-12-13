@@ -49,9 +49,10 @@ export const routeJquerySpaCorePage = {
     ],
     MarkdownShikiHtml: [
         {
+            //  -----  el slug v5 de fileName y urlOutput se conserva como legado: renombrarlo cambia una URL pública  -----
             fileName: 'jquery.spa-with-method-load-from-jquery-v5.html',
             fileExtension: 'js',
-            urlInput: `${jquerySpaCorePlugins}/spa-with-method-load-from-jquery/v5/jquery.spa-with-method-load-from-jquery.js`,
+            urlInput: `${jquerySpaCorePlugins}/spa-with-method-load-from-jquery/v6/jquery.spa-with-method-load-from-jquery.js`,
             urlOutput: `${markdownShikiHtml}/plugins/v5`,
             target: '[data-shiki="plugin"]',
         },

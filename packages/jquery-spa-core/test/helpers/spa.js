@@ -6,8 +6,8 @@
 
 
 
-//  -----  registro del plugin SPA v5 bajo caracterización  -----
-import { spaWithMethodLoadFromJQueryPlugins } from '../../src/plugins/spa-with-method-load-from-jquery/v5/jquery.spa-with-method-load-from-jquery.js';
+//  -----  registro del plugin SPA v6 bajo caracterización  -----
+import { spaWithMethodLoadFromJQueryPlugins } from '../../src/plugins/spa-with-method-load-from-jquery/v6/jquery.spa-with-method-load-from-jquery.js';
 
 
 
@@ -41,6 +41,7 @@ export const installJQuery = async () => {
     jqueryInstances += 1;
 
     //  -----  importar el módulo de jQuery con una url distinta por instancia  -----
+    
     //  -----  el especificador es una url calculada: sin anotar, el import dinámico cae en any  -----
     /** @type {{ default: LabJQuery }} - `módulo de jQuery de esta instancia` */
     const jqueryModule = /** @type {{ default: LabJQuery }} */ (await import(`${JQUERY_MODULE_URL.href}?instancia=${jqueryInstances}`));
@@ -70,7 +71,7 @@ export const installJQuery = async () => {
  */
 export const registerSpaPlugin = () => {
 
-    //  -----  ejecutar el registro del plugin v5  -----
+    //  -----  ejecutar el registro del plugin v6  -----
     spaWithMethodLoadFromJQueryPlugins();
 };
 

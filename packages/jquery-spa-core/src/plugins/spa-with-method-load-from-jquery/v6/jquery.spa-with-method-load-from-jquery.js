@@ -1,6 +1,6 @@
 /*
     *  ----------------------------------------------------------------------------------------------------------------------------------------------------------  *
-    *  -----  /jquery.spa-with-method-load-from-jquery.js  --  /src/plugins/spa-with-method-load-from-jquery/v4/jquery.spa-with-method-load-from-jquery.js  -----  *
+    *  -----  /jquery.spa-with-method-load-from-jquery.js  --  /src/plugins/spa-with-method-load-from-jquery/v6/jquery.spa-with-method-load-from-jquery.js  -----  *
     *  ----------------------------------------------------------------------------------------------------------------------------------------------------------  *
 */
 
@@ -10,10 +10,10 @@ import { createLogger } from '@antonydevtech/dev-logger';
 
 
 
-/** - `logger del plugin SPA v5` */
+/** - `logger del plugin SPA v6` */
 const log = createLogger({
-    scope: 'jquery-spa-core/plugin-v5',
-    version: '5.0.0',
+    scope: 'jquery-spa-core/plugin-v6',
+    version: '6.0.0',
 });
 
 
@@ -23,7 +23,7 @@ const log = createLogger({
  *  -----  `spaWithMethodLoadFromJQueryPlugins()`  -----
  *  ----------------------------------------------------
  * 
- * @version `5.0.0`
+ * @version `6.0.0`
  * 
  * @author `Antonio Francisco Cutillas García`
  * 
@@ -1719,15 +1719,18 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                     /** @type {JQuery<HTMLElement>} - `botón vivo de abrir el menú de themes` */
                     const $menuThemesBtnOpen = $('.navbar-ui__btn-open');
 
+                    /** @type {EventTarget|null} - `nodo clickeado; el target de un click siempre es un nodo del DOM` */
+                    const clickTarget = /** @type {EventTarget|null} */ (e.target);
+
                     /** @type {boolean} - `Click dentro del menú principal` */
                     const clickMain =
-                        clickInside($menuMainContainer, e.target) ||
-                        clickInside($menuMainBtnOpen, e.target);
+                        clickInside($menuMainContainer, clickTarget) ||
+                        clickInside($menuMainBtnOpen, clickTarget);
 
                     /** @type {boolean} - `Click dentro del menú themes` */
                     const clickThemes =
-                        clickInside($menuThemesContainer, e.target) ||
-                        clickInside($menuThemesBtnOpen, e.target);
+                        clickInside($menuThemesContainer, clickTarget) ||
+                        clickInside($menuThemesBtnOpen, clickTarget);
 
 
                     //  -----  Si el click fue fuera, cerrar ambos menús  -----   
@@ -1775,8 +1778,11 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                     //  -----  salir sin enlazar el cambio de theme  -----
                     return;
 
+
+                //  -----  temas de jQuery UI: ruta propia del paquete, pisable por el host  -----
+
                 /** @type {string} - `Path de las themes de jQuery UI` */
-                const pathThemes = `${settings.base}/app/framework/jquery-spa-core/libs/jquery/ui/themes`;
+                const pathThemes = settings.pathThemes ?? new URL('../../../libs/jquery/ui/themes', import.meta.url).href;
 
                 //  -----  dejar en consola la path de las themes de jQuery UI  -----
                 log.info(`-----  jQuery UI Themes Path: ${pathThemes}  -----`);
@@ -2580,11 +2586,11 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
             */
 
 
-            //  -----  Mensaje de plugin cargado  -----
+            //*  -----  Mensaje de plugin cargado  -----
             log.banner('cargado!!! ✅ ✅ ✅');
 
 
-            //  -----  Inicializar la aplicación SPA  -----
+            //*  -----  Inicializar la aplicación SPA  -----
             init();
 
 

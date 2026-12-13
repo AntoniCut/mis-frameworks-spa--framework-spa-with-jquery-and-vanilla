@@ -2,10 +2,10 @@
 <span class="line"></span>
 <span class="line"></span>
 <span class="line"></span>
-<span class="line"><span style="color:#6A9955">/** - `logger del plugin SPA v5` */</span></span>
+<span class="line"><span style="color:#6A9955">/** - `logger del plugin SPA v6` */</span></span>
 <span class="line"><span style="color:#569CD6">const</span><span style="color:#4FC1FF"> log</span><span style="color:#D4D4D4"> = </span><span style="color:#DCDCAA">createLogger</span><span style="color:#D4D4D4">({</span></span>
-<span class="line"><span style="color:#9CDCFE">    scope:</span><span style="color:#CE9178"> 'jquery-spa-core/plugin-v5'</span><span style="color:#D4D4D4">,</span></span>
-<span class="line"><span style="color:#9CDCFE">    version:</span><span style="color:#CE9178"> '5.0.0'</span><span style="color:#D4D4D4">,</span></span>
+<span class="line"><span style="color:#9CDCFE">    scope:</span><span style="color:#CE9178"> 'jquery-spa-core/plugin-v6'</span><span style="color:#D4D4D4">,</span></span>
+<span class="line"><span style="color:#9CDCFE">    version:</span><span style="color:#CE9178"> '6.0.0'</span><span style="color:#D4D4D4">,</span></span>
 <span class="line"><span style="color:#D4D4D4">});</span></span>
 <span class="line"></span>
 <span class="line"></span>
@@ -15,7 +15,7 @@
 <span class="line"><span style="color:#6A9955"> *  -----  `spaWithMethodLoadFromJQueryPlugins()`  -----</span></span>
 <span class="line"><span style="color:#6A9955"> *  ----------------------------------------------------</span></span>
 <span class="line"><span style="color:#6A9955"> * </span></span>
-<span class="line"><span style="color:#6A9955"> * </span><span style="color:#569CD6">@version</span><span style="color:#9CDCFE"> `5.0.0`</span></span>
+<span class="line"><span style="color:#6A9955"> * </span><span style="color:#569CD6">@version</span><span style="color:#9CDCFE"> `6.0.0`</span></span>
 <span class="line"><span style="color:#6A9955"> * </span></span>
 <span class="line"><span style="color:#6A9955"> * </span><span style="color:#569CD6">@author</span><span style="color:#4EC9B0"> `Antonio Francisco Cutillas García`</span></span>
 <span class="line"><span style="color:#6A9955"> * </span></span>
@@ -1711,15 +1711,18 @@
 <span class="line"><span style="color:#6A9955">                    /** </span><span style="color:#569CD6">@type</span><span style="color:#4EC9B0"> {JQuery&#x3C;HTMLElement>}</span><span style="color:#6A9955"> - `botón vivo de abrir el menú de themes` */</span></span>
 <span class="line"><span style="color:#569CD6">                    const</span><span style="color:#4FC1FF"> $menuThemesBtnOpen</span><span style="color:#D4D4D4"> = </span><span style="color:#DCDCAA">$</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'.navbar-ui__btn-open'</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
+<span class="line"><span style="color:#6A9955">                    /** </span><span style="color:#569CD6">@type</span><span style="color:#4EC9B0"> {EventTarget|null}</span><span style="color:#6A9955"> - `nodo clickeado; el target de un click siempre es un nodo del DOM` */</span></span>
+<span class="line"><span style="color:#569CD6">                    const</span><span style="color:#4FC1FF"> clickTarget</span><span style="color:#D4D4D4"> = </span><span style="color:#6A9955">/** </span><span style="color:#569CD6">@type</span><span style="color:#4EC9B0"> {EventTarget|null}</span><span style="color:#6A9955"> */</span><span style="color:#D4D4D4"> (</span><span style="color:#9CDCFE">e</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">target</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"></span>
 <span class="line"><span style="color:#6A9955">                    /** </span><span style="color:#569CD6">@type</span><span style="color:#4EC9B0"> {boolean}</span><span style="color:#6A9955"> - `Click dentro del menú principal` */</span></span>
 <span class="line"><span style="color:#569CD6">                    const</span><span style="color:#4FC1FF"> clickMain</span><span style="color:#D4D4D4"> =</span></span>
-<span class="line"><span style="color:#DCDCAA">                        clickInside</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">$menuMainContainer</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">e</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">target</span><span style="color:#D4D4D4">) ||</span></span>
-<span class="line"><span style="color:#DCDCAA">                        clickInside</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">$menuMainBtnOpen</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">e</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">target</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#DCDCAA">                        clickInside</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">$menuMainContainer</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">clickTarget</span><span style="color:#D4D4D4">) ||</span></span>
+<span class="line"><span style="color:#DCDCAA">                        clickInside</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">$menuMainBtnOpen</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">clickTarget</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                    /** </span><span style="color:#569CD6">@type</span><span style="color:#4EC9B0"> {boolean}</span><span style="color:#6A9955"> - `Click dentro del menú themes` */</span></span>
 <span class="line"><span style="color:#569CD6">                    const</span><span style="color:#4FC1FF"> clickThemes</span><span style="color:#D4D4D4"> =</span></span>
-<span class="line"><span style="color:#DCDCAA">                        clickInside</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">$menuThemesContainer</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">e</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">target</span><span style="color:#D4D4D4">) ||</span></span>
-<span class="line"><span style="color:#DCDCAA">                        clickInside</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">$menuThemesBtnOpen</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">e</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">target</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#DCDCAA">                        clickInside</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">$menuThemesContainer</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">clickTarget</span><span style="color:#D4D4D4">) ||</span></span>
+<span class="line"><span style="color:#DCDCAA">                        clickInside</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">$menuThemesBtnOpen</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">clickTarget</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                    //  -----  Si el click fue fuera, cerrar ambos menús  -----   </span></span>
@@ -1767,8 +1770,11 @@
 <span class="line"><span style="color:#6A9955">                    //  -----  salir sin enlazar el cambio de theme  -----</span></span>
 <span class="line"><span style="color:#C586C0">                    return</span><span style="color:#D4D4D4">;</span></span>
 <span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955">                //  -----  temas de jQuery UI: ruta propia del paquete, pisable por el host  -----</span></span>
+<span class="line"></span>
 <span class="line"><span style="color:#6A9955">                /** </span><span style="color:#569CD6">@type</span><span style="color:#4EC9B0"> {string}</span><span style="color:#6A9955"> - `Path de las themes de jQuery UI` */</span></span>
-<span class="line"><span style="color:#569CD6">                const</span><span style="color:#4FC1FF"> pathThemes</span><span style="color:#D4D4D4"> = </span><span style="color:#CE9178">`</span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">settings</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">base</span><span style="color:#569CD6">}</span><span style="color:#CE9178">/app/framework/jquery-spa-core/libs/jquery/ui/themes`</span><span style="color:#D4D4D4">;</span></span>
+<span class="line"><span style="color:#569CD6">                const</span><span style="color:#4FC1FF"> pathThemes</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">settings</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">pathThemes</span><span style="color:#D4D4D4"> ?? </span><span style="color:#569CD6">new</span><span style="color:#DCDCAA"> URL</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'../../../libs/jquery/ui/themes'</span><span style="color:#D4D4D4">, </span><span style="color:#C586C0">import</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">meta</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">url</span><span style="color:#D4D4D4">).</span><span style="color:#9CDCFE">href</span><span style="color:#D4D4D4">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">                //  -----  dejar en consola la path de las themes de jQuery UI  -----</span></span>
 <span class="line"><span style="color:#9CDCFE">                log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">info</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`-----  jQuery UI Themes Path: </span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">pathThemes</span><span style="color:#569CD6">}</span><span style="color:#CE9178">  -----`</span><span style="color:#D4D4D4">);</span></span>
@@ -2572,11 +2578,11 @@
 <span class="line"><span style="color:#6A9955">            */</span></span>
 <span class="line"></span>
 <span class="line"></span>
-<span class="line"><span style="color:#6A9955">            //  -----  Mensaje de plugin cargado  -----</span></span>
+<span class="line"><span style="color:#6A9955">            //*  -----  Mensaje de plugin cargado  -----</span></span>
 <span class="line"><span style="color:#9CDCFE">            log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">banner</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'cargado!!! ✅ ✅ ✅'</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"></span>
 <span class="line"></span>
-<span class="line"><span style="color:#6A9955">            //  -----  Inicializar la aplicación SPA  -----</span></span>
+<span class="line"><span style="color:#6A9955">            //*  -----  Inicializar la aplicación SPA  -----</span></span>
 <span class="line"><span style="color:#DCDCAA">            init</span><span style="color:#D4D4D4">();</span></span>
 <span class="line"></span>
 <span class="line"></span>

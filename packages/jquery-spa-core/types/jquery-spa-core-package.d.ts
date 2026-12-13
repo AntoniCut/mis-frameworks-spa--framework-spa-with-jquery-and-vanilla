@@ -14,7 +14,7 @@
 
 declare module '@antonydevtech/jquery-spa-core' {
 
-    /** - `arranque del motor jQuery + plugin SPA v5` */
+    /** - `arranque del motor jQuery + plugin SPA v6` */
     export function start(options: JquerySpaCoreStartOptions): void;
 
 }
@@ -22,7 +22,7 @@ declare module '@antonydevtech/jquery-spa-core' {
 
 declare module '@antonydevtech/jquery-spa-core/start.js' {
 
-    /** - `arranque del motor jQuery + plugin SPA v5` */
+    /** - `arranque del motor jQuery + plugin SPA v6` */
     export function start(options: JquerySpaCoreStartOptions): void;
 
 }

@@ -15,4 +15,5 @@
  * @property {string} base - Ruta base de la aplicación (se deja vacía si no se usa `history.pushState` o hash routing).
  * @property {boolean} [draggable=false] - Habilita la funcionalidad de arrastrar y soltar para cargar rutas (drag and drop).
  * @property {((name: string) => Promise<void>)|null} [libLoader=null] - Función para cargar módulos de jQuery UI bajo demanda por ruta.
+ * @property {string} [pathThemes] - Carpeta de temas de jQuery UI; por defecto se deriva de la ubicación del propio plugin.
  */

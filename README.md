@@ -22,7 +22,7 @@ Este repositorio es la base de los plugins SPA jQuery y vanilla que consuman est
 | jQuery | Carga por módulo ESM (`isJQueryModule = true`). El fallback CDN → local sigue disponible |
 | Tooltips / themes | Carga ordenada: libs jQuery UI → themes → scripts (`tooltips.js`) |
 
-La vista de inicio presenta el proyecto: `src/pages/home.html`, `src/pages-components/home-description.html` y `src/pages-components/home-demo.html`. El plugin v5 se documenta en `engine/jquery-spa-core` (`src/pages/engine/jquery-spa-core/`) y el motor vanilla en `engine/vanilla-spa-core` (`src/pages/engine/vanilla-spa-core/`). Las dos páginas llevan el código fuente del motor en bloques Markdown.
+La vista de inicio presenta el proyecto: `src/pages/home.html`, `src/pages-components/home-description.html` y `src/pages-components/home-demo.html`. El plugin v6 se documenta en `engine/jquery-spa-core` (`src/pages/engine/jquery-spa-core/`) y el motor vanilla en `engine/vanilla-spa-core` (`src/pages/engine/vanilla-spa-core/`). Las dos páginas llevan el código fuente del motor en bloques Markdown.
 
 ---
 

@@ -2,7 +2,7 @@
     *  -----  /home.esm.js  --  /src/scripts/js/pages/home.esm.js  -----
     *
     *  Script ESM (ES Modules) — Utilidades spa-loader-content-html exportadas como módulo nativo.
-    *  Renderiza contenido en home-demo.html tras la carga del plugin SPA V3.1.
+    *  Renderiza contenido en home-demo.html tras la carga del plugin SPA v6.
 */
 
 
@@ -41,10 +41,10 @@ const log = createLogger({
 export const VERSION = '1.0.0';
 
 /** Nombre del plugin SPA */
-export const PLUGIN_NAME = 'jquery.spa-with-method-load-from-jquery-v5';
+export const PLUGIN_NAME = 'jquery.spa-with-method-load-from-jquery';
 
 /** Versión del plugin SPA usada en la demo */
-export const PLUGIN_VERSION = '3.1';
+export const PLUGIN_VERSION = '6.0';
 
 /** Etiquetas / conceptos renderizados por ESM */
 export const PAGE_TAGS = Object.freeze([

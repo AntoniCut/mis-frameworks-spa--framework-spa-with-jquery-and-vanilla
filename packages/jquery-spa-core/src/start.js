@@ -25,15 +25,15 @@ import { loadJQueryCoreByImport } from './libs/jquery-module/loader/load-jquery-
 //  -----  precarga en background de widgets jQuery UI  -----
 import { preloadAllJQueryUI } from './libs/jquery-module/loader/load-jquery-ui-by-import.js';
 
-//  -----  registro del plugin SPA v5  -----
-import { spaWithMethodLoadFromJQueryPlugins } from './plugins/spa-with-method-load-from-jquery/v5/jquery.spa-with-method-load-from-jquery.js';
+//  -----  registro del plugin SPA v6  -----
+import { spaWithMethodLoadFromJQueryPlugins } from './plugins/spa-with-method-load-from-jquery/v6/jquery.spa-with-method-load-from-jquery.js';
 
 
 
 /** - `logger del arranque del core` */
 const log = createLogger({
     scope: 'jquery-spa-core/start',
-    version: '5.0.0',
+    version: '6.0.0',
 });
 
 
@@ -57,7 +57,7 @@ const loadJQueryClassic = (initSpa) => {
             //  -----  confirmar carga correcta  -----
             log.success('----- jQuery y jQuery UI cargados correctamente -----');
 
-            //  -----  registrar el plugin SPA v5  -----
+            //  -----  registrar el plugin SPA v6  -----
             spaWithMethodLoadFromJQueryPlugins();
 
             //  -----  arrancar la SPA del sitio  -----
@@ -107,7 +107,7 @@ const loadJQueryModule = (initSpa) => {
             //  -----  leer versión desde el global expuesto por el loader  -----
             log.info('Versión de jQuery cargada:', window.jQuery.fn.jquery);
 
-            //  -----  registrar el plugin SPA v5  -----
+            //  -----  registrar el plugin SPA v6  -----
             spaWithMethodLoadFromJQueryPlugins();
 
             //  -----  arrancar la SPA del sitio  -----

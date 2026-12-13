@@ -29,6 +29,7 @@
     "exclude": [
         "**/node_modules",
         "**/dist",
-        "src/scripts"
+        "src/scripts",
+        "packages/jquery-spa-core/src/libs/jquery-module/jquery-ui"
     ]
 }
