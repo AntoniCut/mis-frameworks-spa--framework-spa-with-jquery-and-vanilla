@@ -15,9 +15,9 @@ Rama: `feat/jquery-spa-core-publicacion-npm`. Entrega: el usuario revisa y commi
 
 ## Tasks
 
-- [ ] T1 — S1 — inline — branch, spec, plan y ODD.
-- [ ] T2 — S1 — inline — `git mv` a `v6`, `@version 6.0.0`, imports, `.d.ts`, docs y tests.
-- [ ] T3 — S2 — inline — autolocalización de assets y opciones `pathThemes`/`assetsBase`.
+- [x] T1 — S1 — inline — branch, spec, plan y ODD.
+- [x] T2 — S1 — inline — `git mv` a `v6`, `@version 6.0.0`, imports, `.d.ts`, docs y tests.
+- [x] T3 — S2 — inline — autolocalización de assets y opciones `pathThemes`/`assetsBase`.
 - [ ] T4 — S3 — inline — jQuery 4.1.0, jQuery UI 1.14.2, vendor ESM y widgets.
 - [ ] T5 — S4 — inline — metadata, `files`, LICENSE y README.
 - [ ] T6 — S5 — inline — pack, tarball y dry-run.
@@ -47,3 +47,12 @@ Lo que veas mejor. eso si deja el plan en references.
 ```
 
 - L5 (2026-12-13, decisiones del agente): orden `SPEC 18 → SPEC 19` en la misma rama, con commits separados por unidad (tests · rename+autolocalización · jQuery y UI · metadata) para que el dueño pueda revisar y partir la entrega si quiere. La versión npm y la generación de la carpeta son ejes distintos: `0.1.x` = fix dentro de v6, `0.2.0` = cambio con posible ruptura pre-1.0, `1.0.0` = API estable; la carpeta sólo cambia cuando cambia el contrato de integración (v7 = quitar el vendor y declarar peers). El agente termina en `publish --dry-run`: publicar requiere `npm login` y 2FA del dueño.
+- L6 (2026-12-13, T1–T3 verificados): rama `feat/jquery-spa-core-v6-publicacion` desde `main` en `3594018`. `git mv` de `v5/` a `v6/` (sin copia), `@version 6.0.0`, banner corregido (decía `v4` desde antes), `scope` del logger `plugin-v5` → `plugin-v6`, y tres referencias reapuntadas: `start.js:29`, `test/helpers/spa.js:10` y `src/routes/route-jquery-spa-core-page.js:54`.
+
+Autolocalización en los tres puntos reales: `fallback-jquery-jquery-ui.js` deriva los dos min de `import.meta.url`, y el plugin resuelve `pathThemes` como `settings.pathThemes ?? new URL('../../../libs/jquery/ui/themes', import.meta.url).href`.
+
+Verificación de que el cambio es **retrocompatible por construcción**, no por suerte: con el host en `http://localhost:9876/framework-spa-with-jquery-and-vanilla`, las tres rutas derivadas resuelven exactamente a las de antes (`/framework-spa-with-jquery-and-vanilla/app/framework/jquery-spa-core/libs/jquery/ui/themes`, `.../core/local/jquery-4.0.0-beta.min.js`, `.../ui/local/jquery-ui-1.14.1.min.js`). `pnpm refresh` copia `v6/` a `app/framework/jquery-spa-core/plugins/.../`, la suite sigue **12/12** y `pnpm typecheck` da **0** errores en `test/`. `grep 'app/framework/jquery-spa-core'` sobre `src/` y `types/` del paquete: sin resultados.
+
+Desvío consciente: no se agregó `assetsBase`. Con las tres rutas derivadas de `import.meta.url` y `pathThemes` pisable, un prefijo extra no resolvía ningún caso real y sumaba API nueva a un plugin de 2600 líneas.
+
+Pendiente de decisión del dueño: `AGENTS.md`, `README.md` y las specs cerradas siguen llamando **v5** al producto (su nombre de linaje). La carpeta ahora es `v6`; si el producto también pasa a llamarse v6 en la documentación, es un cambio aparte del rename y conviene decidirlo antes del README de publicación (T5).

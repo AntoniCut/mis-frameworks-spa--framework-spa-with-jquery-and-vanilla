@@ -15,7 +15,7 @@ import { loadJQueryByLocal } from "./load-jquery-by-local.js";
 /** - `logger del loader por CDN` */
 const log = createLogger({
     scope: 'jquery-spa-core/load-jquery-by-cdn',
-    version: '5.0.0',
+    version: '6.0.0',
 });
 
 

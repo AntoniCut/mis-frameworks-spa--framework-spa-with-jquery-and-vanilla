@@ -19,7 +19,7 @@ import { loadJQueryUIByCdnOLocal } from "../ui/scripts/load-jquery-ui-by-cdn-loc
 /** - `logger del fallback de jQuery y jQuery UI` */
 const log = createLogger({
     scope: 'jquery-spa-core/fallback',
-    version: '5.0.0',
+    version: '6.0.0',
 });
 
 
@@ -31,18 +31,19 @@ const log = createLogger({
 */
 
 /** `-----  Configuración de CDN de jQuery  -----` */
+
 const cdnJQuery = cdnJQuery_4_0_0_min;
 
 
-/** @type {string}  `-----  Rutas locales  -  Utilizar Path Absoluto  -----`  */
-const localJQuery = 'app/framework/jquery-spa-core/libs/jquery/core/local/jquery-4.0.0-beta.min.js';
+/** @type {string}  `-----  Rutas locales  -  derivadas del propio archivo  -----`  */
+const localJQuery = new URL('../core/local/jquery-4.0.0-beta.min.js', import.meta.url).href;
 
 
 /** `-----  Configuración de CDN de jQuery UI  -----` */
 const cdnJQueryUI = cdnJQueryUI_1_14_1_min;
 
-/** @type {string}  `-----  Rutas locales  -  Utilizar Path Absoluto  -----`  */
-const localJQueryUI = 'app/framework/jquery-spa-core/libs/jquery/ui/local/jquery-ui-1.14.1.min.js';
+/** @type {string}  `-----  Rutas locales  -  derivadas del propio archivo  -----`  */
+const localJQueryUI = new URL('../ui/local/jquery-ui-1.14.1.min.js', import.meta.url).href;
 
 
 /**

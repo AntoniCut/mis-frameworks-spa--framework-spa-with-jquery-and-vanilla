@@ -16,7 +16,7 @@ import { loadJQueryUIByLocal } from './load-jquery-ui-by-local.js';
 /** - `logger del loader CDN → local de jQuery UI` */
 const log = createLogger({
     scope: 'jquery-spa-core/load-jquery-ui-by-cdn-local',
-    version: '5.0.0',
+    version: '6.0.0',
 });
 
 

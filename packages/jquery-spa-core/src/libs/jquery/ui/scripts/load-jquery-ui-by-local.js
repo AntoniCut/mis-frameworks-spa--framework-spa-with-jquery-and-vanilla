@@ -13,7 +13,7 @@ import { createLogger } from '@antonydevtech/dev-logger';
 /** - `logger del loader local de jQuery UI` */
 const log = createLogger({
     scope: 'jquery-spa-core/load-jquery-ui-by-local',
-    version: '5.0.0',
+    version: '6.0.0',
 });
 
 

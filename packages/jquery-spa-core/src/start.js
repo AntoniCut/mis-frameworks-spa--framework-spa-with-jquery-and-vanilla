@@ -26,14 +26,14 @@ import { loadJQueryCoreByImport } from './libs/jquery-module/loader/load-jquery-
 import { preloadAllJQueryUI } from './libs/jquery-module/loader/load-jquery-ui-by-import.js';
 
 //  -----  registro del plugin SPA v5  -----
-import { spaWithMethodLoadFromJQueryPlugins } from './plugins/spa-with-method-load-from-jquery/v5/jquery.spa-with-method-load-from-jquery.js';
+import { spaWithMethodLoadFromJQueryPlugins } from './plugins/spa-with-method-load-from-jquery/v6/jquery.spa-with-method-load-from-jquery.js';
 
 
 
 /** - `logger del arranque del core` */
 const log = createLogger({
     scope: 'jquery-spa-core/start',
-    version: '5.0.0',
+    version: '6.0.0',
 });
 
 
