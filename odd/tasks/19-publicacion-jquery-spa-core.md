@@ -146,3 +146,23 @@ Corrección aplicada de todos modos, para que el archivo sea correcto bajo ambas
 **Hallazgo que sí era mío.** Los 12 archivos de jQuery UI agregados en T4 aportaban **1035** de los 2331 errores de `pnpm typecheck`. Ahí no hay nada que arreglar: son fuentes UMD de terceros con `define`/`this` sin anotar, que la regla de vendors prohíbe reformatear o comentar. Se excluyó `packages/jquery-spa-core/src/libs/jquery-module/jquery-ui` en `jsconfig.json`, igual que ya se excluían `**/dist` y `src/scripts`. Medición posterior: **1296 errores**, **0** en `jquery-spa-core`, y el resto en `node_modules` (~1262) y código propio (`spa-server` 43, `api/` 34, `types/` 24, `actions-navbars` 6, `spa-build` 1).
 
 `AGENTS.md` actualizado con esa medición y con una corrección: afirmaba que «editor y terminal no pueden discrepar», lo que esta incidencia desmintió.
+
+- L12 (2026-12-13, commits de la entrega y forma de revisión).
+
+7 commits sobre `e1275dc` (que ya estaba en `origin/main`):
+
+| Commit | Alcance | Tamaño |
+|---|---|---|
+| `e97c066` docs: producto a v6 en docs vigentes | docs del nombre | 9 archivos, +18/−17 |
+| `bc3612c` chore: jQuery 4.1.0 + jQuery UI 1.14.2 | vendors, widgets, temas, configs | **416 archivos, +7548/−199** |
+| `1e00d82` feat: publicar 0.1.0 con metadata, LICENSE y README | contrato del paquete | 5 archivos, +142/−10 |
+| `76185ec` fix: tipo del target del click | 1 handler | 2 archivos, +20/−12 |
+| `eb19ffe` chore: jQuery UI fuera del typecheck | config | 2 archivos, +3/−2 |
+| `cf8c0ce` docs: cierre de la SPEC 19 | registro | 3 archivos, +101/−7 |
+| `7aa663c` docs: comentarios del plugin a v6 | comentarios | 4 archivos, +6/−6 |
+
+**Frontera del slice.** El commit de vendors son 416 archivos y 7548 líneas, muy por encima de las ~400 líneas de una unidad revisable. No se puede partir sin romper coherencia: los 380 archivos de temas, los 12 de cierre de widgets y los min 4.1.0/1.14.2 tienen que entrar juntos o el demo queda en un estado intermedio con assets que no se corresponden entre sí. La superficie real de revisión son los **otros 6 commits: 25 archivos y ~290 líneas**, y el vendor se verifica por auditoría (versiones, conteo de archivos, `diff` contra `node_modules`), no leyendo el diff.
+
+**Forma de entrega recomendada:** un PR con revisión **por commit**, arrancando por los 6 commits de código y docs, y el commit de vendors como bloque a verificar por auditoría. Si el PR tiene que ser chico, la alternativa es abrirlo sin el commit de vendors y dejarlo para un PR propio, pero entonces el PR de código no es verificable en navegador porque arrastra el bump de assets.
+
+Quedan fuera de los commits, porque no son parte de esta entrega: `test/fixtures/fixture-globals.d.ts` y `test/lab-window.d.ts` tienen el banner normalizado por el editor del dueño (Prettier al guardar), sin relación con la SPEC 19.
