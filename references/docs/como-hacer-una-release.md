@@ -1,8 +1,8 @@
 # Cómo hacer una release
 
 > **Estado:** Vigente
-> **Fecha:** 2026-12-12
-> **Objetivo:** Documentar el procedimiento completo para publicar una release de un paquete de este monorepo en GitHub: el orden de las operaciones, las verificaciones y las trampas que ya aparecieron en la práctica.
+> **Fecha:** 2026-12-13
+> **Objetivo:** Documentar el procedimiento completo para publicar una release de un paquete de este monorepo en GitHub: el orden de las operaciones, las verificaciones y las trampas que ya aparecieron en la práctica. Cubre desde la publicación en npm hasta el release, porque el tag sólo puede marcar un contenido que ya está en el registry.
 
 ## Qué es una release (y qué no)
 
@@ -30,6 +30,14 @@ Usar siempre **tag anotado** (`git tag -a`): guarda autor, fecha y mensaje, y es
 - `packages/<paquete>/CHANGELOG.md` tiene la entrada de esa versión. Es la fuente de las notas.
 - `packages/<paquete>/LICENSE` existe. npm lo incluye en el tarball aunque `files` no lo nombre.
 - `main` está limpia y al día con `origin/main`.
+- `pnpm test` verde: la suite del paquete y la del repo. Publicar un paquete roto no se arregla con otra versión, porque la publicada es inmutable.
+- El árbol del commit a etiquetar contiene la versión publicada. Es el control que cierra el círculo:
+
+```bash
+git show <commit>:packages/<paquete>/package.json | grep '"version"'
+```
+
+Si dice otra versión, el tag afirmaría algo que el registry no tiene.
 
 Si falta alguno de los tres primeros, el release se puede hacer igual, pero las notas quedan sin fuente y el paquete publicado queda sin licencia hasta la versión siguiente.
 
@@ -48,6 +56,30 @@ npm whoami      # ahora tiene que imprimir tu usuario
 ```
 
 Un `PUT` rechazado **no deja rastro**: la versión sigue libre y se puede publicar después sin cambiar nada.
+
+## Paso 0 — publicar en npm
+
+El release supone que la versión ya está en el registry. Publicar es el paso previo y tiene sus propias guardas.
+
+```bash
+git switch main && git pull --ff-only
+git status --short                     # tiene que estar vacío
+
+pnpm --filter <paquete> publish --dry-run --access public
+pnpm --filter <paquete> publish --access public
+```
+
+**pnpm exige `main` y el árbol limpio.** El dry-run desde una rama de trabajo aborta con `ERR_PNPM_GIT_NOT_CORRECT_BRANCH`, y con cambios sin commitear con `ERR_PNPM_GIT_UNCLEAN`: en los dos casos no llega a imprimir destino ni metadata. `--no-git-checks` desactiva la guarda y **no publica nada**, así que sirve para ver el destino mientras se trabaja, pero la verificación que vale es sobre `main` limpia. Para la versión real, `npm login` y 2FA son del dueño.
+
+**El commit que se publica puede no ser el del merge de la PR de release.** Caso real de `jquery-spa-core@0.1.0`: las `keywords` entraron en una PR posterior al merge que cerraba la spec, y son las que están en el registry. Por eso el tag se busca **después** de publicar, no antes.
+
+**Un nombre de paquete nuevo no se publica directo.** npm crea una versión de retención `0.0.0-stage` (*"Temporary package placeholder for staged publishing"*) y deja la versión real en revisión. Se verifica con `npm view <paquete> versions --json`, y el tiempo depende del peso: `dev-logger` (28 KB) tardó 1,3 minutos; `jquery-spa-core` (431 archivos, 4 MB, con vendors minificados) entre 6 y 7. **No llega ningún mail**: no está documentado y el único aviso es el registry.
+
+**`pnpm pack` escribe el `.tgz` en el directorio actual**, no en el del paquete. Si se usa para auditar el tarball, hay que sacarlo del repo antes de commitear:
+
+```bash
+pnpm --filter <paquete> pack --pack-destination /tmp
+```
 
 ## Paso 1 — taggear el commit publicado
 
@@ -148,6 +180,11 @@ git log --oneline -1 <tag>          # el commit publicado
 | Deprecar o despublicar `0.0.0-stage` | Es el placeholder del flujo de publicación con aprobación en dos pasos, no una versión propia | Ignorarlo |
 | `npm publish` falla con `E404` en el `PUT` | No es el paquete: es la credencial vencida (npm devuelve 404 en vez de 401/403) | `npm whoami` primero; si da 401, `npm login` |
 | Repetir el publish porque `npm view` todavía da 404 | Choca con la versión que el registry está procesando | Esperar ~75 s; el publish exitoso ya avisó "being processed" |
+| Dry-run desde una rama de trabajo | `ERR_PNPM_GIT_NOT_CORRECT_BRANCH`: aborta antes de mostrar destino | Publicar y verificar desde `main`; `--no-git-checks` sólo para mirar |
+| Dry-run con cambios sin commitear | `ERR_PNPM_GIT_UNCLEAN`: mismo efecto | Commitear o stash antes; el dry-run no es la excepción |
+| `pnpm pack` | Deja el `.tgz` en la raíz del repo y aparece como archivo sin trackear | `--pack-destination /tmp` o moverlo antes de commitear |
+| Esperar un mail por el `0.0.0-stage` | No llega: npm no lo documenta | Verificar con `npm view <paquete> versions --json` |
+| Varias releases de paquetes distintos | El release más nuevo se queda con el badge *Latest* y se lo saca al anterior | Es el default de GitHub; `gh release edit <tag> --latest=false` si se quiere fijar otro |
 
 ## Obtener el código de una versión publicada
 
@@ -192,4 +229,6 @@ git fetch --prune
 - `AGENTS.md` — convenciones del repositorio y forma de trabajo.
 - `references/arquitectura/01-publicacion-npm-y-starter.md` — publicación de los paquetes y starter.
 - `specs/17-publicacion-npm-dev-logger.md` — preparación de la primera publicación de `dev-logger`.
+- `specs/18-caracterizacion-jquery-spa-core.md` — suite de caracterización previa a publicar.
+- `specs/19-publicacion-jquery-spa-core.md` — publicación de un paquete con vendors, jQuery y jQuery UI.
 - `packages/dev-logger/CHANGELOG.md` — modelo de changelog por paquete.
