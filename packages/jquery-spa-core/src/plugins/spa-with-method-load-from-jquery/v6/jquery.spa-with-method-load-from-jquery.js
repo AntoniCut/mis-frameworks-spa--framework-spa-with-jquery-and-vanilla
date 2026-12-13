@@ -1719,15 +1719,18 @@ export const spaWithMethodLoadFromJQueryPlugins = () => {
                     /** @type {JQuery<HTMLElement>} - `botón vivo de abrir el menú de themes` */
                     const $menuThemesBtnOpen = $('.navbar-ui__btn-open');
 
+                    /** @type {EventTarget|null} - `nodo clickeado; el target de un click siempre es un nodo del DOM` */
+                    const clickTarget = /** @type {EventTarget|null} */ (e.target);
+
                     /** @type {boolean} - `Click dentro del menú principal` */
                     const clickMain =
-                        clickInside($menuMainContainer, e.target) ||
-                        clickInside($menuMainBtnOpen, e.target);
+                        clickInside($menuMainContainer, clickTarget) ||
+                        clickInside($menuMainBtnOpen, clickTarget);
 
                     /** @type {boolean} - `Click dentro del menú themes` */
                     const clickThemes =
-                        clickInside($menuThemesContainer, e.target) ||
-                        clickInside($menuThemesBtnOpen, e.target);
+                        clickInside($menuThemesContainer, clickTarget) ||
+                        clickInside($menuThemesBtnOpen, clickTarget);
 
 
                     //  -----  Si el click fue fuera, cerrar ambos menús  -----   
