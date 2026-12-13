@@ -63,7 +63,7 @@ start({
 });
 ```
 
-- **`initSpa`** *(obligatorio, función)* — tu callback de arranque. Si falta, `start()` lanza `start() requiere options.initSpa (función)`.
+- **`initSpa`** *(obligatorio, función)* — tu callback de arranque. Si falta, `start()` lanza `@antonydevtech/jquery-spa-core: start() requiere options.initSpa (función)`.
 - **`isJQueryModule`** *(opcional, `true`)* — `true` carga jQuery como módulo ESM; `false` usa la vía clásica con fallback CDN → local.
 
 `initSpa` recibe el control una vez que jQuery está disponible y el plugin registrado como `$.fn.spaWithMethodLoadFromJQuery`. Ahí se instancia la SPA sobre tu contenedor raíz:

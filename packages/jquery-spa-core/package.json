@@ -2,6 +2,15 @@
     "name": "@antonydevtech/jquery-spa-core",
     "version": "0.1.0",
     "description": "Motor SPA jQuery v6: plugin spaWithMethodLoadFromJQuery, loaders de jQuery y jQuery UI, y start() para el navegador",
+    "keywords": [
+        "jquery",
+        "jquery-plugin",
+        "spa",
+        "jquery-ui",
+        "router",
+        "lazy-loading",
+        "import-maps"
+    ],
     "author": "Antonio Francisco Cutillas García",
     "license": "ISC",
     "type": "module",
