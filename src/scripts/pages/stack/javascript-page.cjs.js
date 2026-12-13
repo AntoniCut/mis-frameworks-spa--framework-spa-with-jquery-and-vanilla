@@ -23,8 +23,8 @@
     /** Versión del script */
     const VERSION = '1.0.0';
 
-    /** Nombre del plugin SPA */
-    const PLUGIN = 'spa-loader-content-html v3.1';
+    /** Motores SPA usados en la demo */
+    const PLUGIN = 'spa-loader-content-html.js v5 · jquery.spa-with-method-load-from-jquery v6.0';
 
     /** @type {PageFeature[]} - Características demo renderizadas por CJS */
     const PAGE_FEATURES = [

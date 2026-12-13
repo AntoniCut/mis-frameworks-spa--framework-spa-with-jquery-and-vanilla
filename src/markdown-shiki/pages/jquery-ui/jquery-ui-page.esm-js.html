@@ -15,11 +15,14 @@
 <span class="line"><span style="color:#6A9955">/** Versión del módulo */</span></span>
 <span class="line"><span style="color:#C586C0">export</span><span style="color:#569CD6"> const</span><span style="color:#4FC1FF"> VERSION</span><span style="color:#D4D4D4"> = </span><span style="color:#CE9178">'1.0.0'</span><span style="color:#D4D4D4">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#6A9955">/** Nombre del plugin SPA */</span></span>
-<span class="line"><span style="color:#C586C0">export</span><span style="color:#569CD6"> const</span><span style="color:#4FC1FF"> PLUGIN_NAME</span><span style="color:#D4D4D4"> = </span><span style="color:#CE9178">'spa-loader-content-html'</span><span style="color:#D4D4D4">;</span></span>
+<span class="line"><span style="color:#6A9955">/** Nombre del motor SPA */</span></span>
+<span class="line"><span style="color:#C586C0">export</span><span style="color:#569CD6"> const</span><span style="color:#4FC1FF"> PLUGIN_NAME</span><span style="color:#D4D4D4"> = </span><span style="color:#CE9178">'spa-loader-content-html.js'</span><span style="color:#D4D4D4">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#6A9955">/** Versión del plugin SPA usada en la demo */</span></span>
-<span class="line"><span style="color:#C586C0">export</span><span style="color:#569CD6"> const</span><span style="color:#4FC1FF"> PLUGIN_VERSION</span><span style="color:#D4D4D4"> = </span><span style="color:#CE9178">'3.1'</span><span style="color:#D4D4D4">;</span></span>
+<span class="line"><span style="color:#6A9955">/** Versión del motor SPA usada en la demo */</span></span>
+<span class="line"><span style="color:#C586C0">export</span><span style="color:#569CD6"> const</span><span style="color:#4FC1FF"> PLUGIN_VERSION</span><span style="color:#D4D4D4"> = </span><span style="color:#CE9178">'5'</span><span style="color:#D4D4D4">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955">/** Motor jQuery y su versión, usados en la demo */</span></span>
+<span class="line"><span style="color:#C586C0">export</span><span style="color:#569CD6"> const</span><span style="color:#4FC1FF"> JQUERY_ENGINE</span><span style="color:#D4D4D4"> = </span><span style="color:#CE9178">'jquery.spa-with-method-load-from-jquery v6.0'</span><span style="color:#D4D4D4">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">/** Etiquetas / conceptos renderizados por ESM */</span></span>
 <span class="line"><span style="color:#C586C0">export</span><span style="color:#569CD6"> const</span><span style="color:#4FC1FF"> PAGE_TAGS</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">Object</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">freeze</span><span style="color:#D4D4D4">([</span></span>
@@ -205,7 +208,7 @@
 <span class="line"></span>
 <span class="line"><span style="color:#DCDCAA">    setDemoStatus</span><span style="color:#D4D4D4">(</span></span>
 <span class="line"><span style="color:#9CDCFE">        status</span><span style="color:#D4D4D4">,</span></span>
-<span class="line"><span style="color:#CE9178">        `Renderizado con jquery-ui-page.esm.js (ESM) · </span><span style="color:#569CD6">${</span><span style="color:#4FC1FF">PLUGIN_NAME</span><span style="color:#569CD6">}</span><span style="color:#CE9178"> v</span><span style="color:#569CD6">${</span><span style="color:#4FC1FF">PLUGIN_VERSION</span><span style="color:#569CD6">}</span><span style="color:#CE9178"> · v</span><span style="color:#569CD6">${</span><span style="color:#4FC1FF">VERSION</span><span style="color:#569CD6">}</span><span style="color:#CE9178"> · </span><span style="color:#569CD6">${</span><span style="color:#569CD6">new</span><span style="color:#DCDCAA"> Date</span><span style="color:#D4D4D4">().</span><span style="color:#DCDCAA">toLocaleTimeString</span><span style="color:#D4D4D4">()</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span></span>
+<span class="line"><span style="color:#CE9178">        `Renderizado con jquery-ui-page.esm.js (ESM) · </span><span style="color:#569CD6">${</span><span style="color:#4FC1FF">PLUGIN_NAME</span><span style="color:#569CD6">}</span><span style="color:#CE9178"> v</span><span style="color:#569CD6">${</span><span style="color:#4FC1FF">PLUGIN_VERSION</span><span style="color:#569CD6">}</span><span style="color:#CE9178"> · </span><span style="color:#569CD6">${</span><span style="color:#4FC1FF">JQUERY_ENGINE</span><span style="color:#569CD6">}</span><span style="color:#CE9178"> · v</span><span style="color:#569CD6">${</span><span style="color:#4FC1FF">VERSION</span><span style="color:#569CD6">}</span><span style="color:#CE9178"> · </span><span style="color:#569CD6">${</span><span style="color:#569CD6">new</span><span style="color:#DCDCAA"> Date</span><span style="color:#D4D4D4">().</span><span style="color:#DCDCAA">toLocaleTimeString</span><span style="color:#D4D4D4">()</span><span style="color:#569CD6">}</span><span style="color:#CE9178">`</span></span>
 <span class="line"><span style="color:#D4D4D4">    );</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#9CDCFE">    log</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">section</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'ES Module'</span><span style="color:#D4D4D4">);</span></span>
