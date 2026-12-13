@@ -8,10 +8,10 @@
 //  -----  logger de desarrollo del fallback  -----
 import { createLogger } from '@antonydevtech/dev-logger';
 
-import { cdnJQuery_4_0_0_min } from '../core/cdn/cdn-jquery-4.0.0.min.js';
+import { cdnJQuery_4_1_0_min } from '../core/cdn/cdn-jquery-4.1.0.min.js';
 import { loadJQueryByCdnOLocal } from '../core/scripts/load-jquery-by-cdn-local.js';
 
-import { cdnJQueryUI_1_14_1_min } from '../ui/cdn/cdn-jquery-ui-1.14.1.min.js';
+import { cdnJQueryUI_1_14_2_min } from '../ui/cdn/cdn-jquery-ui-1.14.2.min.js';
 import { loadJQueryUIByCdnOLocal } from "../ui/scripts/load-jquery-ui-by-cdn-local.js";
 
 
@@ -31,19 +31,16 @@ const log = createLogger({
 */
 
 /** `-----  Configuración de CDN de jQuery  -----` */
-
-const cdnJQuery = cdnJQuery_4_0_0_min;
-
+const cdnJQuery = cdnJQuery_4_1_0_min;
 
 /** @type {string}  `-----  Rutas locales  -  derivadas del propio archivo  -----`  */
-const localJQuery = new URL('../core/local/jquery-4.0.0-beta.min.js', import.meta.url).href;
-
+const localJQuery = new URL('../core/local/jquery-4.1.0.min.js', import.meta.url).href;
 
 /** `-----  Configuración de CDN de jQuery UI  -----` */
-const cdnJQueryUI = cdnJQueryUI_1_14_1_min;
+const cdnJQueryUI = cdnJQueryUI_1_14_2_min;
 
 /** @type {string}  `-----  Rutas locales  -  derivadas del propio archivo  -----`  */
-const localJQueryUI = new URL('../ui/local/jquery-ui-1.14.1.min.js', import.meta.url).href;
+const localJQueryUI = new URL('../ui/local/jquery-ui-1.14.2.min.js', import.meta.url).href;
 
 
 /**
