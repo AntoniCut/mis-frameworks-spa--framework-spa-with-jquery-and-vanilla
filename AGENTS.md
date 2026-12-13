@@ -168,7 +168,7 @@ pnpm preview      # sirve dist/ en :8765 y abre el navegador
 
 El detalle de cada script está en `package.json` → `scriptsDoc` y en el README.
 
-`pnpm typecheck` usa el `typescript` de la raíz con `jsconfig.json` (`checkJs` + `strict`). VS Code apunta al mismo compilador por `.vscode/settings.json` → `typescript.tsdk`, así que editor y terminal no pueden discrepar. Estado hoy (2026-12-13): **34 errores propios preexistentes** (`spa-server`, `api/`, `src/plugins/actions-navbars-*`) más ~1719 en código de terceros (`node_modules` y vendors de `src/libs/`), por lo que **todavía no es un gate**: no está en `pnpm test` ni en CI. `packages/jquery-spa-core` — incluido su `test/` — está limpio.
+`pnpm typecheck` usa el `typescript` de la raíz con `jsconfig.json` (`checkJs` + `strict`). VS Code apunta al mismo compilador por `.vscode/settings.json` → `typescript.tsdk`; si el editor marca diagnósticos que la terminal no da, revisar que la carpeta esté abierta como workspace propio (no un workspace sin guardar) y que `TypeScript: Select TypeScript Version` diga *Workspace Version*, porque el TS server puede resolver otro programa de tipos. Estado medido (2026-12-13): **1296 errores** — **0** en `packages/jquery-spa-core`, ~108 en código propio (`spa-server` 43, `api/` 34, `types/` 24, `src/plugins/actions-navbars-*` 6, `spa-build` 1) y ~1262 en dependencias de `node_modules` —, por lo que **todavía no es un gate**: no está en `pnpm test` ni en CI. El árbol vendoreado `packages/jquery-spa-core/src/libs/jquery-module/jquery-ui` queda **excluido** en `jsconfig.json`: son fuentes UMD de terceros (aportaban 1035 de esos errores) que el repo no puede tipar sin reescribir la librería, y la regla de vendors prohíbe reformatearlas o comentarlas.
 
 ## Qué no hacer
 
