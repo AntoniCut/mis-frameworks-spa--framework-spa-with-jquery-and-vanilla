@@ -17,3 +17,8 @@ interface Window {
     /** - `jQuery` jQuery = $*/
     jQuery: JQueryStatic;
 }
+
+/** - `logger de desarrollo que publica el puente global.js del paquete dev-logger` */
+declare var DevLogger: {
+    createLogger: typeof import('@antonydevtech/dev-logger').createLogger;
+};
