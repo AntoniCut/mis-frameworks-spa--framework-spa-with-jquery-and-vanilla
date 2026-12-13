@@ -71,7 +71,7 @@ export const ASTRO_ESM_FEATURES = Object.freeze([
  * -----  `createFeatureArticle({ icon, title, text })`  -----
  * -----------------------------------------------------------
  * - Crea una tarjeta de feature para el grid del demo.
- * @param {AstroFeature} feature - Característica a renderizar
+ * @param {PageFeature} feature - Característica a renderizar
  * @returns {HTMLElement} - Tarjeta de feature creada
  */
 

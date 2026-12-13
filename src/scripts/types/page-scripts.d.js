@@ -24,11 +24,3 @@
  * @typedef {Object} RouteLoadedDetail
  * @property {{ id?: string }} [route]
  */
-
-/**
- * -----------------------------------
- * -----  `AstroFeature`  -----
- * -----------------------------------
- * - `Característica del demo de Astro; misma forma que PageFeature`
- * @typedef {PageFeature} AstroFeature
- */

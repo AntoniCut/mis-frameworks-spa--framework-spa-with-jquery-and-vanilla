@@ -28,7 +28,7 @@
     /** Nombre del plugin SPA */
     const PLUGIN = 'spa-loader-content-html v3.1';
 
-    /** @type {AstroFeature[]} - Características demo renderizadas por CJS */
+    /** @type {PageFeature[]} - Características demo renderizadas por CJS */
     const ASTRO_FEATURES = [
         {
             icon: '🏝️',
@@ -105,7 +105,7 @@
      * -----  `createFeatureCard(feature)`  -----
      * ------------------------------------------
      * - Crea una tarjeta de feature con el markup del componente Astro demo.
-     * @param {AstroFeature} feature - Característica a renderizar
+     * @param {PageFeature} feature - Característica a renderizar
      * @returns {HTMLElement} - Tarjeta de feature creada
      */
 
