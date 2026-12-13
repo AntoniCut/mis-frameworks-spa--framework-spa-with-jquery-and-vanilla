@@ -1,20 +1,9 @@
-// @ts-nocheck
 /*
     *  -----  /jquery-ui-page.cjs.js  --  /src/scripts/js/pages/jquery-ui-page.cjs.js  -----
     *
     *  Script CommonJS (IIFE) — Utilidades jQuery UI para la página.
-    *  Renderiza contenido en jquery-ui-demo.html tras la carga del plugin SPA V3.1.
+    *  Renderiza contenido en jquery-ui-demo.html tras la carga del plugin jquery.spa-with-method-load-from-jquery v6.0.
 */
-
-
-/**
- * -----  Características demo renderizadas por CJS  -----
- * @typedef {Object} PageFeature
- * @property {string} icon
- * @property {string} title
- * @property {string} text
- */
-
 
 
 (() => {
@@ -34,8 +23,8 @@
     /** Versión del script */
     const VERSION = '1.0.0';
 
-    /** Nombre del plugin SPA */
-    const PLUGIN = 'spa-loader-content-html v3.1';
+    /** Motores SPA usados en la demo */
+    const PLUGIN = 'spa-loader-content-html.js v5 · jquery.spa-with-method-load-from-jquery v6.0';
 
     /** @type {PageFeature[]} - Características demo renderizadas por CJS */
     const PAGE_FEATURES = [
@@ -77,10 +66,11 @@
      * -----  `createElement(tag, attrs, text)`  -----
      * -----------------------------------------------
      * Crea un elemento con atributos y contenido opcional.
-     * @param {string} tag - Nombre del elemento
+     * @template {keyof HTMLElementTagNameMap} K
+     * @param {K} tag - Nombre del elemento
      * @param {Record<string, string>} [attrs] - Atributos del elemento
      * @param {string} [text] - Contenido del elemento
-     * @returns {HTMLElement} - Elemento creado
+     * @returns {HTMLElementTagNameMap[K]} - Elemento creado
      */
     const createElement = (tag, attrs, text) => {
 
@@ -140,7 +130,7 @@
         /** @type {HTMLArticleElement} - Tarjeta interactiva creada */
         const article = createElement('article', { class: 'jquery-ui-page__feature' });
 
-        /** @type {HTMLStrongElement} - Salida de texto */
+        /** @type {HTMLElement} - Salida de texto */
         const output = createElement('strong', { class: 'jquery-ui-page__feature-title' }, '0');
 
         /** @type {HTMLButtonElement} - Botón de incremento */

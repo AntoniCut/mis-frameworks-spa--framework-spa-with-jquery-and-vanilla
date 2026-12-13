@@ -1,4 +1,3 @@
-// @ts-nocheck
 /*
     *  -----------------------------------------------------------------------------------------  *
     *  -----  node-mysql-page.cjs.js  --  /src/scripts/pages/stack/node-mysql-page.cjs.js  -----  *

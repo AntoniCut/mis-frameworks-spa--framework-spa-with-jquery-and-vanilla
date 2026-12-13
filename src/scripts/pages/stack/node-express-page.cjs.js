@@ -1,4 +1,3 @@
-// @ts-nocheck
 /*
     *  ---------------------------------------------------------------------------------------------  *
     *  -----  node-express-page.cjs.js  --  /src/scripts/pages/stack/node-express-page.cjs.js  -----  *

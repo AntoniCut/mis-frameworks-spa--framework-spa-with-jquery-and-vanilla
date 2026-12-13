@@ -1,4 +1,3 @@
-// @ts-nocheck
 /*
     *  ---------------------------------------------------------------------------  *
     *  -----  php-page.cjs.js  --  /src/scripts/pages/stack/php-page.cjs.js  -----  *

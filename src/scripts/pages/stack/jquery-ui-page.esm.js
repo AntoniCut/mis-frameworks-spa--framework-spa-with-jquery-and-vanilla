@@ -2,7 +2,7 @@
     *  -----  /jquery-ui-page.esm.js  --  /src/scripts/js/pages/jquery-ui-page.esm.js  -----
     *
     *  Script ESM (ES Modules) — Utilidades jQuery UI exportadas como módulo nativo.
-    *  Renderiza contenido en jquery-ui-demo.html tras la carga del plugin SPA V3.1.
+    *  Renderiza contenido en jquery-ui-demo.html tras la carga del plugin jquery.spa-with-method-load-from-jquery v6.0.
 */
 
 
@@ -19,32 +19,19 @@ const log = createLogger({
 
 
 
-/**
- * -----  Características demo renderizadas por ESM  -----
- * @typedef {Object} PageFeature
- * @property {string} icon
- * @property {string} title
- * @property {string} text
- */
-
-
-/**
- * -----  Detalle del evento spa:route-loaded  -----
- * @typedef {Object} RouteLoadedDetail
- * @property {{ id?: string }} [route]
- */
-
-
 //*  -----  Constantes exportadas  -----
 
 /** Versión del módulo */
 export const VERSION = '1.0.0';
 
-/** Nombre del plugin SPA */
-export const PLUGIN_NAME = 'spa-loader-content-html';
+/** Nombre del motor SPA */
+export const PLUGIN_NAME = 'spa-loader-content-html.js';
 
-/** Versión del plugin SPA usada en la demo */
-export const PLUGIN_VERSION = '3.1';
+/** Versión del motor SPA usada en la demo */
+export const PLUGIN_VERSION = '5';
+
+/** Motor jQuery y su versión, usados en la demo */
+export const JQUERY_ENGINE = 'jquery.spa-with-method-load-from-jquery v6.0';
 
 /** Etiquetas / conceptos renderizados por ESM */
 export const PAGE_TAGS = Object.freeze([
@@ -230,7 +217,7 @@ export const renderPageDemoEsm = () => {
 
     setDemoStatus(
         status,
-        `Renderizado con jquery-ui-page.esm.js (ESM) · ${PLUGIN_NAME} v${PLUGIN_VERSION} · v${VERSION} · ${new Date().toLocaleTimeString()}`
+        `Renderizado con jquery-ui-page.esm.js (ESM) · ${PLUGIN_NAME} v${PLUGIN_VERSION} · ${JQUERY_ENGINE} · v${VERSION} · ${new Date().toLocaleTimeString()}`
     );
 
     log.section('ES Module');

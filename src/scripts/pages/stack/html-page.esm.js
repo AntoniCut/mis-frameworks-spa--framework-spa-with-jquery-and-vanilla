@@ -2,7 +2,7 @@
     *  -----  /html-page.esm.js  --  /src/scripts/js/pages/html-page.esm.js  -----
     *
     *  Script ESM (ES Modules) — Utilidades HTML5 exportadas como módulo nativo.
-    *  Renderiza contenido en html-demo.html tras la carga del plugin SPA V3.1.
+    *  Renderiza contenido en html-demo.html tras la carga del plugin jquery.spa-with-method-load-from-jquery v6.0.
 */
 
 
@@ -19,32 +19,19 @@ const log = createLogger({
 
 
 
-/**
- * -----  Características demo renderizadas por ESM  -----
- * @typedef {Object} PageFeature
- * @property {string} icon
- * @property {string} title
- * @property {string} text
- */
-
-
-/**
- * -----  Detalle del evento spa:route-loaded  -----
- * @typedef {Object} RouteLoadedDetail
- * @property {{ id?: string }} [route]
- */
-
-
 //*  -----  Constantes exportadas  -----
 
 /** Versión del módulo */
 export const VERSION = '1.0.0';
 
-/** Nombre del plugin SPA */
-export const PLUGIN_NAME = 'spa-loader-content-html';
+/** Nombre del motor SPA */
+export const PLUGIN_NAME = 'spa-loader-content-html.js';
 
-/** Versión del plugin SPA usada en la demo */
-export const PLUGIN_VERSION = '3.1';
+/** Versión del motor SPA usada en la demo */
+export const PLUGIN_VERSION = '5';
+
+/** Motor jQuery y su versión, usados en la demo */
+export const JQUERY_ENGINE = 'jquery.spa-with-method-load-from-jquery v6.0';
 
 /** Etiquetas / conceptos renderizados por ESM */
 export const PAGE_TAGS = Object.freeze([
@@ -75,7 +62,7 @@ export const PAGE_ESM_FEATURES = Object.freeze([
     {
         "icon": "📡",
         "title": "Evento spa:route-loaded",
-        "text": "Integración con el ciclo de vida del plugin SPA V3.1."
+        "text": "Integración con el ciclo de vida del plugin jquery.spa-with-method-load-from-jquery v6.0."
     }
 ]);
 
@@ -230,7 +217,7 @@ export const renderPageDemoEsm = () => {
 
     setDemoStatus(
         status,
-        `Renderizado con html-page.esm.js (ESM) · ${PLUGIN_NAME} v${PLUGIN_VERSION} · v${VERSION} · ${new Date().toLocaleTimeString()}`
+        `Renderizado con html-page.esm.js (ESM) · ${PLUGIN_NAME} v${PLUGIN_VERSION} · ${JQUERY_ENGINE} · v${VERSION} · ${new Date().toLocaleTimeString()}`
     );
 
     log.section('ES Module');
