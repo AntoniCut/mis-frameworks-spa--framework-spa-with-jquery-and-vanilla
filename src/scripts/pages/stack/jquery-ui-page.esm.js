@@ -2,7 +2,7 @@
     *  -----  /jquery-ui-page.esm.js  --  /src/scripts/js/pages/jquery-ui-page.esm.js  -----
     *
     *  Script ESM (ES Modules) — Utilidades jQuery UI exportadas como módulo nativo.
-    *  Renderiza contenido en jquery-ui-demo.html tras la carga del plugin SPA V3.1.
+    *  Renderiza contenido en jquery-ui-demo.html tras la carga del plugin jquery.spa-with-method-load-from-jquery v6.0.
 */
 
 

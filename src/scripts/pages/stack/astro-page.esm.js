@@ -4,7 +4,7 @@
     *  -----------------------------------------------------------------------------  *
     *
     *  Script ESM (ES Modules) — Utilidades Astro exportadas como módulo nativo.
-    *  Renderiza contenido en astro-demo.html tras la carga del plugin SPA V3.1.
+    *  Renderiza contenido en astro-demo.html tras la carga del plugin jquery.spa-with-method-load-from-jquery v6.0.
 */
 
 

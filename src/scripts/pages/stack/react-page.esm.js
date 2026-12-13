@@ -2,7 +2,7 @@
     *  -----  /react-page.esm.js  --  /src/scripts/js/pages/react-page.esm.js  -----
     *
     *  Script ESM (ES Modules) — Utilidades React exportadas como módulo nativo.
-    *  Renderiza contenido en react-demo.html tras la carga del plugin SPA V3.1.
+    *  Renderiza contenido en react-demo.html tras la carga del plugin jquery.spa-with-method-load-from-jquery v6.0.
 */
 
 
@@ -62,7 +62,7 @@ export const PAGE_ESM_FEATURES = Object.freeze([
     {
         "icon": "📡",
         "title": "Evento spa:route-loaded",
-        "text": "Tarjeta de integración con el plugin SPA V3.1."
+        "text": "Tarjeta de integración con el plugin jquery.spa-with-method-load-from-jquery v6.0."
     }
 ]);
 

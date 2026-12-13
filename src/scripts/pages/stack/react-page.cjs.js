@@ -2,7 +2,7 @@
     *  -----  /react-page.cjs.js  --  /src/scripts/js/pages/react-page.cjs.js  -----
     *
     *  Script CommonJS (IIFE) — Utilidades React para la página.
-    *  Renderiza contenido en react-demo.html tras la carga del plugin SPA V3.1.
+    *  Renderiza contenido en react-demo.html tras la carga del plugin jquery.spa-with-method-load-from-jquery v6.0.
 */
 
 

@@ -2,7 +2,7 @@
     *  -----  /jquery-ui-page.cjs.js  --  /src/scripts/js/pages/jquery-ui-page.cjs.js  -----
     *
     *  Script CommonJS (IIFE) — Utilidades jQuery UI para la página.
-    *  Renderiza contenido en jquery-ui-demo.html tras la carga del plugin SPA V3.1.
+    *  Renderiza contenido en jquery-ui-demo.html tras la carga del plugin jquery.spa-with-method-load-from-jquery v6.0.
 */
 
 

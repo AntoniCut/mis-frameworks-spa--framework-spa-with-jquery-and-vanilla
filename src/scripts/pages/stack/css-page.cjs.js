@@ -2,7 +2,7 @@
     *  -----  /css-page.cjs.js  --  /src/scripts/js/pages/css-page.cjs.js  -----
     *
     *  Script CommonJS (IIFE) — Utilidades CSS3 para la página.
-    *  Renderiza contenido en css-demo.html tras la carga del plugin SPA V3.1.
+    *  Renderiza contenido en css-demo.html tras la carga del plugin jquery.spa-with-method-load-from-jquery v6.0.
 */
 
 

@@ -4,7 +4,7 @@
     *  -----------------------------------------------------------------------------  *
     *
     *  Script CommonJS (IIFE) — Utilidades Astro para la página.
-    *  Renderiza contenido en astro-demo.html tras la carga del plugin SPA V3.1.
+    *  Renderiza contenido en astro-demo.html tras la carga del plugin jquery.spa-with-method-load-from-jquery v6.0.
 */
 
 

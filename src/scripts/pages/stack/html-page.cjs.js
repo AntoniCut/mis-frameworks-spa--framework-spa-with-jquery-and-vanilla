@@ -2,7 +2,7 @@
     *  -----  /html-page.cjs.js  --  /src/scripts/js/pages/html-page.cjs.js  -----
     *
     *  Script CommonJS (IIFE) — Utilidades HTML5 para la página.
-    *  Renderiza contenido en html-demo.html tras la carga del plugin SPA V3.1.
+    *  Renderiza contenido en html-demo.html tras la carga del plugin jquery.spa-with-method-load-from-jquery v6.0.
 */
 
 

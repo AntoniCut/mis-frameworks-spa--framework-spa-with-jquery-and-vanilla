@@ -2,7 +2,7 @@
     *  -----  /css-page.esm.js  --  /src/scripts/js/pages/css-page.esm.js  -----
     *
     *  Script ESM (ES Modules) — Utilidades CSS3 exportadas como módulo nativo.
-    *  Renderiza contenido en css-demo.html tras la carga del plugin SPA V3.1.
+    *  Renderiza contenido en css-demo.html tras la carga del plugin jquery.spa-with-method-load-from-jquery v6.0.
 */
 
 

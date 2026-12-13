@@ -2,7 +2,7 @@
     *  -----  /html-page.esm.js  --  /src/scripts/js/pages/html-page.esm.js  -----
     *
     *  Script ESM (ES Modules) — Utilidades HTML5 exportadas como módulo nativo.
-    *  Renderiza contenido en html-demo.html tras la carga del plugin SPA V3.1.
+    *  Renderiza contenido en html-demo.html tras la carga del plugin jquery.spa-with-method-load-from-jquery v6.0.
 */
 
 
@@ -62,7 +62,7 @@ export const PAGE_ESM_FEATURES = Object.freeze([
     {
         "icon": "📡",
         "title": "Evento spa:route-loaded",
-        "text": "Integración con el ciclo de vida del plugin SPA V3.1."
+        "text": "Integración con el ciclo de vida del plugin jquery.spa-with-method-load-from-jquery v6.0."
     }
 ]);
 
