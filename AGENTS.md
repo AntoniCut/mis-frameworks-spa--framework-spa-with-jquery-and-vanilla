@@ -4,7 +4,7 @@ Guía para agentes que editen este repositorio. El README describe el producto; 
 
 ## Qué es este repo
 
-Monorepo **framework-spa-with-jquery-and-vanilla-js-ts**: paquetes compartidos (`spa-build`, `spa-server`, `jquery-spa-core`, `spa-loading-effect`, `dev-logger`) y un sitio demo con el plugin **jQuery SPA with Method Load from jQuery v5**. Sirve de plantilla para futuros SPA jQuery o vanilla que consuman esos paquetes. Un cambio en un paquete, el navbar, el servidor o Gulp afecta a todos los consumidores: mantenlo genérico y no lo ates a una sola vista.
+Monorepo **framework-spa-with-jquery-and-vanilla-js-ts**: paquetes compartidos (`spa-build`, `spa-server`, `jquery-spa-core`, `spa-loading-effect`, `dev-logger`) y un sitio demo con el plugin **jQuery SPA with Method Load from jQuery v6**. Sirve de plantilla para futuros SPA jQuery o vanilla que consuman esos paquetes. Un cambio en un paquete, el navbar, el servidor o Gulp afecta a todos los consumidores: mantenlo genérico y no lo ates a una sola vista.
 
 ## Forma de trabajo (ODD)
 
@@ -42,7 +42,7 @@ El **motor** se elige con `SPA_ENGINE` en `.env` (`jquery` o `vanilla`). Si tien
 El prefijo público vive en `.env` como `SITE_BASE` (plantilla en `.env.example`). No lo hardcodees.
 
 - **Este demo en producción** vive en **`https://mis-frameworks-spa.antonydev.tech/framework-spa-with-jquery-and-vanilla/`** con `SITE_BASE=/framework-spa-with-jquery-and-vanilla` (sin `/` final). La **raíz** del subdominio (`https://mis-frameworks-spa.antonydev.tech/`) es un hub aparte (`index.html` en el web root; pendiente). Desarrollo: `http://localhost:9876/` con el mismo `SITE_BASE` del `.env`.
-- **Plantillas bajo subcarpeta** (v5 clásico, curso, otro path): `SITE_BASE=/mis-plugins-spa/mi-proyecto` (empieza por `/`, sin `/` final).
+- **Plantillas bajo subcarpeta** (v6 clásico, curso, otro path): `SITE_BASE=/mis-plugins-spa/mi-proyecto` (empieza por `/`, sin `/` final).
 - Node lo lee con `@antonydevtech/spa-server/site-base.js` (canónico en `packages/spa-server/`). `src/config/site-base.js` reexporta para `src/routes/paths.js`. `@antonydevtech/spa-build` copia el módulo a `app/config/` según `spa.config.js` → `siteBase`. El `gulpfile.js` raíz y los scripts del paquete build cargan `dotenv/config` antes de importar `base`.
 - El navegador lo deduce de `<base href>` (`document.baseURI`). `index.html` guarda el marcador `%SITE_BASE%/`. Con base vacía queda `<base href="/">`.
 - Sass usa `$base: site-base();`. `@antonydevtech/spa-build` registra esa función con el valor del `.env`.
@@ -80,7 +80,7 @@ Los tipos del **proyecto** están en `types/route.d.js`, `types/route-manifest.d
 - El logger de desarrollo es **`@antonydevtech/dev-logger`** (`packages/dev-logger/`). Runtime en **`app/framework/dev-logger/`** tras `pnpm refresh` (`copyFrameworkDevLogger`). `jquery-spa-core`, `vanilla-spa-core`, `spa-server` y `src/` crean un logger por archivo con su `scope` y `version`. En `pnpm build`, la tarea `publishDevLoggerNoop` reemplaza `dist/app/framework/dev-logger/index.js` por el no-op `index.prod.js` y borra `index.prod.js`, `levels.js` y `renderers.js`; `app/` conserva el logger completo. La señal es la tarea `build`: no se usa `NODE_ENV` ni `spa.config.js`.
 - Los scripts clásicos de `src/` (`.cjs.js` y `tooltips.js`) no pueden importar el paquete ESM. Cada bloque `@engine:*` de `index.html` carga `app/framework/dev-logger/global.js` después del import map y antes del entry; ese archivo publica `globalThis.DevLogger` y los clásicos crean su logger con `globalThis.DevLogger.createLogger({...})`. El puente importa el especificador bare, así que el swap de `dist/` lo alcanza; en producción `globalThis.DevLogger.createLogger` devuelve el no-op.
 - En producción el logger es un no-op congelado: `banner`, `section`, `debug`, `info` y `success` no imprimen; `warn` y `error` llegan a `console.warn`/`console.error` con prefijo plano `[scope]`. El import map no cambia entre desarrollo y build.
-- `@antonydevtech/dev-logger` es el único paquete publicable del workspace: no tiene `private`, `files` limita el tarball a `src/` y `types/`, `publishConfig.access` es `public` y `repository.directory` apunta a `packages/dev-logger`. Verificar con `pnpm --filter @antonydevtech/dev-logger pack` y `pnpm --filter @antonydevtech/dev-logger publish --dry-run --access public`; publicar de verdad exige `npm login` y 2FA. El resto de paquetes y la raíz siguen `private`.
+- `@antonydevtech/dev-logger` y `@antonydevtech/jquery-spa-core` son los paquetes publicables del workspace: ninguno tiene `private`, ambos limitan el tarball con `files`, declaran `publishConfig.access: public` y `repository.directory` apunta a su carpeta. Verificar con `pnpm --filter <paquete> pack` y `pnpm --filter <paquete> publish --dry-run --access public`; publicar de verdad exige `npm login` y 2FA. El resto de paquetes y la raíz siguen `private`.
 - `index.html` guarda bloques `@engine:*` por motor con su import map y su entry (jQuery añade un bloque para los themes de jQuery UI). El crudo no se sirve: `dev-server` (con `packages/spa-server/src/engine-shell.js`) y `minifyRootIndex` dejan solo los bloques del motor elegido; cada motor apunta a `app/engines/jquery/main.js` o `app/engines/vanilla/main.js`.
 - El import map de jQuery resuelve `@antonydevtech/jquery-spa-core` (y `/`); el de vanilla resuelve `@antonydevtech/vanilla-spa-core` (y `/`); ambos resuelven `@antonydevtech/spa-loading-effect` y `@antonydevtech/dev-logger`. URLs con `./` respecto del `<base>`.
 - `src/engines/jquery/main.js` llama `effectLoadingPage()` y después `start({ isJQueryModule, initSpa: spa })`; la lógica de carga jQuery/plugin está en `packages/jquery-spa-core/src/start.js`.
@@ -88,7 +88,7 @@ Los tipos del **proyecto** están en `types/route.d.js`, `types/route-manifest.d
 - La configuración del sitio es `src/engines/<engine>/spa.js`. No metas opciones de proyecto dentro del paquete. El de jQuery importa `loadJQueryUILib` por el import map (`@antonydevtech/jquery-spa-core/libs/...`); el de vanilla pasa `routeManifest`, `routeModulesBase` y `base` a `spaLoaderContentHtml()`.
 - `defaultSettings` define los valores por defecto. `$.extend({}, defaultSettings, options)` produce `settings`.
 - Tras inyectar `components`, `actionsNavbar()` (dentro del plugin SPA) abre y cierra el menú principal y el de themes. El HTML y el SCSS están en `src/components/layout/layout-navbar.html` y `src/scss/components/layout/_layout-navbar.scss`. Themes CSS: `app/framework/jquery-spa-core/libs/jquery/ui/themes/`.
-- `src/plugins/actions-navbars-with-jquery-jquery-ui/` es una pieza aparte. La SPA v5 no la importa. El comportamiento activo es `actionsNavbar()`.
+- `src/plugins/actions-navbars-with-jquery-jquery-ui/` es una pieza aparte. La SPA v6 no la importa. El comportamiento activo es `actionsNavbar()`.
 - En jQuery la inyección de vistas usa `jQuery.load()` y `.html()`; es el contrato del plugin y no se sustituye. En vanilla el motor usa `fetch`, `DOMParser` y `DocumentFragment`, sin `innerHTML`.
 - Una sola copia del vendor ESM: `app/framework/jquery-spa-core/libs/jquery-module/jquery/` (no duplicar en `app/libs/jquery-module/`).
 
@@ -179,4 +179,4 @@ El detalle de cada script está en `package.json` → `scriptsDoc` y en el READM
 - No cambiar `base` en un solo archivo.
 - No duplicar lógica de navbar o de carga de rutas fuera del plugin que ya la posee.
 - No acoples los paquetes de `packages/` a `api/` ni a `src/services/`: son opcionales. El único contrato es `api/src/app.js` con `createApp()`.
-- No dar por hecho que el curso `escuelait` y este prototipo deben quedar idénticos: si se trae una mejora, se adapta a la estructura de v5.
+- No dar por hecho que el curso `escuelait` y este prototipo deben quedar idénticos: si se trae una mejora, se adapta a la estructura de v6.

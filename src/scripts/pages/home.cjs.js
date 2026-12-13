@@ -3,7 +3,7 @@
     *  -----  /home.cjs.js  --  /src/scripts/js/pages/home.cjs.js  -----
     *
     *  Script CommonJS (IIFE) — Utilidades spa-loader-content-html para la página.
-    *  Renderiza contenido en home-demo.html tras la carga del plugin SPA V3.1.
+    *  Renderiza contenido en home-demo.html tras la carga del plugin SPA v6.
 */
 
 
@@ -35,7 +35,7 @@
     const VERSION = '1.0.0';
 
     /** Nombre del plugin SPA */
-    const PLUGIN = 'jquery.spa-with-method-load-from-jquery-v5 v5.0';
+    const PLUGIN = 'jquery.spa-with-method-load-from-jquery v6.0';
 
     /** @type {PageFeature[]} - Características demo renderizadas por CJS */
     const PAGE_FEATURES = [
