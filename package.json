@@ -19,7 +19,8 @@
         "preview": "node packages/spa-server/src/preview-server.js --open",
         "stop:preview": "node packages/spa-server/src/stop-preview-server.js",
         "add:ts-nocheck": "cross-env NODE_ENV=development node addTsNoCheck.js",
-        "test": "pnpm --filter jquery-and-vanilla-node-api test && pnpm --filter @antonydevtech/spa-server test && pnpm --filter @antonydevtech/spa-build test && pnpm --filter @antonydevtech/dev-logger test"
+        "test": "pnpm --filter jquery-and-vanilla-node-api test && pnpm --filter @antonydevtech/spa-server test && pnpm --filter @antonydevtech/spa-build test && pnpm --filter @antonydevtech/dev-logger test && pnpm --filter @antonydevtech/jquery-spa-core test",
+        "typecheck": "tsc -p jsconfig.json --noEmit"
     },
     "scriptsDoc": {
         "dev": "Resetea app/ y src/markdown-shiki/, regenera todo desde src/, arranca watch + servidor de desarrollo y abre el navegador.",
@@ -35,7 +36,8 @@
         "preview": "Sirve dist/ en local y abre el navegador.",
         "stop:preview": "Cierra el servidor de preview si sigue en marcha.",
         "add:ts-nocheck": "Añade // @ts-nocheck a los JS de desarrollo que lo necesiten.",
-        "test": "Ejecuta los tests del API Node, del cargador de `spa-server`, de las rutas de `spa-build` y del `dev-logger` con `node:test`."
+        "test": "Ejecuta los tests del API Node, del cargador de `spa-server`, de las rutas de `spa-build`, del `dev-logger` y de `jquery-spa-core` (con DOM de `jsdom`) mediante `node:test`.",
+        "typecheck": "Chequea los tipos de todo el proyecto con el `tsc` instalado en la raíz, usando `jsconfig.json` (`checkJs` + `strict`). No emite archivos."
     },
     "keywords": [
         "framework SPA",
@@ -54,11 +56,11 @@
     },
     "devDependencies": {
         "@antonydevtech/dev-logger": "workspace:*",
-        "@antonydevtech/spa-loading-effect": "workspace:*",
         "@antonydevtech/jquery-spa-core": "workspace:*",
-        "@antonydevtech/vanilla-spa-core": "workspace:*",
         "@antonydevtech/spa-build": "workspace:*",
+        "@antonydevtech/spa-loading-effect": "workspace:*",
         "@antonydevtech/spa-server": "workspace:*",
+        "@antonydevtech/vanilla-spa-core": "workspace:*",
         "@types/gulp": "^4.0.18",
         "@types/jquery": "^4.0.0",
         "@types/jqueryui": "^1.12.24",
@@ -66,7 +68,8 @@
         "concurrently": "^9.2.1",
         "cross-env": "^7.0.3",
         "dotenv": "catalog:",
-        "gulp": "catalog:"
+        "gulp": "catalog:",
+        "typescript": "5.9.3"
     },
     "dependencies": {
         "jquery": "^4.0.0",
