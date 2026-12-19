@@ -26,7 +26,7 @@
     const VERSION = '1.0.0';
     
     /** Motores SPA usados en la demo */
-    const PLUGIN = 'spa-loader-content-html.js v5 · jquery.spa-with-method-load-from-jquery v6.0';
+    const PLUGIN = 'spa-loader-content-html.js v6 · jquery.spa-with-method-load-from-jquery v6.0';
 
     /** @type {PageFeature[]} - Características demo renderizadas por CJS */
     const ASTRO_FEATURES = [

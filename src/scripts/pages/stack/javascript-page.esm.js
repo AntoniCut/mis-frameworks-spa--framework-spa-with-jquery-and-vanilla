@@ -28,7 +28,7 @@ export const VERSION = '1.0.0';
 export const PLUGIN_NAME = 'spa-loader-content-html.js';
 
 /** Versión del motor SPA usada en la demo */
-export const PLUGIN_VERSION = '5';
+export const PLUGIN_VERSION = '6';
 
 /** Motor jQuery y su versión, usados en la demo */
 export const JQUERY_ENGINE = 'jquery.spa-with-method-load-from-jquery v6.0';

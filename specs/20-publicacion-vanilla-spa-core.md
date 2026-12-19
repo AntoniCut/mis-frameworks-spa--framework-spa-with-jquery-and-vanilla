@@ -1,6 +1,6 @@
 # SPEC 20 — Caracterización y publicación de `@antonydevtech/vanilla-spa-core@0.1.0`
 
-> **Estado:** En implementación — 20a (caracterización) implementada; 20b: generación v6 y metadata hechas (T5), tarball y textos del demo pendientes (T6)
+> **Estado:** Implementada
 > **Depende de:** SPEC 06 (`specs/06-vanilla-spa-core.md`); patrón espejo de la SPEC 18 (`specs/18-caracterizacion-jquery-spa-core.md`) y la SPEC 19 (`specs/19-publicacion-jquery-spa-core.md`)
 > **Referencia:** `references/plan/20-publicacion-vanilla-spa-core.md`
 > **Fecha:** 2026-12-19
@@ -193,4 +193,11 @@ No se publica realmente en npm (lo hace el dueño), no se toca `spa-loading-effe
 
 ## Resultado
 
-Se anota al cerrar el conteo de tests, `pnpm test` de la raíz, el tarball, el dry-run y la instalación fuera del repo en `odd/tasks/20-publicacion-vanilla-spa-core.md`.
+Implementada el 2026-12-19 en `feat/vanilla-spa-core-publicacion-npm`:
+
+- **20a — caracterización:** suite con `node:test` + `jsdom`: **25 tests verdes** (smoke 4, start 4, route-contract 3, navigation 14), `pnpm test` de la raíz en **77 tests, 0 fallos** con el sexto filtro; `packages/vanilla-spa-core/src` sin un solo cambio en toda la unidad 20a; desvíos de A2/A4/A7/A10 documentados en el ODD.
+- **20b — publicación:** motor movido a `src/plugins/spa-loader-content-html/v6/spa-loader-content-html.js` (4 ajustes, logger `6.0.0`), metadata `0.1.0`, `LICENSE` ISC, README de consumidor, docs publicables y los 14 textos del demo a `v6` con Shiki regenerado (15 archivos). Tarball auditado (9 archivos, sin `test/` ni `node_modules/`, `dev-logger` reescrito a `0.1.1`), `publish --dry-run --no-git-checks` al registry correcto e instalación del `.tgz` fuera del repo con `start` y `spaLoaderContentHtml` resolviendo desde el `node_modules` temporal.
+- **Smoke manual** con `SPA_ENGINE=vanilla`: home, demo HTML5 con `spa-loader-content-html.js v6`, back/forward y URL inexistente → 404.
+- **Pendiente fuera de la spec:** el `pnpm publish` real (credenciales y 2FA del dueño).
+
+Detalle, evidencia y desvíos: `odd/tasks/20-publicacion-vanilla-spa-core.md` (L1–L11).
