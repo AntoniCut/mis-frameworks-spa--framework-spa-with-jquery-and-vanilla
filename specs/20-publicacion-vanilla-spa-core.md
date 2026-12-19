@@ -1,6 +1,6 @@
 # SPEC 20 — Caracterización y publicación de `@antonydevtech/vanilla-spa-core@0.1.0`
 
-> **Estado:** Aprobada (pendiente de implementar)
+> **Estado:** En implementación — 20a (caracterización) implementada; 20b (publicación) pendiente
 > **Depende de:** SPEC 06 (`specs/06-vanilla-spa-core.md`); patrón espejo de la SPEC 18 (`specs/18-caracterizacion-jquery-spa-core.md`) y la SPEC 19 (`specs/19-publicacion-jquery-spa-core.md`)
 > **Referencia:** `references/plan/20-publicacion-vanilla-spa-core.md`
 > **Fecha:** 2026-12-19
@@ -102,13 +102,13 @@ El plugin vive en `src/plugins/spa-loader-content-html/v6/`, igual que `src/plug
 - **A1** `start({ initSpa })` invoca el callback, **no** hace `fetch` y no toca el DOM; `start(options)` sin `initSpa` y `spaLoaderContentHtml(options)` inicializan el motor y pintan la ruta del manifest.
 - **A2** La ruta inicial se resuelve desde `routeManifest` por `path`; una ruta desconocida en `init` carga la ruta 404 y confirma la URL actual con un único `replaceState({ id: null, path: <pathname> }, '', <pathname>)` — **no** la reescribe a `/404` (verificado en T3, log L8 del ODD).
 - **A3** Una ruta con `file: 'x'` importa `${routeModulesBase}/x.js` y toma el **primer export** (`Object.values(mod)[0]`); un módulo que falla al importar entrega el 404/error y no se reintenta en una segunda navegación.
-- **A4** El HTML se descarga con `fetch`, se parsea sobre un documento inerte (`DOMParser`) y entra al documento vivo recién como `DocumentFragment`; las URLs relativas de `src`/`href`/`poster`/`srcset` se reescriben contra la URL de origen. El DOM vivo no cambia durante la descarga.
+- **A4** El HTML se descarga con `fetch`, se parsea sobre un documento inerte (`DOMParser`) y entra al documento vivo recién como `DocumentFragment`; las URLs relativas de `src`/`href`/`poster`/`srcset` se reescriben resolviéndolas contra la URL de origen y quedándose con `pathname + search + hash` (`./asset.svg` → `/asset.svg`); los `<script>` del HTML inyectado no se ejecutan al parsearlo. El DOM vivo no cambia durante la descarga.
 - **A5** Un HTTP no-ok pinta `HTTP <status> <statusText> — No se pudo cargar el contenido.` en el contenedor y **no rechaza**; un error de red pinta `Error de red: no se pudo conectar con <url>.`; ninguno lanza.
 - **A6** Una navegación nueva **aborta** la anterior (`AbortController`): el `AbortError` propaga y no pinta error; gana la última.
-- **A7** `source === 'click'` hace `history.pushState`; `init` hace `replaceState`; `popstate` nunca hace push.
+- **A7** `source === 'click'` hace `history.pushState` (state `{ id, path, routeFile, favicon }`, con `routeFile` buscado por el id de la ruta); `init` hace `replaceState`; `popstate` nunca hace push.
 - **A8** `spa:route-loaded` lleva `{route:{id,path}}`; `spa:first-route-loaded` se emite **una sola vez** por sesión (`window.__spaFirstRouteLoaded`); `spa:route-load-error` lleva `{id,path,source,message}` y además emite `spa:first-route-loaded` si la primera ruta falló.
 - **A9** Un `components` con URL ausente/`undefined` oculta y vacía su contenedor; un navbar ausente no rompe la vista de la ruta.
-- **A10** `loadNotFoundRoute` sin ruta 404 en el manifest registra el aviso y no rompe (`undefined`); con la ruta 404 presente pinta la vista 404.
+- **A10** `loadNotFoundRoute` sin ruta 404 en el manifest registra el error `No existe ruta 404 configurada (source: init).` y no rompe; con la ruta 404 presente pinta la vista 404.
 
 Como en la SPEC 18, cada test es una afirmación sobre el comportamiento actual: si un test contradice el código real, se corrige el test y se documenta la diferencia en el ODD; no se edita el motor para "hacerlo pasar".
 

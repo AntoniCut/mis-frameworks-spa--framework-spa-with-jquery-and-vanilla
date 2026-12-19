@@ -119,6 +119,80 @@ export const trackHistoryReplaceState = (t) => {
 
 
 /**
+ * ------------------------------------------
+ * -----  `trackHistory(t)`  ---------------
+ * ------------------------------------------
+ * - Espía `pushState` y `replaceState` conservando su efecto real sobre el historial.
+ * - Debe instalarse después de `createSpaDom()` y antes de montar el motor.
+ * @param {import('node:test').TestContext} t - Contexto del test, que restaura los espías.
+ * @return {{ pushCalls: Array<Parameters<History['pushState']>>, replaceCalls: Array<Parameters<History['replaceState']>>, waitPush: () => Promise<Parameters<History['pushState']>>, waitReplace: () => Promise<Parameters<History['replaceState']>> }} - `Llamadas observadas y esperas del próximo cambio de historial`.
+ */
+export const trackHistory = (t) => {
+
+    /** @type {Array<Parameters<History['pushState']>>} - `argumentos de cada pushState observado` */
+    const pushCalls = [];
+
+    /** @type {Array<Parameters<History['replaceState']>>} - `argumentos de cada replaceState observado` */
+    const replaceCalls = [];
+
+    /** @type {Array<(args: Parameters<History['pushState']>) => void>} - `esperas pendientes del próximo pushState` */
+    const pushWaiters = [];
+
+    /** @type {Array<(args: Parameters<History['replaceState']>) => void>} - `esperas pendientes del próximo replaceState` */
+    const replaceWaiters = [];
+
+    /** - `pushState original del history activo` */
+    const originalPushState = globalThis.window.history.pushState.bind(globalThis.window.history);
+
+    /** - `replaceState original del history activo` */
+    const originalReplaceState = globalThis.window.history.replaceState.bind(globalThis.window.history);
+
+    //  -----  espiar pushState conservando su efecto real  -----
+    t.mock.method(globalThis.window.history, 'pushState', (/** @type {Parameters<History['pushState']>} */ ...args) => {
+
+        //  -----  anotar los argumentos del pushState  -----
+        pushCalls.push(args);
+
+        //  -----  aplicar el cambio de historial real  -----
+        originalPushState(...args);
+
+        //  -----  resolver las esperas pendientes del pushState  -----
+        for (const resolvePush of pushWaiters.splice(0))
+            //  -----  avisar a la espera con los argumentos observados  -----
+            resolvePush(args);
+    });
+
+    //  -----  espiar replaceState conservando su efecto real  -----
+    t.mock.method(globalThis.window.history, 'replaceState', (/** @type {Parameters<History['replaceState']>} */ ...args) => {
+
+        //  -----  anotar los argumentos del replaceState  -----
+        replaceCalls.push(args);
+
+        //  -----  aplicar el cambio de historial real  -----
+        originalReplaceState(...args);
+
+        //  -----  resolver las esperas pendientes del replaceState  -----
+        for (const resolveReplace of replaceWaiters.splice(0))
+            //  -----  avisar a la espera con los argumentos observados  -----
+            resolveReplace(args);
+    });
+
+    //  -----  devolver las llamadas observadas y las esperas  -----
+    return {
+        pushCalls,
+        replaceCalls,
+
+        /** - `espera del próximo pushState con sus argumentos` */
+        waitPush: () => new Promise((resolve) => { pushWaiters.push(resolve); }),
+
+        /** - `espera del próximo replaceState con sus argumentos` */
+        waitReplace: () => new Promise((resolve) => { replaceWaiters.push(resolve); }),
+    };
+};
+
+
+
+/**
  * ------------------------------------
  * -----  `waitForSpaEvent(name)`  ---
  * ------------------------------------
