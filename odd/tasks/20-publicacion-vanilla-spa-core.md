@@ -1,0 +1,59 @@
+# ODD — SPEC 20 Caracterización y publicación de `@antonydevtech/vanilla-spa-core@0.1.0`
+
+Objetivo, alcance y criterios: `specs/20-publicacion-vanilla-spa-core.md` (fuente de verdad, no se copia aquí).
+Plan: `references/plan/20-publicacion-vanilla-spa-core.md`.
+Rama: `feat/vanilla-spa-core-publicacion-npm`. Entrega: el usuario revisa y commitea. Verificación: `pnpm --filter @antonydevtech/vanilla-spa-core test`, `pnpm test`, `pnpm typecheck` y smoke manual con `SPA_ENGINE=vanilla`.
+
+## Specs
+
+- S1 — Infraestructura de test: `node:test` + `jsdom` (ya en el lockfile por la SPEC 18) como `devDependency` del paquete, script `test` propio y el paquete sumado a la cadena `pnpm test` de la raíz.
+- S2 — Arranque y manifiesto: `start({ initSpa })` llama al callback y no inicializa el motor; `start(options)` y `spaLoaderContentHtml(options)` inicializan; ruta inicial desde `routeManifest`; desconocida en `init` → ruta 404 + `replaceState`.
+- S3 — Contrato de ruta: `import(`${routeModulesBase}/${file}.js`)`, primer export (`Object.values(mod)[0]`), módulo roto que no se reintenta.
+- S4 — Carga e inyección: `fetch`, `DOMParser` sobre documento inerte, `DocumentFragment` con `importNode`, URLs relativas reescritas contra la URL de origen.
+- S5 — Errores y aborto: HTTP no-ok (`HTTP <status> <statusText> — No se pudo cargar el contenido.`) y error de red (`Error de red: no se pudo conectar con <url>.`) pintados sin rechazar; `AbortError` propaga; navegación nueva aborta la anterior.
+- S6 — Historial y eventos: `pushState` sólo en `click`, `replaceState` en `init`, `popstate` nunca push; `spa:route-loaded`, `spa:first-route-loaded` una vez por sesión y `spa:route-load-error`.
+- S7 — Componentes y 404: `components` con URL ausente oculta y vacía; navbar ausente no rompe; `loadNotFoundRoute` sin ruta 404 no rompe.
+- S8 — No regresión de 20a: ningún archivo de `packages/vanilla-spa-core/src` cambia de comportamiento; `pnpm test` de la raíz verde; `pnpm typecheck` no suma errores.
+- S9 — Generación v6: motor movido a `src/plugins/spa-loader-content-html/v6/spa-loader-content-html.js` (convención de `jquery-spa-core`; ajustes en `exports`, `start.js`, `/// <reference>` y `urlInput` de Shiki), logger `version: '6.0.0'`, textos del demo de `v5` a `v6` y HTML Shiki regenerado.
+- S10 — Publicación: metadata npm (`0.1.0`, sin `private` ni `engines`, `files`, `publishConfig.access`, `repository.directory`, `author`, `keywords`), `LICENSE`, README, docs publicables; tarball auditado sin `test/` ni `node_modules/`, `publish --dry-run --no-git-checks` con destino correcto e instalación del tarball fuera del repo con smoke `SPA_ENGINE=vanilla`.
+
+## Tasks
+
+- [x] T1 — S1-S10 — inline — rama, spec, plan y ODD (rama `feat/vanilla-spa-core-publicacion-npm`, sin commitear: la revisa el dueño).
+- [ ] T2 — S1 — inline — `jsdom`, script `test`, cadena de la raíz, helpers, fixtures y test de humo.
+- [ ] T3 — S2-S3 — inline — tests de arranque, manifiesto y contrato de ruta (A1–A3).
+- [ ] T4 — S4-S7 — inline — tests de carga, errores, aborto, historial, eventos, componentes y 404 (A4–A10) y cierre de 20a.
+- [ ] T5 — S9-S10 — inline — move del motor a `src/plugins/spa-loader-content-html/v6/` (4 ajustes), logger `6.0.0`, metadata, `LICENSE`, README y docs publicables.
+- [ ] T6 — S9-S10 — inline — tarball, dry-run, instalación fuera del repo, textos del demo a v6 con Shiki regenerado y cierre.
+
+## Log
+
+- L1 (2026-12-13, pedido original, verbatim):
+
+```text
+Actualiza el documento y Que seria lo que viene para el proximo dia vanilla-spa-core o spa-build
+```
+
+y
+
+```text
+Commitea y la spec 20 ya la vemos la semana que viene. Guardala en memória.
+```
+
+- L2 (2026-12-19, pedido que arranca la spec, verbatim):
+
+```text
+Arranca la spec-20, plan y odd para vanilla-spa-core
+```
+
+- L3 (2026-12-13, decisión registrada en memoria #384 `spec-20-vanilla-spa-core`): SPEC 20 = `vanilla-spa-core` en dos unidades. 20a suite de caracterización espejo de la SPEC 18; 20b publicación con generación v6 (`@version 6.0.0`), metadata `0.1.0`, pack + auditoría del tarball + instalación fuera del repo, y al final los 14 textos del demo de `v5` a `v6`. Orden de pendientes del repo: `vanilla-spa-core` → `spa-loading-effect` (plan propio en `references/plan/publicar-spa-loading-effect-en-npm.md`) → `spa-server` → `spa-build` último. La receta de publicación vive en `references/docs/como-hacer-una-release.md`.
+- L4 (2026-12-19, decisiones del agente al escribir la spec y el plan): (a) `jsdom` se declara como `devDependency` del paquete; ya está en el lockfile por la SPEC 18, así que no entra un paquete nuevo al repo; (b) `test/server.js` y `test/fixture/` se conservan como fixtures manuales y los tests usan un servidor efímero propio; (c) la publicación real en npm la hace el dueño con sus credenciales y 2FA — el agente deja tarball auditado y dry-run verdes; (d) sin `engines` en el `package.json`, igual que `jquery-spa-core`; (e) si un test contradice el código, se corrige el test y se documenta el desvío (criterio de la SPEC 18); (f) el script `test` no necesita `--experimental-test-module-mocks` porque el motor vanilla no tiene ramas de import de loaders que mockear.
+- L5 (2026-12-19, T1 verificada): rama `feat/vanilla-spa-core-publicacion-npm` creada desde `main` (árbol limpio). Escritos `specs/20-publicacion-vanilla-spa-core.md` (S: 20a caracterización A1–A10 + 20b publicación; CA1–CA8), `references/plan/20-publicacion-vanilla-spa-core.md` (T1–T6, estructura, riesgos) y este `odd/tasks/20-publicacion-vanilla-spa-core.md`. Mapa del paquete verificado con un explorador (evidencia `path:line` en la spec y el plan): sin rutas duras a `app/`, `framework/`, `node_modules` ni vendors; sin `desktop.ini`; textos `v5` = 14 constantes en `src/scripts/pages/stack/*-page.{esm,cjs}.js`. Espejo en Engram: topic `odd/20-publicacion-vanilla-spa-core/tasks`. Sin commit: el dueño revisa y commitea.
+- L6 (2026-12-19, pedido del dueño, verbatim):
+
+```text
+Me refiero a que si el plugin vive en /plugins/spa-loader-content-html/v6/spa-loader-content-html.js
+como en el plugin jquery-spa-core.
+```
+
+Decisión: el motor se mueve a `src/plugins/spa-loader-content-html/v6/spa-loader-content-html.js` en T5 (20b), no antes, porque es un cambio de código y T2–T4 son 20a. Impacto verificado: `exports["./spa-loader-content-html.js"]` del `package.json` (el specifier público no cambia), import de `src/start.js:12`, `/// <reference>` y banner del loader (pasan a `../../../../types/`), y `urlInput` de Shiki en `src/routes/route-vanilla-spa-core-page.js:54` (`vanillaSpaCoreSrc = ${base}/packages/vanilla-spa-core/src` en `src/routes/paths.js:38`). `copyFrameworkVanillaSpaCore` copia recursivo (`packages/spa-build/src/build-paths.js:243`) y el import map de prefijo (`index.html:147`) no cambia; nada más en el repo importa el subpath del paquete. S9, T5 y CA9 de la spec/plan actualizados.
