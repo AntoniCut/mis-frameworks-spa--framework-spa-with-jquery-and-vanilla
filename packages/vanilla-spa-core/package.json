@@ -13,8 +13,14 @@
     "engines": {
         "node": ">=24.0.0"
     },
+    "scripts": {
+        "test": "node --test 'test/*.test.js'"
+    },
     "license": "ISC",
     "dependencies": {
         "@antonydevtech/dev-logger": "workspace:*"
+    },
+    "devDependencies": {
+        "jsdom": "^31.2.0"
     }
 }

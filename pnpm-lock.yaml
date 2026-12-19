@@ -191,6 +191,10 @@ importers:
       '@antonydevtech/dev-logger':
         specifier: workspace:*
         version: link:../dev-logger
+    devDependencies:
+      jsdom:
+        specifier: ^31.2.0
+        version: 31.2.0
 
 packages:
 

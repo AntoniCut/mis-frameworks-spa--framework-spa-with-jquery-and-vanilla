@@ -19,7 +19,7 @@
         "preview": "node packages/spa-server/src/preview-server.js --open",
         "stop:preview": "node packages/spa-server/src/stop-preview-server.js",
         "add:ts-nocheck": "cross-env NODE_ENV=development node addTsNoCheck.js",
-        "test": "pnpm --filter jquery-and-vanilla-node-api test && pnpm --filter @antonydevtech/spa-server test && pnpm --filter @antonydevtech/spa-build test && pnpm --filter @antonydevtech/dev-logger test && pnpm --filter @antonydevtech/jquery-spa-core test",
+        "test": "pnpm --filter jquery-and-vanilla-node-api test && pnpm --filter @antonydevtech/spa-server test && pnpm --filter @antonydevtech/spa-build test && pnpm --filter @antonydevtech/dev-logger test && pnpm --filter @antonydevtech/jquery-spa-core test && pnpm --filter @antonydevtech/vanilla-spa-core test",
         "typecheck": "tsc -p jsconfig.json --noEmit"
     },
     "scriptsDoc": {
@@ -36,7 +36,7 @@
         "preview": "Sirve dist/ en local y abre el navegador.",
         "stop:preview": "Cierra el servidor de preview si sigue en marcha.",
         "add:ts-nocheck": "Añade // @ts-nocheck a los JS de desarrollo que lo necesiten.",
-        "test": "Ejecuta los tests del API Node, del cargador de `spa-server`, de las rutas de `spa-build`, del `dev-logger` y de `jquery-spa-core` (con DOM de `jsdom`) mediante `node:test`.",
+        "test": "Ejecuta los tests del API Node, del cargador de `spa-server`, de las rutas de `spa-build`, del `dev-logger`, de `jquery-spa-core` y de `vanilla-spa-core` (con DOM de `jsdom`) mediante `node:test`.",
         "typecheck": "Chequea los tipos de todo el proyecto con el `tsc` instalado en la raíz, usando `jsconfig.json` (`checkJs` + `strict`). No emite archivos."
     },
     "keywords": [
