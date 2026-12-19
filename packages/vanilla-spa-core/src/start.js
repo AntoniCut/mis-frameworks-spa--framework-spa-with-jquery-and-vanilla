@@ -9,7 +9,7 @@
 /// <reference path="../types/vanilla-spa-core-start.d.js" />
 
 //  -----  motor vanilla  -----
-import { spaLoaderContentHtml } from './spa-loader-content-html.js';
+import { spaLoaderContentHtml } from './plugins/spa-loader-content-html/v6/spa-loader-content-html.js';
 
 
 export { spaLoaderContentHtml };

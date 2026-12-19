@@ -231,4 +231,5 @@ git fetch --prune
 - `specs/17-publicacion-npm-dev-logger.md` — preparación de la primera publicación de `dev-logger`.
 - `specs/18-caracterizacion-jquery-spa-core.md` — suite de caracterización previa a publicar.
 - `specs/19-publicacion-jquery-spa-core.md` — publicación de un paquete con vendors, jQuery y jQuery UI.
+- `specs/20-publicacion-vanilla-spa-core.md` — publicación del motor vanilla, sin vendors.
 - `packages/dev-logger/CHANGELOG.md` — modelo de changelog por paquete.

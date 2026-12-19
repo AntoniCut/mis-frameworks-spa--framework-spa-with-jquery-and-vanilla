@@ -1,0 +1,18 @@
+<!--
+    *  -----------------------------------------------------------------------------------  *
+    *  -----  view-a.html  --  /packages/vanilla-spa-core/test/fixtures/view-a.html  -----  *
+    *  -----------------------------------------------------------------------------------  *
+-->
+
+<article id="view-a">
+    <h1>Vista A</h1>
+    <p>Contenido de la vista A de los fixtures.</p>
+    <img id="view-a-asset" src="./asset.svg" alt="Asset de la vista A">
+    <img id="view-a-srcset" srcset="./asset-1x.svg 1x, ./asset-2x.svg 2x" alt="Srcset de la vista A">
+    <video id="view-a-video" poster="./poster.jpg"></video>
+    <script id="view-a-script">globalThis.__fixtureInlineScriptRan = true;</script>
+    <nav id="view-a-links">
+        <a id="link-view-b" data-id="route-b" href="../view-b.html">Abrir la vista B</a>
+        <a id="link-view-a" data-id="route-a" href="#link-view-a">Volver a la vista A</a>
+    </nav>
+</article>

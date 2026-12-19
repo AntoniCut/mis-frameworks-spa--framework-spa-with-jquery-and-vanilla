@@ -1,12 +1,12 @@
 /*
-    *  -------------------------------------------------------------------------------------------------------  *
-    *  -----  spa-loader-content-html.js  --  /packages/vanilla-spa-core/src/spa-loader-content-html.js  -----  *
-    *  -------------------------------------------------------------------------------------------------------  *
+    *  ------------------------------------------------------------------------------------------------------------------------------------------  *
+    *  -----  spa-loader-content-html.js  --  /packages/vanilla-spa-core/src/plugins/spa-loader-content-html/v6/spa-loader-content-html.js  -----  *
+    *  ------------------------------------------------------------------------------------------------------------------------------------------  *
 */
 
 
 //  -----  tipos del motor vanilla  -----
-/// <reference path="../types/vanilla-spa-core-options.d.js" />
+/// <reference path="../../../../types/vanilla-spa-core-options.d.js" />
 
 //  -----  logger de desarrollo del motor vanilla  -----
 import { createLogger } from '@antonydevtech/dev-logger';
@@ -16,7 +16,7 @@ import { createLogger } from '@antonydevtech/dev-logger';
 /** - `logger del motor vanilla` */
 const log = createLogger({
     scope: 'vanilla-spa-core/spa-loader-content-html',
-    version: '5.0.0',
+    version: '6.0.0',
 });
 
 

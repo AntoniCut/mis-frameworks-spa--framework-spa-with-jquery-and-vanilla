@@ -4,7 +4,7 @@ Guía para agentes que editen este repositorio. El README describe el producto; 
 
 ## Qué es este repo
 
-Monorepo **framework-spa-with-jquery-and-vanilla-js-ts**: paquetes compartidos (`spa-build`, `spa-server`, `jquery-spa-core`, `spa-loading-effect`, `dev-logger`) y un sitio demo con el plugin **jQuery SPA with Method Load from jQuery v6**. Sirve de plantilla para futuros SPA jQuery o vanilla que consuman esos paquetes. Un cambio en un paquete, el navbar, el servidor o Gulp afecta a todos los consumidores: mantenlo genérico y no lo ates a una sola vista.
+Monorepo **framework-spa-with-jquery-and-vanilla-js-ts**: paquetes compartidos (`spa-build`, `spa-server`, `jquery-spa-core`, `vanilla-spa-core`, `spa-loading-effect`, `dev-logger`) y un sitio demo con el plugin **jQuery SPA with Method Load from jQuery v6**. Sirve de plantilla para futuros SPA jQuery o vanilla que consuman esos paquetes. Un cambio en un paquete, el navbar, el servidor o Gulp afecta a todos los consumidores: mantenlo genérico y no lo ates a una sola vista.
 
 ## Forma de trabajo (ODD)
 
@@ -80,7 +80,7 @@ Los tipos del **proyecto** están en `types/route.d.js`, `types/route-manifest.d
 - El logger de desarrollo es **`@antonydevtech/dev-logger`** (`packages/dev-logger/`). Runtime en **`app/framework/dev-logger/`** tras `pnpm refresh` (`copyFrameworkDevLogger`). `jquery-spa-core`, `vanilla-spa-core`, `spa-server` y `src/` crean un logger por archivo con su `scope` y `version`. En `pnpm build`, la tarea `publishDevLoggerNoop` reemplaza `dist/app/framework/dev-logger/index.js` por el no-op `index.prod.js` y borra `index.prod.js`, `levels.js` y `renderers.js`; `app/` conserva el logger completo. La señal es la tarea `build`: no se usa `NODE_ENV` ni `spa.config.js`.
 - Los scripts clásicos de `src/` (`.cjs.js` y `tooltips.js`) no pueden importar el paquete ESM. Cada bloque `@engine:*` de `index.html` carga `app/framework/dev-logger/global.js` después del import map y antes del entry; ese archivo publica `globalThis.DevLogger` y los clásicos crean su logger con `globalThis.DevLogger.createLogger({...})`. El puente importa el especificador bare, así que el swap de `dist/` lo alcanza; en producción `globalThis.DevLogger.createLogger` devuelve el no-op.
 - En producción el logger es un no-op congelado: `banner`, `section`, `debug`, `info` y `success` no imprimen; `warn` y `error` llegan a `console.warn`/`console.error` con prefijo plano `[scope]`. El import map no cambia entre desarrollo y build.
-- `@antonydevtech/dev-logger` y `@antonydevtech/jquery-spa-core` son los paquetes publicables del workspace: ninguno tiene `private`, ambos limitan el tarball con `files`, declaran `publishConfig.access: public` y `repository.directory` apunta a su carpeta. Verificar con `pnpm --filter <paquete> pack` y `pnpm --filter <paquete> publish --dry-run --access public`; publicar de verdad exige `npm login` y 2FA. El resto de paquetes y la raíz siguen `private`.
+- `@antonydevtech/dev-logger`, `@antonydevtech/jquery-spa-core` y `@antonydevtech/vanilla-spa-core` son los paquetes publicables del workspace: ninguno tiene `private`, todos limitan el tarball con `files`, declaran `publishConfig.access: public` y `repository.directory` apunta a su carpeta. Verificar con `pnpm --filter <paquete> pack` y `pnpm --filter <paquete> publish --dry-run --access public`; publicar de verdad exige `npm login` y 2FA. El resto de paquetes y la raíz siguen `private`.
 - `index.html` guarda bloques `@engine:*` por motor con su import map y su entry (jQuery añade un bloque para los themes de jQuery UI). El crudo no se sirve: `dev-server` (con `packages/spa-server/src/engine-shell.js`) y `minifyRootIndex` dejan solo los bloques del motor elegido; cada motor apunta a `app/engines/jquery/main.js` o `app/engines/vanilla/main.js`.
 - El import map de jQuery resuelve `@antonydevtech/jquery-spa-core` (y `/`); el de vanilla resuelve `@antonydevtech/vanilla-spa-core` (y `/`); ambos resuelven `@antonydevtech/spa-loading-effect` y `@antonydevtech/dev-logger`. URLs con `./` respecto del `<base>`.
 - `src/engines/jquery/main.js` llama `effectLoadingPage()` y después `start({ isJQueryModule, initSpa: spa })`; la lógica de carga jQuery/plugin está en `packages/jquery-spa-core/src/start.js`.
@@ -161,7 +161,7 @@ pnpm stop:dev
 pnpm refresh      # regenera app/ sin quedar a la escucha
 pnpm code-highlight
 pnpm build
-pnpm test         # tests del API, de spa-server, de las rutas de spa-build, del dev-logger y de jquery-spa-core (node:test)
+pnpm test         # tests del API, de spa-server, de las rutas de spa-build, del dev-logger, de jquery-spa-core y de vanilla-spa-core (node:test)
 pnpm typecheck    # chequeo de tipos con el tsc de la raíz sobre jsconfig.json
 pnpm preview      # sirve dist/ en :8765 y abre el navegador
 ```

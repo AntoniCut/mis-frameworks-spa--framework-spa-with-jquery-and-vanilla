@@ -1,6 +1,6 @@
 # Framework SPA with jQuery and Vanilla JS/TS
 
-Monorepo de referencia para sitios SPA sobre paquetes compartidos (`spa-build`, `spa-server`, `jquery-spa-core`, `spa-loading-effect`, `dev-logger`). Incluye el plugin **`jquery.spa-with-method-load-from-jquery.js`** (carga con **`jQuery.load()`**), manifiesto de rutas, **jQuery UI**, **Markdown Shiki** y build con Gulp.
+Monorepo de referencia para sitios SPA sobre paquetes compartidos (`spa-build`, `spa-server`, `jquery-spa-core`, `vanilla-spa-core`, `spa-loading-effect`, `dev-logger`). Incluye el plugin **`jquery.spa-with-method-load-from-jquery.js`** (carga con **`jQuery.load()`**), manifiesto de rutas, **jQuery UI**, **Markdown Shiki** y build con Gulp.
 
 Este repositorio es la base de los plugins SPA jQuery y vanilla que consuman estos paquetes. El código que se edita vive en `src/`. `app/` y `dist/` los genera Gulp.
 
@@ -96,7 +96,7 @@ pnpm install
 | `pnpm code-highlight` | Genera los bloques HTML de Shiki en `src/markdown-shiki/` |
 | `pnpm convert-images` | Convierte las capturas PNG de `src/assets/img/clase-*` a AVIF |
 | `pnpm build` | Limpia `dist/`, `app/` y markdown-shiki, regenera `app/` y minifica a `dist/` |
-| `pnpm test` | Ejecuta los tests del API, de `spa-server`, de `spa-build`, del `dev-logger` y de `jquery-spa-core` (con DOM de `jsdom`) con `node:test` |
+| `pnpm test` | Ejecuta los tests del API, de `spa-server`, de `spa-build`, del `dev-logger`, de `jquery-spa-core` y de `vanilla-spa-core` (con DOM de `jsdom`) con `node:test` |
 | `pnpm typecheck` | Chequea los tipos de todo el proyecto con el `tsc` de la raíz y `jsconfig.json`. Hoy reporta errores preexistentes: no es un gate |
 | `pnpm preview` | Sirve `dist/` en local y abre el navegador. El puerto de `.env` es el de partida |
 | `pnpm add:ts-nocheck` | Añade `// @ts-nocheck` a los JS de desarrollo que lo necesiten |

@@ -1,20 +1,45 @@
 {
     "name": "@antonydevtech/vanilla-spa-core",
-    "version": "0.0.0",
-    "private": true,
-    "description": "Motor SPA vanilla, sin jQuery, para el navegador (piloto del workspace)",
+    "version": "0.1.0",
+    "description": "Motor SPA vanilla v6: spaLoaderContentHtml() y start() con fetch, DOMParser e History API para el navegador",
+    "keywords": [
+        "vanilla",
+        "javascript",
+        "spa",
+        "router",
+        "lazy-loading",
+        "import-maps"
+    ],
+    "author": "Antonio Francisco Cutillas García",
+    "license": "ISC",
     "type": "module",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/AntoniCut/mis-frameworks-spa--framework-spa-with-jquery-and-vanilla.git",
+        "directory": "packages/vanilla-spa-core"
+    },
     "exports": {
         "./package.json": "./package.json",
         ".": "./src/start.js",
         "./start.js": "./src/start.js",
-        "./spa-loader-content-html.js": "./src/spa-loader-content-html.js"
+        "./spa-loader-content-html.js": "./src/plugins/spa-loader-content-html/v6/spa-loader-content-html.js"
     },
-    "engines": {
-        "node": ">=24.0.0"
+    "files": [
+        "src",
+        "types",
+        "README.md",
+        "LICENSE"
+    ],
+    "publishConfig": {
+        "access": "public"
     },
-    "license": "ISC",
+    "scripts": {
+        "test": "node --test 'test/*.test.js'"
+    },
     "dependencies": {
         "@antonydevtech/dev-logger": "workspace:*"
+    },
+    "devDependencies": {
+        "jsdom": "^31.2.0"
     }
 }
