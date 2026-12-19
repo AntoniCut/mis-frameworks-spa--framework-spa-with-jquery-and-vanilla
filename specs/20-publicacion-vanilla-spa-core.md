@@ -1,6 +1,6 @@
 # SPEC 20 — Caracterización y publicación de `@antonydevtech/vanilla-spa-core@0.1.0`
 
-> **Estado:** En implementación — 20a (caracterización) implementada; 20b (publicación) pendiente
+> **Estado:** En implementación — 20a (caracterización) implementada; 20b: generación v6 y metadata hechas (T5), tarball y textos del demo pendientes (T6)
 > **Depende de:** SPEC 06 (`specs/06-vanilla-spa-core.md`); patrón espejo de la SPEC 18 (`specs/18-caracterizacion-jquery-spa-core.md`) y la SPEC 19 (`specs/19-publicacion-jquery-spa-core.md`)
 > **Referencia:** `references/plan/20-publicacion-vanilla-spa-core.md`
 > **Fecha:** 2026-12-19

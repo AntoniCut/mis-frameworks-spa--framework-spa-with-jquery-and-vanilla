@@ -51,7 +51,7 @@ export const routeVanillaSpaCorePage = {
         {
             fileName: 'spa-loader-content-html.html',
             fileExtension: 'js',
-            urlInput: `${vanillaSpaCoreSrc}/spa-loader-content-html.js`,
+            urlInput: `${vanillaSpaCoreSrc}/plugins/spa-loader-content-html/v6/spa-loader-content-html.js`,
             urlOutput: `${markdownShikiHtml}/plugins/vanilla`,
             target: '[data-shiki="plugin"]',
         },
