@@ -9,10 +9,47 @@
 //  -----  motor vanilla bajo caracterización  -----
 import { spaLoaderContentHtml } from '../../src/start.js';
 
+//  -----  dom de jsdom compartido por la suite  -----
+import { createDom } from './dom.js';
+
 
 
 /** - `base de los módulos de ruta de los fixtures` */
 export const FIXTURE_ROUTE_MODULES_BASE = new URL('../fixtures/routes', import.meta.url).href;
+
+
+
+/** - `html del dom de prueba: contenedores del layout que rellena el motor` */
+const SPA_FIXTURE_HTML = `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>vanilla-spa-core rutas</title>
+</head>
+<body>
+    <div id="spa-root">
+        <header id="layoutHeader"></header>
+        <main id="layoutMain"></main>
+        <footer id="layoutFooter"></footer>
+    </div>
+</body>
+</html>`;
+
+
+
+/**
+ * ----------------------------------------------
+ * -----  `createSpaDom({ url })`  --------------
+ * ----------------------------------------------
+ * - Monta el dom de jsdom con los contenedores de layout que el motor rellena.
+ * @param {{ url?: string }} [options={}] - Url inicial del documento de prueba.
+ * @return {import('jsdom').JSDOM} - `dom de prueba ya montado`.
+ */
+export const createSpaDom = ({ url = 'http://127.0.0.1/' } = {}) => {
+
+    //  -----  construir el dom con los contenedores del layout  -----
+    return createDom(SPA_FIXTURE_HTML, { url });
+};
 
 
 
@@ -35,6 +72,48 @@ export const mountSpa = ({ routeManifest = [], url = '/', routeModulesBase = FIX
         routeModulesBase,
         base,
     });
+};
+
+
+
+/**
+ * ------------------------------------------------
+ * -----  `trackHistoryReplaceState(t)`  ---------
+ * ------------------------------------------------
+ * - Observa el `replaceState` con el que `init()` confirma la ruta inicial.
+ * - Debe instalarse después de `mountSpa()`: el montaje ya usó `replaceState`.
+ * @param {import('node:test').TestContext} t - Contexto del test, que restaura el espía.
+ * @return {{ calls: Array<Parameters<History['replaceState']>>, settled: Promise<Parameters<History['replaceState']>> }} - `Llamadas observadas y espera del próximo replaceState`.
+ */
+export const trackHistoryReplaceState = (t) => {
+
+    /** @type {Array<Parameters<History['replaceState']>>} - `argumentos de cada replaceState observado` */
+    const calls = [];
+
+    /** @type {(args: Parameters<History['replaceState']>) => void} - `resolución de la espera, asignada por la promesa` */
+    let resolveSettled = () => {};
+
+    /** @type {Promise<Parameters<History['replaceState']>>} - `promesa que se resuelve en el próximo replaceState` */
+    const settled = new Promise((resolve) => { resolveSettled = resolve; });
+
+    /** - `replaceState original del history activo` */
+    const originalReplaceState = globalThis.window.history.replaceState.bind(globalThis.window.history);
+
+    //  -----  espiar replaceState conservando su efecto real  -----
+    t.mock.method(globalThis.window.history, 'replaceState', (/** @type {Parameters<History['replaceState']>} */ ...args) => {
+
+        //  -----  anotar los argumentos del replaceState  -----
+        calls.push(args);
+
+        //  -----  aplicar el cambio de historial real  -----
+        originalReplaceState(...args);
+
+        //  -----  avisar que la ruta quedó confirmada  -----
+        resolveSettled(args);
+    });
+
+    //  -----  devolver las llamadas observadas y la espera  -----
+    return { calls, settled };
 };
 
 

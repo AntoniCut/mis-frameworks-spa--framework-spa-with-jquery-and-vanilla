@@ -100,7 +100,7 @@ El plugin vive en `src/plugins/spa-loader-content-html/v6/`, igual que `src/plug
 ### Qué se afirma (A1–A10)
 
 - **A1** `start({ initSpa })` invoca el callback, **no** hace `fetch` y no toca el DOM; `start(options)` sin `initSpa` y `spaLoaderContentHtml(options)` inicializan el motor y pintan la ruta del manifest.
-- **A2** La ruta inicial se resuelve desde `routeManifest` por `path`; una ruta desconocida en `init` carga la ruta 404 y reemplaza la URL con `replaceState`.
+- **A2** La ruta inicial se resuelve desde `routeManifest` por `path`; una ruta desconocida en `init` carga la ruta 404 y confirma la URL actual con un único `replaceState({ id: null, path: <pathname> }, '', <pathname>)` — **no** la reescribe a `/404` (verificado en T3, log L8 del ODD).
 - **A3** Una ruta con `file: 'x'` importa `${routeModulesBase}/x.js` y toma el **primer export** (`Object.values(mod)[0]`); un módulo que falla al importar entrega el 404/error y no se reintenta en una segunda navegación.
 - **A4** El HTML se descarga con `fetch`, se parsea sobre un documento inerte (`DOMParser`) y entra al documento vivo recién como `DocumentFragment`; las URLs relativas de `src`/`href`/`poster`/`srcset` se reescriben contra la URL de origen. El DOM vivo no cambia durante la descarga.
 - **A5** Un HTTP no-ok pinta `HTTP <status> <statusText> — No se pudo cargar el contenido.` en el contenedor y **no rechaza**; un error de red pinta `Error de red: no se pudo conectar con <url>.`; ninguno lanza.
