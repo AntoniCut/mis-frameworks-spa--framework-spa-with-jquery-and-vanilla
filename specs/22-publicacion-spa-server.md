@@ -1,0 +1,172 @@
+# SPEC 22 — Caracterización y publicación de `@antonydevtech/spa-server@0.1.0`
+
+> **Estado:** En curso
+> **Depende de:** SPEC 02 (`specs/02-spa-server.md`), SPEC 15 (`specs/15-dev-logger-integracion-vanilla-server-src.md`); patrón espejo de la SPEC 21 (`specs/21-publicacion-spa-loading-effect.md`)
+> **Referencia:** `references/plan/22-publicacion-spa-server.md`
+> **Fecha:** 2026-12-20
+> **Objetivo:** Congelar con tests el comportamiento observable de `@antonydevtech/spa-server`, cerrar sus huecos de publicación (versión del logger, parada de procesos instalados, metadata, licencia y docs) y publicar `@antonydevtech/spa-server@0.1.0`.
+
+## Por qué existe
+
+`spa-server` es el cuarto paquete del monorepo que se publica, después de `dev-logger`, `jquery-spa-core` y `spa-loading-effect`. Es distinto de los tres: no es una librería de navegador sino el runtime local del proyecto —cuatro scripts de consola (`dev-server.js`, `preview-server.js`, `stop-dev-server.js`, `stop-preview-server.js`) y tres módulos que consumen `spa-build` y `src/`. Hoy está en `0.0.0`, `"private": true`, sin `README`, `LICENSE` ni `CHANGELOG`, sin `files` ni `publishConfig`, y solo `project-api.js` tiene tests (4 casos, `test/project-api.test.js`): los otros ocho archivos de `src/` no tienen ninguno.
+
+Tiene además dos huecos propios de publicación:
+
+- Los cinco `createLogger(...)` de `src/` están fijados a `version: '0.0.0'` desde la SPEC 15, que es anterior a que el paquete tuviera versión publicable.
+- `stop-dev-server.js` y `stop-preview-server.js` reconocen su propio proceso por el fragmento `packages/spa-server/src/<script>.js`, que solo existe dentro de este monorepo: instalado desde npm la ruta es `node_modules/@antonydevtech/spa-server/src/<script>.js` y el stop no encuentra el proceso. `references/arquitectura/01-publicacion-npm-y-starter.md` ya lo lista como bloqueante de publicación.
+
+Publicar sin caracterizar repite el error que la SPEC 18 vino a evitar: `site-base.js` y `engine-shell.js` los consumen `spa-build` y `src/config/site-base.js`, y los scripts de la raíz son el `pnpm dev` y el `pnpm preview` del demo.
+
+## Alcance
+
+**Entra:**
+
+- Suite de caracterización de `packages/spa-server/` con `node --test`, sin dependencia nueva.
+- Subida de la versión del logger a `0.1.0` en los cinco archivos que lo crean.
+- Arreglo de los stop scripts para reconocer el proceso propio también cuando se lanzó desde la ruta instalada.
+- Metadata de publicación: `0.1.0`, sin `private`, `files`, `publishConfig`, `repository.directory`, `author`, `keywords`.
+- `LICENSE` (ISC 2026), `README.md` y `CHANGELOG.md` del paquete.
+- Actualización de `references/arquitectura/01-publicacion-npm-y-starter.md` y de las listas de paquetes publicables.
+
+**No entra:** `spa-build`, `api/`, `src/`, el HTML/SCSS del demo, `spa.config.js`, el import map de `index.html`, los vendors, ni migrar los consumidores del repo a la ruta instalada (siguen con `workspace:*` y las rutas locales de los scripts de la raíz).
+
+## Contrato
+
+### Versión y generación
+
+Paquete **`0.1.0`**. No tiene generación `vN`: es el runtime local del proyecto, sin variantes por motor.
+
+### Estructura del paquete
+
+```text
+packages/spa-server/
+  package.json
+  LICENSE
+  README.md
+  CHANGELOG.md
+  src/
+    dev-server.js
+    engine-shell.js
+    find-available-port.js
+    preview-server.js
+    project-api.js
+    site-base.js
+    stop-dev-server.js
+    stop-preview-server.js
+    stop-server-helpers.js
+  test/
+    project-api.test.js
+    site-base.test.js
+    engine-shell.test.js
+    find-available-port.test.js
+    stop-server-helpers.test.js
+    cli.test.js
+    helpers/fake-process-bin.js
+  types/
+    spa-server-package.d.ts
+```
+
+### Infraestructura de test
+
+- `node --test` como hoy (el script `test` del paquete ya existe y no cambia).
+- **Sin `devDependency` nueva**: la rama navegador de `site-base.js` solo lee `document.baseURI` y se cubre con un `document` simulado (`globalThis.document = { baseURI }`), no hace falta `jsdom`.
+- `site-base.js` evalúa `SITE_BASE` al importarse: cada caso se importa con una URL distinta (`new URL('../src/site-base.js?caso=N', import.meta.url)`) para obtener una instancia nueva, y el `globalThis.document` simulado se borra en `after` de cada caso.
+- Los helpers de stop usan `ss`, `ps` y `/proc`: se saltean fuera de Linux con `{ skip: process.platform !== 'linux' }`.
+- Los tests de stop y de los scripts CLI usan un `PATH` falso (un `ss` y un `ps` de mentira, ejecutables, en un directorio temporal), un proceso hijo real de Node y puertos efímeros; el proceso hijo se mata en `after`. Nada de BrowserSync ni de abrir navegador en la suite.
+
+### Qué se afirma (A1–A10)
+
+- **A1** — `src/site-base.js` en Node: `SITE_BASE` válida (`/framework-spa-with-jquery-and-vanilla`) da `base` igual a ese valor; vacía o `/` da `''`; los espacios alrededor se recortan; ausente lanza `Falta la variable de entorno SITE_BASE. Defínela en .env (ver .env.example). Para la raíz del dominio use SITE_BASE= vacío.`; inválida (`framework`, `/a/`, `/a//b`, `/a b`) lanza `SITE_BASE no es válida: "<valor>". Debe ser vacía (raíz), o empezar por "/" sin "/" final y sin "//".`.
+- **A2** — `src/site-base.js` en navegador: con `document` definido, `base` sale de `document.baseURI` sin el `/` final (`http://localhost/framework-spa-with-jquery-and-vanilla/` → `/framework-spa-with-jquery-and-vanilla`; `http://localhost/` → `''`) y no lee `SITE_BASE`.
+- **A3** — `src/engine-shell.js`: `normalizeEngine` devuelve `'jquery'` con `undefined`/`null`, acepta `'jquery'` y `'vanilla'` y lanza `engine inválido: "<valor>". Usa "jquery" o "vanilla" en SPA_ENGINE o en spa.config.js.` con cualquier otro valor (incluidos `''` y no strings); `resolveConfiguredEngine` deja ganar `SPA_ENGINE` no vacío sobre la config y cae a la config cuando falta o está vacío; `resolveEngineShell` deja el contenido del bloque `@engine:<elegido>:start/end` sin marcadores, borra el bloque del otro motor y no falla si el bloque falta.
+- **A4** — `src/find-available-port.js`: `DEFAULT_MAX_PORT_ATTEMPTS` es 20; `getPortRange(9876)` devuelve 20 puertos consecutivos y `getPortRange(65530)` corta en 65535 (`maxAttempts <= 0` da `[]`); `findAvailablePort` con el puerto de partida ocupado por un `net.Server` devuelve el siguiente libre; un puerto inválido lanza `DEV_SERVER_PORT no es un puerto válido (abc). Usa un entero entre 1 y 65535.` (con el `envName` recibido); sin ningún puerto libre en el rango lanza `No hay ningún puerto libre entre <primero> y <último>. Libera alguno o cambia <envName>.`.
+- **A5** — `src/project-api.js`: se conservan los 4 tests actuales de `test/project-api.test.js` (`null` sin `api/src/app.js`, fábrica con `createApp`, error de contrato sin `createApp`, error con contexto ante import roto).
+- **A6** — `src/stop-server-helpers.js` (Linux): `getProcessIdsListeningOnPorts` devuelve el pid de este proceso cuando escucha en un puerto local y `[]` en un puerto libre; `getProcessCommand(process.pid)` contiene la línea de comandos del proceso; `getProcessCwd(process.pid)` es `process.cwd()`; `waitForProcessIdsToLeavePorts` resuelve cuando el puerto se libera; `stopServerInstance` sin pids registra el aviso y vuelve sin llamar a `process.exit`.
+- **A7** — `src/preview-server.js` como subproceso sobre un proyecto temporal con `dist/index.html`: sirve ese HTML en `/`, responde el mismo `index.html` en una ruta desconocida (fallback SPA) y, sin `dist/`, sale con código 1 y registra el error. No se usa `--open`.
+- **A8** — `src/dev-server.js` como subproceso: con `DEV_SERVER_PORT=abc` sale con código 1 y el error de puerto inválido de A4 en la salida. El arranque completo con BrowserSync no se levanta en la suite.
+- **A9** — `src/stop-dev-server.js` y `src/stop-preview-server.js` como subproceso con el `PATH` falso: sin ningún proceso en el rango salen con código 0; con un proceso hijo real cuyo comando es `node <tmp>/node_modules/@antonydevtech/spa-server/src/<script>.js` y `cwd` igual al del stop, lo reconocen, lo terminan y salen con código 0. El mismo caso con la ruta del monorepo (`packages/spa-server/src/<script>.js`) sigue funcionando. **Rojo antes del arreglo de S3.**
+- **A10** — Los cinco `createLogger` usan `version: '0.1.0'`, igual que la versión del paquete, con el scope `spa-server/<archivo>` que ya tienen (`dev-server`, `preview-server`, `stop-dev-server`, `stop-preview-server`, `stop-server-helpers`). `src/` sigue sin `console.*`. **Rojo antes de S2.**
+
+### Logging
+
+Los cinco archivos con logger cambian solo la versión:
+
+| Archivo | Scope | Versión antes | Versión después |
+|---|---|---|---|
+| `src/dev-server.js` | `spa-server/dev-server` | `0.0.0` | `0.1.0` |
+| `src/preview-server.js` | `spa-server/preview-server` | `0.0.0` | `0.1.0` |
+| `src/stop-dev-server.js` | `spa-server/stop-dev-server` | `0.0.0` | `0.1.0` |
+| `src/stop-preview-server.js` | `spa-server/stop-preview-server` | `0.0.0` | `0.1.0` |
+| `src/stop-server-helpers.js` | `spa-server/stop-server-helpers` | `0.0.0` | `0.1.0` |
+
+### Stop scripts
+
+`stop-dev-server.js` y `stop-preview-server.js` pasan a `stopServerInstance` un fragmento que cubre las dos ubicaciones: la del monorepo (`packages/spa-server/src/<script>.js`) y la instalada (`node_modules/@antonydevtech/spa-server/src/<script>.js`). El fragmento común es `spa-server/src/<script>.js`; la regla de `cwd === projectRoot` no cambia.
+
+### Metadata y tarball
+
+`package.json`: `version` `0.1.0`, sin `private`, `author`, `keywords`, `license` ISC, `type` module, `repository` con `directory: "packages/spa-server"`, `exports` sin cambios (las siete entradas actuales, sin `"."`), `files: ["src", "types", "README.md", "LICENSE"]`, `publishConfig.access: "public"`, `scripts.test: "node --test"`, `engines.node` se queda en `>=24.0.0`, `dependencies: { "@antonydevtech/dev-logger": "workspace:*", "browser-sync": "catalog:", "dotenv": "catalog:", "express": "catalog:" }` (pnpm los reescribe a versión en el tarball) y sin `devDependencies`.
+
+Tarball esperado bajo `package/` (13 archivos): `package.json`, `README.md`, `LICENSE`, los nueve `src/*.js` y `types/spa-server-package.d.ts`. Nada de `test/`, `node_modules`, `CHANGELOG.md` ni `.tgz`.
+
+`LICENSE` ISC 2026 byte-idéntica a la de `vanilla-spa-core` y `spa-loading-effect`.
+
+`README.md` del paquete: qué exporta (`./site-base.js` → `base`; `./engine-shell.js` → `normalizeEngine`, `resolveConfiguredEngine`, `resolveEngineShell`), las cuatro entradas CLI y cómo se lanzan (`node …`), las variables de entorno que leen (`SITE_BASE`, `DEV_SERVER_PORT`, `PREVIEW_SERVER_PORT`, `SPA_ENGINE`), qué espera del proyecto consumidor (`index.html`, `app/` o `dist/`, `api/src/app.js` opcional, `spa.config.js` para el motor), las dependencias de runtime y que `types/` es para el `checkJs` de este repo (sin campo `"types"`).
+
+`CHANGELOG.md` con la entrada `0.1.0` del 2026-12-20, con el formato de `packages/spa-loading-effect/CHANGELOG.md`.
+
+## Plan de implementación
+
+`references/plan/22-publicacion-spa-server.md`: T1 rama y documentos; T2 suite de caracterización (A1–A8 verdes, A9 y A10 rojos); T3 versión del logger; T4 stop scripts; T5 metadata, LICENSE, README y CHANGELOG; T6 pack, auditoría e instalación fuera del repo; T7 docs, verificación y cierre.
+
+## Criterios de aceptación
+
+- [ ] `pnpm --filter @antonydevtech/spa-server test` en verde con A1–A10.
+- [ ] `pnpm test` de la raíz en verde con el filtro de `spa-server` ampliado.
+- [ ] Los cinco `createLogger` con `version: '0.1.0'` y `src/` sin `console.*`.
+- [ ] `pnpm --filter @antonydevtech/spa-server pack` produce el tarball con exactamente los trece archivos listados.
+- [ ] `publish --dry-run --access public` imprime `0.1.0`, acceso `public`, los mismos archivos y las dependencias reescritas (sin `catalog:` ni `workspace:*`).
+- [ ] Instalación del `.tgz` en una carpeta fuera del repo: `import` de `site-base.js` y `engine-shell.js` resuelve, el `preview-server.js` instalado sirve un `dist/` y su `stop-preview-server.js` lo detiene.
+- [ ] `pnpm build` de los dos motores sigue copiando y resolviendo lo mismo, y el demo no cambia `spa.config.js`, el import map ni sus scripts.
+- [ ] `references/arquitectura/01-publicacion-npm-y-starter.md`, `AGENTS.md`, `README.md` y `specs/02-spa-server.md` actualizados; la spec en `Implementada`.
+
+## Verificación
+
+```bash
+pnpm --filter @antonydevtech/spa-server test
+pnpm test
+pnpm --filter @antonydevtech/spa-server pack --pack-destination /tmp
+tar -tzf /tmp/antonydevtech-spa-server-0.1.0.tgz
+pnpm --filter @antonydevtech/spa-server publish --dry-run --access public
+SPA_ENGINE=jquery pnpm build && SPA_ENGINE=vanilla pnpm build
+```
+
+Más la instalación del `.tgz` en un `mktemp -d` fuera del repo.
+
+## Decisiones
+
+- **D1** — Suite con `node --test` y sin dependencia nueva: la rama navegador de `site-base.js` solo lee `document.baseURI` y se cubre con un `document` simulado en vez de `jsdom`.
+- **D2** — El scope `spa-server/<archivo>` se queda y la versión del logger sube a `'0.1.0'`, la versión del paquete, como en `spa-loading-effect`.
+- **D3** — Los stop scripts reconocen el proceso instalado: el fragmento pasa a `spa-server/src/<script>.js`, que matchea tanto la ruta del monorepo como `node_modules/@antonydevtech/spa-server/…`. `references/arquitectura/01-publicacion-npm-y-starter.md` ya lo listaba como bloqueante; el resto de los consumidores del repo no se toca.
+- **D4** — `CHANGELOG.md` queda en la carpeta del paquete y fuera de `files`, como en los cuatro publicados: lo pide `references/docs/como-hacer-una-release.md` antes de taggear.
+- **D5** — `exports` sin cambios: no hay export `"."`; los módulos internos (`find-available-port.js`, `project-api.js`, `stop-server-helpers.js`) siguen sin exportarse.
+- **D6** — El demo y los consumidores del repo no cambian: siguen con `workspace:*`, las rutas locales de los scripts de la raíz y `spa.config.js` → `packages/spa-server/src/site-base.js`.
+- **D7** — Tipos de consumidor (`"types"` en `package.json`) fuera, como en las otras publicaciones.
+
+## Riesgos
+
+- **Item 5** (delivery/environment): se publica una versión nueva en npm con tres dependencias de runtime de terceros (`browser-sync`, `dotenv`, `express`) y una del workspace (`dev-logger`). Mitigación: dry-run, auditoría del tarball con las dependencias reescritas e instalación fuera del repo con arranque y parada reales; el publish lo ejecuta el dueño.
+- La suite toca procesos y puertos reales (helpers de stop y subprocesos CLI). Mitigación: `ss`/`ps` falsos en un `PATH` temporal, proceso hijo real, puertos efímeros, limpieza en `after` y salteo fuera de Linux.
+
+## Qué **no** entra en esta spec
+
+- `spa-build`, `api/`, `src/`, el HTML/SCSS del demo, `spa.config.js`, el import map y los vendors.
+- Migrar los consumidores del repo a la ruta instalada (`import.meta.resolve`, `node_modules/.bin`) ni el starter de `references/arquitectura/01-publicacion-npm-y-starter.md`.
+- Soportar Windows o macOS en los stop scripts (`ss`, `ps` y `/proc` siguen siendo Linux).
+- Levantar BrowserSync en la suite: el arranque completo de `dev-server.js` se prueba solo en su camino de error de puerto, y el humo real es `pnpm dev` del dueño.
+- El publish real y el tag/release: los corre el dueño con su passkey.
+- Tipos de consumidor (`"types"` en `package.json`).
+
+## Resultado
+
+Pendiente de cierre (T7). T1 (2026-12-20): rama `feat/spa-server-publicacion-npm` desde `main` (`185ca7f`), esta spec, el plan y el ODD creados.
