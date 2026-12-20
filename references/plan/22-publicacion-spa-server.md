@@ -1,6 +1,6 @@
 # Plan — Caracterización y publicación de `@antonydevtech/spa-server@0.1.0`
 
-> Estado: implementado (2026-12-20)
+> Estado: implementado y publicado (2026-12-20)
 > Spec: `specs/22-publicacion-spa-server.md`
 > Rama: `feat/spa-server-publicacion-npm`
 
@@ -87,15 +87,14 @@ Más la instalación del `.tgz` en un `mktemp -d` fuera del repo.
 
 ## Evidencia de cierre
 
-- `pnpm --filter @antonydevtech/spa-server test`: 52/52 (A1–A10; T8 sumó 3 casos negativos de proceso señuelo, el bypass de la ruta entre comillas y la ruta con espacios). Primeras corridas de T2: 47 tests, 44 pass, 3 fail (A9 ruta instalada ×2 y A10 versión), rojos esperados hasta T4 y T3.
-- `pnpm test` (raíz): 132/132 en siete filtros (11 API + 52 spa-server + 5 spa-build + 20 dev-logger + 12 jquery-spa-core + 25 vanilla-spa-core + 7 spa-loading-effect).
-- `pnpm typecheck`: 1296 errores (baseline de antes del cambio), 0 en `packages/spa-server/test`; los 43 de `packages/spa-server/src` son previos.
+- `pnpm --filter @antonydevtech/spa-server test`: **58/58** (A1–A10; 4 previos de `project-api.js` + 54 nuevos; A1–A8 verdes sobre el código original, A9 y A10 rojos hasta T4/T3, los señuelos de A9 rojos hasta T8, y en `bddb6d7` los 6 casos finales de argv: `--eval=`, propio tras `--require`, relativas, `./relativa` y `--env-file`). Primeras corridas de T2: 47 tests, 44 pass, 3 fail; tras T8: 52/52.
+- `pnpm test` (raíz): **138/138** en siete filtros (11 API + 58 spa-server + 5 spa-build + 20 dev-logger + 12 jquery-spa-core + 25 vanilla-spa-core + 7 spa-loading-effect).
+- `pnpm typecheck`: 1296 errores (baseline), 0 en `packages/spa-server/test` y 0 en `stop-server-helpers.js`; los 43 de `packages/spa-server/src` son previos.
 - Tarball (`pack --pack-destination /tmp`): 13 archivos (`package.json`, `README.md`, `LICENSE`, 9 `src/*.js`, `types/spa-server-package.d.ts`); `dev-logger` reescrito a `0.1.1`, `browser-sync` `^3.0.3`, `dotenv` `^16.4.7`, `express` `^5.1.0`; sin `catalog:` ni `workspace:*`.
 - `publish --dry-run --access public --no-git-checks`: exit 0 (`Skip publishing @antonydevtech/spa-server@0.1.0 (dry run)`).
 - Instalación del `.tgz` en un `mktemp -d` fuera del repo: 205 paquetes, `dev-logger@0.1.1`, imports de `site-base.js` y `engine-shell.js` OK, `preview-server.js` instalado sirviendo `dist/` (200 en `/` y en ruta desconocida) y `stop-preview-server.js` instalado deteniéndolo (exit 0).
 - `SPA_ENGINE=jquery pnpm build` y `SPA_ENGINE=vanilla pnpm build`: exit 0; `dist/app/framework/` con el motor elegido, `spa-loading-effect` y `dev-logger`; el demo conserva su import map y sus scripts.
 - `git diff --check`: limpio. `grep console.` en `src/`: sin coincidencias.
-- Verificación independiente (`gentle-ai-verify`): T5 S4 cumplido y S5 con tres hallazgos del README (aplicados); T6 S6 cumplido con el tarball, las dependencias reescritas, el dry-run y la instalación reproducidos.
-- `Risk: item 5` (publicación npm y dependencias de runtime). Publish real y tag/release: pendientes del dueño.
-- Review nativa (`review-b2af663d5caba6e1`, tier medium, lentes risk/readability/reliability): `escalated` por `unknown_causality` con `R1-unanchored-stop-matcher` y `R3-stop-match-scope` (CRITICAL) sobre el matcher por subcadena; T8 los corrigió y aplicó los 7 advisory. El rango corregido va a una review nueva.
-- Verificación independiente (`gentle-ai-verify`) de T8: primera pasada no cumplida (bypass con la ruta propia como argumento entre comillas y regresión cuando `projectRoot` tiene espacios); ambos corregidos con el matcher por ruta exacta delimitada por inicio/espacio y sus dos tests de regresión.
+- Verificación independiente (`gentle-ai-verify`): T5 S4 cumplido y S5 con tres hallazgos del README (aplicados); T6 S6 cumplido con el tarball, las dependencias reescritas, el dry-run y la instalación reproducidos; T8 primera pasada no cumplida (bypass con la ruta propia como argumento entre comillas y regresión cuando `projectRoot` tiene espacios), ambos corregidos y con tests de regresión; recheck final de la guarda por argv con procesos y `ss`/`ps` reales: 9 propios detenidos (exit 0), 8 ajenos intactos (exit 1).
+- Review nativa: `review-b2af663d5caba6e1` (tier medium, risk/readability/reliability) escalada por `R1-unanchored-stop-matcher` y `R3-stop-match-scope` (matcher por subcadena); `review-bdf49f9e43fb88c3` con dos CRITICAL corroborados por refuter (`R1-unquoted-argument-stop-bypass`, `R3-plain-argument-stop-ownership`) y validador dirigido que rechazó la corrección previa; `review-e32468fe3f31ac8e` sobre `185ca7f..bddb6d7` **aprobada** (acknowledgement quemado) con advisory no bloqueantes `R2-001`/`R3-node-option-values` (opciones Node con valor como `--cpu-prof-dir`), `R2-002` (esta nota con el matcher viejo) y `R2-003` (totales intermedios 52/132 vs 58/138). El matcher final lee el argv exacto de `/proc/<pid>/cmdline`, salta las opciones de Node según su aridad (rechazando `-e`/`--eval`/`--print`, incluidas formas pegadas, y los argumentos de datos) y resuelve el script ejecutado contra `projectRoot` por ruta exacta; `cwd === projectRoot` no cambia.
+- `Risk: item 5` (publicación npm y dependencias de runtime). Cerrado: `@antonydevtech/spa-server@0.1.0` publicado en npm (`latest`), tag anotado `spa-server@0.1.0` sobre `8fb2d30` pusheado y GitHub Release publicado (`spa-server 0.1.0`, Latest) el 2026-12-20; PR #39 mergeada en `8fb2d30`.

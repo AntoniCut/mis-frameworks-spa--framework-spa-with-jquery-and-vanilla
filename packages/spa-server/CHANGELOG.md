@@ -30,5 +30,5 @@ Primera versión estable.
 - Dependencias de runtime: `browser-sync`, `dotenv`, `express` y
   `@antonydevtech/dev-logger` (sale como `0.1.1` en el tarball).
 - `engines.node >=24.0.0`, igual que la raíz.
-- Suite de caracterización de 47 tests con `node:test` (SPEC 22); tarball de 13
+- Suite de caracterización de 58 tests con `node:test` (SPEC 22); tarball de 13
   archivos.
