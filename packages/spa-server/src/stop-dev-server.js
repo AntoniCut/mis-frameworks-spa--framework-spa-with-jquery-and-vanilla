@@ -1,7 +1,7 @@
 /*
-    *  ----------------------------------------------------------------  *
+    *  --------------------------------------------------------------------------------  *
     *  -----  stop-dev-server.js  --  packages/spa-server/src/stop-dev-server.js  -----  *
-    *  ----------------------------------------------------------------  *
+    *  --------------------------------------------------------------------------------  *
 */
 
 
@@ -17,7 +17,7 @@ import { createLogger } from '@antonydevtech/dev-logger';
 /** - `logger del cierre del servidor de desarrollo` */
 const log = createLogger({
     scope: 'spa-server/stop-dev-server',
-    version: '0.0.0',
+    version: '0.1.0',
 });
 
 
@@ -28,8 +28,11 @@ const DEV_SERVER_PORT = Number(process.env.DEV_SERVER_PORT || 9876);
 /** - `puertos candidatos: el de partida y los siguientes que prueba dev-server.js si está ocupado` */
 const DEV_SERVER_PORTS = getPortRange(DEV_SERVER_PORT);
 
-/** - `fragmento del comando que identifica dev-server en el proceso` */
-const DEV_SERVER_SCRIPT = 'packages/spa-server/src/dev-server.js';
+/** - `rutas relativas del comando que identifican dev-server: cubren el monorepo y node_modules` */
+const DEV_SERVER_SCRIPTS = [
+    'packages/spa-server/src/dev-server.js',
+    'node_modules/@antonydevtech/spa-server/src/dev-server.js',
+];
 
 /** - `etiqueta legible de la instancia para los mensajes` */
 const DEV_SERVER_LABEL = 'desarrollo';
@@ -52,7 +55,7 @@ const main = async () => {
     await stopServerInstance({
 
         ports: DEV_SERVER_PORTS,
-        serverScript: DEV_SERVER_SCRIPT,
+        serverScripts: DEV_SERVER_SCRIPTS,
         instanceLabel: DEV_SERVER_LABEL,
         projectRoot: PROJECT_ROOT,
     });
