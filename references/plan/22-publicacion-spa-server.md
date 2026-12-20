@@ -1,6 +1,6 @@
 # Plan — Caracterización y publicación de `@antonydevtech/spa-server@0.1.0`
 
-> Estado: en curso (T1 cerrada, 2026-12-20)
+> Estado: implementado (2026-12-20)
 > Spec: `specs/22-publicacion-spa-server.md`
 > Rama: `feat/spa-server-publicacion-npm`
 
@@ -85,4 +85,13 @@ Más la instalación del `.tgz` en un `mktemp -d` fuera del repo.
 
 ## Evidencia de cierre
 
-Pendiente (T1 cerrada: rama, spec, plan y ODD creados el 2026-12-20; sin commit, el dueño revisa).
+- `pnpm --filter @antonydevtech/spa-server test`: 47/47 (A1–A10). Primeras corridas de T2: 47 tests, 44 pass, 3 fail (A9 ruta instalada ×2 y A10 versión), rojos esperados hasta T4 y T3.
+- `pnpm test` (raíz): 127/127 en siete filtros (11 API + 47 spa-server + 5 spa-build + 20 dev-logger + 12 jquery-spa-core + 25 vanilla-spa-core + 7 spa-loading-effect).
+- `pnpm typecheck`: 1296 errores (baseline de antes del cambio), 0 en `packages/spa-server/test`; los 43 de `packages/spa-server/src` son previos.
+- Tarball (`pack --pack-destination /tmp`): 13 archivos (`package.json`, `README.md`, `LICENSE`, 9 `src/*.js`, `types/spa-server-package.d.ts`); `dev-logger` reescrito a `0.1.1`, `browser-sync` `^3.0.3`, `dotenv` `^16.4.7`, `express` `^5.1.0`; sin `catalog:` ni `workspace:*`.
+- `publish --dry-run --access public --no-git-checks`: exit 0 (`Skip publishing @antonydevtech/spa-server@0.1.0 (dry run)`).
+- Instalación del `.tgz` en un `mktemp -d` fuera del repo: 205 paquetes, `dev-logger@0.1.1`, imports de `site-base.js` y `engine-shell.js` OK, `preview-server.js` instalado sirviendo `dist/` (200 en `/` y en ruta desconocida) y `stop-preview-server.js` instalado deteniéndolo (exit 0).
+- `SPA_ENGINE=jquery pnpm build` y `SPA_ENGINE=vanilla pnpm build`: exit 0; `dist/app/framework/` con el motor elegido, `spa-loading-effect` y `dev-logger`; el demo conserva su import map y sus scripts.
+- `git diff --check`: limpio. `grep console.` en `src/`: sin coincidencias.
+- Verificación independiente (`gentle-ai-verify`): T5 S4 cumplido y S5 con tres hallazgos del README (aplicados); T6 S6 cumplido con el tarball, las dependencias reescritas, el dry-run y la instalación reproducidos.
+- `Risk: item 5` (publicación npm y dependencias de runtime). Publish real y tag/release: pendientes del dueño.

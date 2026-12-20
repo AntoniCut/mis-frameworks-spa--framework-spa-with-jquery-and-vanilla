@@ -1,6 +1,7 @@
 # SPEC 02 — `@antonydevtech/spa-server`
 
 > **Estado:** Implementado
+> **Publicada:** `@antonydevtech/spa-server@0.1.0` por la SPEC 22 (`specs/22-publicacion-spa-server.md`), 2026-12-20
 > **Depende de:** SPEC 01 implementada (`specs/01-assets-en-src.md`)
 > **Referencia:** SPEC 02 en `specs/arquitectura/01-framework-en-paquetes.md`
 > **Fecha:** 2026-11-22

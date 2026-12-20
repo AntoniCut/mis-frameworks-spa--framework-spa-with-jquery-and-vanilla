@@ -1,6 +1,6 @@
 # SPEC 22 — Caracterización y publicación de `@antonydevtech/spa-server@0.1.0`
 
-> **Estado:** En curso
+> **Estado:** Implementada
 > **Depende de:** SPEC 02 (`specs/02-spa-server.md`), SPEC 15 (`specs/15-dev-logger-integracion-vanilla-server-src.md`); patrón espejo de la SPEC 21 (`specs/21-publicacion-spa-loading-effect.md`)
 > **Referencia:** `references/plan/22-publicacion-spa-server.md`
 > **Fecha:** 2026-12-20
@@ -121,14 +121,14 @@ Tarball esperado bajo `package/` (13 archivos): `package.json`, `README.md`, `LI
 
 ## Criterios de aceptación
 
-- [ ] `pnpm --filter @antonydevtech/spa-server test` en verde con A1–A10.
-- [ ] `pnpm test` de la raíz en verde con el filtro de `spa-server` ampliado.
-- [ ] Los cinco `createLogger` con `version: '0.1.0'` y `src/` sin `console.*`.
-- [ ] `pnpm --filter @antonydevtech/spa-server pack` produce el tarball con exactamente los trece archivos listados.
-- [ ] `publish --dry-run --access public` imprime `0.1.0`, acceso `public`, los mismos archivos y las dependencias reescritas (sin `catalog:` ni `workspace:*`).
-- [ ] Instalación del `.tgz` en una carpeta fuera del repo: `import` de `site-base.js` y `engine-shell.js` resuelve, el `preview-server.js` instalado sirve un `dist/` y su `stop-preview-server.js` lo detiene.
-- [ ] `pnpm build` de los dos motores sigue copiando y resolviendo lo mismo, y el demo no cambia `spa.config.js`, el import map ni sus scripts.
-- [ ] `references/arquitectura/01-publicacion-npm-y-starter.md`, `AGENTS.md`, `README.md` y `specs/02-spa-server.md` actualizados; la spec en `Implementada`.
+- [x] `pnpm --filter @antonydevtech/spa-server test` en verde con A1–A10.
+- [x] `pnpm test` de la raíz en verde con el filtro de `spa-server` ampliado.
+- [x] Los cinco `createLogger` con `version: '0.1.0'` y `src/` sin `console.*`.
+- [x] `pnpm --filter @antonydevtech/spa-server pack` produce el tarball con exactamente los trece archivos listados.
+- [x] `publish --dry-run --access public` imprime `0.1.0`, acceso `public`, los mismos archivos y las dependencias reescritas (sin `catalog:` ni `workspace:*`).
+- [x] Instalación del `.tgz` en una carpeta fuera del repo: `import` de `site-base.js` y `engine-shell.js` resuelve, el `preview-server.js` instalado sirve un `dist/` y su `stop-preview-server.js` lo detiene.
+- [x] `pnpm build` de los dos motores sigue copiando y resolviendo lo mismo, y el demo no cambia `spa.config.js`, el import map ni sus scripts.
+- [x] `references/arquitectura/01-publicacion-npm-y-starter.md`, `AGENTS.md`, `README.md` y `specs/02-spa-server.md` actualizados; la spec en `Implementada`.
 
 ## Verificación
 
@@ -169,4 +169,4 @@ Más la instalación del `.tgz` en un `mktemp -d` fuera del repo.
 
 ## Resultado
 
-Pendiente de cierre (T7). T1 (2026-12-20): rama `feat/spa-server-publicacion-npm` desde `main` (`185ca7f`), esta spec, el plan y el ODD creados.
+Implementada el 2026-12-20 en `feat/spa-server-publicacion-npm`: suite A1–A10 con **47 tests** (`node --test`, sin dependencia nueva; A1–A8 verdes sobre el código original, A9 y A10 rojos hasta T4 y T3), `pnpm test` de la raíz **127/127** en siete filtros (11 API + 47 spa-server + 5 spa-build + 20 dev-logger + 12 jquery-spa-core + 25 vanilla-spa-core + 7 spa-loading-effect), `pnpm typecheck` en el baseline de **1296** con 0 en `packages/spa-server/test`. Los cinco `createLogger` en `0.1.0`; `src/` sin `console.*`; los stop scripts detienen la instancia lanzada desde `node_modules/@antonydevtech/spa-server/` y la del monorepo (D3). Tarball de 13 archivos con las dependencias reescritas (`dev-logger` 0.1.1, `browser-sync` ^3.0.3, `dotenv` ^16.4.7, `express` ^5.1.0), dry-run OK e instalación del `.tgz` fuera del repo con imports, preview y stop reales funcionando. `pnpm build` con los dos motores exit 0 y el demo sin cambios. Verificación independiente (`gentle-ai-verify`): T5 (S4 cumplido; S5 con tres hallazgos del README, aplicados) y T6 (S6 cumplido). El publish real y el tag/release quedan para el dueño.
