@@ -28,8 +28,8 @@ const PREVIEW_SERVER_PORT = Number(process.env.PREVIEW_SERVER_PORT || 8765);
 /** - `puertos candidatos: el de partida y los siguientes que prueba preview-server.js si está ocupado` */
 const PREVIEW_SERVER_PORTS = getPortRange(PREVIEW_SERVER_PORT);
 
-/** - `fragmento del comando que identifica preview-server en el proceso` */
-const PREVIEW_SERVER_SCRIPT = 'packages/spa-server/src/preview-server.js';
+/** - `fragmento del comando que identifica preview-server en el proceso: sirve en el monorepo y en node_modules` */
+const PREVIEW_SERVER_SCRIPT = 'spa-server/src/preview-server.js';
 
 /** - `etiqueta legible de la instancia para los mensajes` */
 const PREVIEW_SERVER_LABEL = 'preview';

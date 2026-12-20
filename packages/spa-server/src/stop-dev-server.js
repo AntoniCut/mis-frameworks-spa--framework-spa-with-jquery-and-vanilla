@@ -28,8 +28,8 @@ const DEV_SERVER_PORT = Number(process.env.DEV_SERVER_PORT || 9876);
 /** - `puertos candidatos: el de partida y los siguientes que prueba dev-server.js si está ocupado` */
 const DEV_SERVER_PORTS = getPortRange(DEV_SERVER_PORT);
 
-/** - `fragmento del comando que identifica dev-server en el proceso` */
-const DEV_SERVER_SCRIPT = 'packages/spa-server/src/dev-server.js';
+/** - `fragmento del comando que identifica dev-server en el proceso: sirve en el monorepo y en node_modules` */
+const DEV_SERVER_SCRIPT = 'spa-server/src/dev-server.js';
 
 /** - `etiqueta legible de la instancia para los mensajes` */
 const DEV_SERVER_LABEL = 'desarrollo';
