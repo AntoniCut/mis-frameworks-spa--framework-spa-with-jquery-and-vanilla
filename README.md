@@ -96,7 +96,7 @@ pnpm install
 | `pnpm code-highlight` | Genera los bloques HTML de Shiki en `src/markdown-shiki/` |
 | `pnpm convert-images` | Convierte las capturas PNG de `src/assets/img/clase-*` a AVIF |
 | `pnpm build` | Limpia `dist/`, `app/` y markdown-shiki, regenera `app/` y minifica a `dist/` |
-| `pnpm test` | Ejecuta los tests del API, de `spa-server`, de `spa-build`, del `dev-logger`, de `jquery-spa-core` y de `vanilla-spa-core` (con DOM de `jsdom`) con `node:test` |
+| `pnpm test` | Ejecuta los tests del API, de `spa-server`, de `spa-build`, del `dev-logger`, de `jquery-spa-core`, de `vanilla-spa-core` y de `spa-loading-effect` (con DOM de `jsdom`) con `node:test` |
 | `pnpm typecheck` | Chequea los tipos de todo el proyecto con el `tsc` de la raíz y `jsconfig.json`. Hoy reporta errores preexistentes: no es un gate |
 | `pnpm preview` | Sirve `dist/` en local y abre el navegador. El puerto de `.env` es el de partida |
 | `pnpm add:ts-nocheck` | Añade `// @ts-nocheck` a los JS de desarrollo que lo necesiten |

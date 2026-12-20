@@ -1,11 +1,19 @@
 # Publicar `@antonydevtech/spa-loading-effect`
 
-> Estado: guía de la primera publicación. El paquete sigue en `0.0.0`, `"private": true` y el `name` local sigue siendo `@antonydevtech/spa-loading-effect`.
+> Estado: **ejecutada por la SPEC 21** (`specs/21-publicacion-spa-loading-effect.md`, rama `feat/spa-loading-effect-publicacion-npm`, 2026-12-20). Guía histórica de la primera publicación: el paquete ya está en `0.1.0` con la metadata aplicada.
 > Fecha: 2026-11-29
 > Usuario npm: `antonydevtech`. El scope publicado es `@antonydevtech`.
 > Alcance: solo este paquete. El demo local sigue resolviendo `workspace:*`.
 
-Primera publicación del monorepo. Este paquete no depende de otros paquetes del workspace: un solo export ESM de navegador, `effectLoadingPage()`.
+## Deltas de la SPEC 21
+
+La SPEC 21 ejecutó esta guía con tres cambios respecto de lo escrito acá:
+
+1. El paso 1 (cuenta, email, 2FA) ya estaba hecho: se completó con `dev-logger`, `jquery-spa-core` y `vanilla-spa-core`.
+2. El paquete **sí tiene dependencia de runtime**: `@antonydevtech/dev-logger` (`workspace:*`, que pnpm reescribe a `0.1.1` en el tarball), porque la SPEC 21 migró los siete `console.*`.
+3. Antes de publicar se agregó la suite de caracterización: `test/` con `node --test` y `jsdom` como `devDependency`, script `test` en el paquete y filtro nuevo en el `pnpm test` de la raíz.
+
+Primera publicación del monorepo. Un solo export ESM de navegador, `effectLoadingPage()`; desde la SPEC 21 depende de `@antonydevtech/dev-logger`.
 
 El paquete se desarrolla en este repo, en `packages/spa-loading-effect/`. npm no pide un proyecto aparte. `repository.url` es este monorepo y `repository.directory` marca la carpeta del paquete.
 
@@ -27,11 +35,12 @@ La URL canónica en GitHub, a 2026-11-29 10:59, es `https://github.com/AntoniCut
 | `version` | `0.0.0` | `0.1.0` |
 | `private` | `true` | quitar la clave |
 | `exports` | `"."` y `"./effect-loading-page.js"` → `src/effect-loading-page.js` | se queda |
-| `files` | ausente | `["src", "types"]` |
+| `files` | ausente | `["src", "types", "README.md", "LICENSE"]` |
 | `publishConfig.access` | ausente | `"public"` |
 | `repository` | ausente | el repo de GitHub, directorio del paquete |
 | `README` | no existe | crearlo en el paquete |
-| dependencias | ninguna | se queda |
+| `LICENSE` | no existe | ISC 2026, como `vanilla-spa-core` |
+| dependencias | ninguna | `@antonydevtech/dev-logger` (SPEC 21) |
 
 `engines.node` queda `>=24.0.0`, igual que la raíz. El efecto corre en el navegador; ese campo no lo ejecuta en Node.
 
@@ -79,7 +88,7 @@ Añadir:
 "name": "@antonydevtech/spa-loading-effect",
 "version": "0.1.0",
 "author": "Antonio Francisco Cutillas García",
-"files": ["src", "types"],
+"files": ["src", "types", "README.md", "LICENSE"],
 "repository": {
     "type": "git",
     "url": "git+https://github.com/AntoniCut/mis-frameworks-spa--framework-spa-with-jquery-and-vanilla.git",
@@ -90,7 +99,7 @@ Añadir:
 }
 ```
 
-`files` limita el tarball a `src/` y `types/`. Sin ese campo, npm empaqueta todo lo que no ignore. Hoy el directorio solo tiene eso y `package.json`, pero el límite evita colar un `.env` o un `desktop.ini` el día que aparezcan.
+`files` limita el tarball a `src/`, `types/`, `README.md` y `LICENSE`. Sin ese campo, npm empaqueta todo lo que no ignore. El límite evita colar un `.env`, un `desktop.ini` o un test el día que aparezcan.
 
 `publishConfig.access` deja el paquete público. Un scope sin `access: public` se publica como restringido y exige plan de pago.
 
@@ -126,8 +135,10 @@ Desde la raíz del repo:
 
 ```bash
 pnpm --filter @antonydevtech/spa-loading-effect pack
-tar -tzf packages/spa-loading-effect/antonydevtech-spa-loading-effect-0.1.0.tgz
+tar -tzf antonydevtech-spa-loading-effect-0.1.0.tgz
 ```
+
+`pnpm --filter … pack` deja el `.tgz` en la raíz del repo (el cwd desde donde se corre), no en la carpeta del paquete.
 
 El listado esperado, bajo `package/`:
 
@@ -176,17 +187,17 @@ El demo no pasa a descargar el paquete de npm. Gulp sigue copiando `packages/spa
 
 ## Checklist
 
-- [ ] Cuenta `antonydevtech` creada y email verificado
-- [ ] `npm whoami` imprime `antonydevtech`
-- [ ] 2FA con security key en https://www.npmjs.com/settings/antonydevtech/tfa
-- [ ] `name` es `@antonydevtech/spa-loading-effect`
-- [ ] `"private"` fuera del `package.json` del paquete
-- [ ] versión `0.1.0`
-- [ ] `files`, `publishConfig.access` y `repository` presentes
-- [ ] README del paquete con el export, el DOM y la nota del CSS
-- [ ] `tar -tzf` solo muestra `package.json`, README, `src/` y `types/`
-- [ ] dry-run revisado
-- [ ] `npm view` devuelve `0.1.0`
+- [x] Cuenta `antonydevtech` creada y email verificado
+- [x] `npm whoami` imprime `antonydevtech`
+- [x] 2FA con security key en https://www.npmjs.com/settings/antonydevtech/tfa
+- [x] `name` es `@antonydevtech/spa-loading-effect`
+- [x] `"private"` fuera del `package.json` del paquete
+- [x] versión `0.1.0`
+- [x] `files`, `publishConfig.access` y `repository` presentes
+- [x] README del paquete con el export, el DOM y la nota del CSS
+- [x] `tar -tzf` solo muestra `package.json`, README, LICENSE, `src/` y `types/`
+- [x] dry-run revisado
+- [ ] `npm view` devuelve `0.1.0` — queda para cuando el dueño corra el publish
 
 ## Siguiente
 
