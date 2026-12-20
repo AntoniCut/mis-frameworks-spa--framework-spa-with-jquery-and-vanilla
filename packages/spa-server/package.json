@@ -1,9 +1,25 @@
 {
     "name": "@antonydevtech/spa-server",
-    "version": "0.0.0",
-    "private": true,
-    "description": "Servidores de desarrollo y preview locales para la SPA (piloto del workspace)",
+    "version": "0.1.0",
+    "description": "Servidores de desarrollo y preview locales para la SPA: SITE_BASE, shell por motor, API opcional y parada por puerto",
+    "keywords": [
+        "spa",
+        "dev-server",
+        "preview-server",
+        "browser-sync",
+        "express",
+        "site-base",
+        "import-maps",
+        "node"
+    ],
+    "author": "Antonio Francisco Cutillas García",
+    "license": "ISC",
     "type": "module",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/AntoniCut/mis-frameworks-spa--framework-spa-with-jquery-and-vanilla.git",
+        "directory": "packages/spa-server"
+    },
     "exports": {
         "./package.json": "./package.json",
         "./site-base.js": "./src/site-base.js",
@@ -13,13 +29,21 @@
         "./stop-dev-server.js": "./src/stop-dev-server.js",
         "./stop-preview-server.js": "./src/stop-preview-server.js"
     },
+    "files": [
+        "src",
+        "types",
+        "README.md",
+        "LICENSE"
+    ],
+    "publishConfig": {
+        "access": "public"
+    },
     "scripts": {
         "test": "node --test 'test/*.test.js'"
     },
     "engines": {
         "node": ">=24.0.0"
     },
-    "license": "ISC",
     "dependencies": {
         "@antonydevtech/dev-logger": "workspace:*",
         "browser-sync": "catalog:",
