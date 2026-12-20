@@ -947,7 +947,7 @@ test('stop-dev-server no detiene un proceso ajeno con la ruta propia entre comil
     trackChild(t, child);
 
     /** - `ss y ps falsos que reportan el proceso ajeno en el puerto` */
-    const fakeBin = createFakeProcessBin({ processId: child.pid, port, command: `node "${expectedPath}"` });
+    const fakeBin = createFakeProcessBin({ processId: child.pid, port, command: `node -e setTimeout(() => {}, 60000); "${expectedPath}"` });
 
     //  -----  borrar el PATH falso al terminar el test  -----
     t.after(() => {
@@ -1076,6 +1076,285 @@ test('stop-dev-server no detiene un proceso ajeno con la ruta propia como argume
     //  -----  el proceso ajeno no terminó ni recibió señal  -----
     assert.equal(child.exitCode, null);
     assert.equal(child.signalCode, null);
+});
+
+
+
+//  -----  A9: stop-dev no mata un proceso ajeno con --eval= y la ruta propia  -----
+test('stop-dev-server no detiene un proceso ajeno con --eval= y la ruta propia', { skip: STOP_SKIP_REASON }, async (t) => {
+
+    /** - `proyecto temporal desde el que corre el stop` */
+    const projectRoot = createTempProject(t, 'spa-server-cli-stop-');
+
+    /** - `puerto libre del caso` */
+    const port = await findFreePort();
+
+    /** - `ruta propia instalada usada como argumento tras --eval=` */
+    const expectedPath = path.join(projectRoot, 'node_modules', '@antonydevtech', 'spa-server', 'src', 'dev-server.js');
+
+    /** - `proceso hijo ajeno que ejecuta código en línea con la ruta propia como argumento` */
+    const child = spawn(process.execPath, ['--eval=setTimeout(()=>{},60000);', expectedPath], { cwd: projectRoot, stdio: 'ignore' });
+
+    //  -----  matar el proceso al terminar el test si sigue vivo  -----
+    trackChild(t, child);
+
+    /** - `ss y ps falsos que reportan el proceso ajeno en el puerto` */
+    const fakeBin = createFakeProcessBin({ processId: child.pid, port, command: `node --eval=setTimeout(()=>{},60000); ${expectedPath}` });
+
+    //  -----  borrar el PATH falso al terminar el test  -----
+    t.after(() => {
+
+        //  -----  eliminar el directorio temporal del PATH falso  -----
+        fakeBin.remove();
+    });
+
+    /** - `resultado del stop` */
+    const { exit, output } = await runStopScript(t, {
+        scriptFile: 'stop-dev-server.js',
+        projectRoot,
+        portVariable: 'DEV_SERVER_PORT',
+        port,
+        fakeBin,
+    });
+
+    //  -----  el stop no reconoce el proceso ajeno y termina con error  -----
+    assert.equal(exit.code, 1);
+
+    //  -----  la salida avisa de que no hay instancia de este proyecto  -----
+    assert.ok(output.includes('No se encontró ninguna instancia'));
+
+    //  -----  esperar un instante para confirmar que el proceso ajeno sigue vivo  -----
+    await new Promise((resolve) => setTimeout(resolve, 200));
+
+    //  -----  el proceso ajeno no terminó ni recibió señal  -----
+    assert.equal(child.exitCode, null);
+    assert.equal(child.signalCode, null);
+});
+
+
+
+//  -----  A9: stop-dev reconoce la instancia tras una opción con valor  -----
+test('stop-dev-server reconoce la instancia tras una opción con valor', { skip: STOP_SKIP_REASON }, async (t) => {
+
+    /** - `proyecto temporal desde el que corre el stop` */
+    const projectRoot = createTempProject(t, 'spa-server-cli-stop-');
+
+    /** - `puerto libre del caso` */
+    const port = await findFreePort();
+
+    /** - `ruta del script dentro del monorepo` */
+    const serverScriptPath = path.join(projectRoot, 'packages', 'spa-server', 'src', 'dev-server.js');
+
+    //  -----  escribir el archivo de precarga que consume --require  -----
+    fs.writeFileSync(path.join(projectRoot, 'preload.js'), '// noop\n', 'utf8');
+
+    //  -----  crear la carpeta del script del servidor simulado  -----
+    fs.mkdirSync(path.dirname(serverScriptPath), { recursive: true });
+
+    //  -----  escribir el script que solo espera para simular el servidor  -----
+    fs.writeFileSync(serverScriptPath, 'setTimeout(() => {}, 60000);\n', 'utf8');
+
+    /** - `proceso hijo propio lanzado con --require antes del script` */
+    const child = spawn(process.execPath, ['--require', './preload.js', serverScriptPath], { cwd: projectRoot, stdio: 'ignore' });
+
+    //  -----  matar el proceso al terminar el test si sigue vivo  -----
+    trackChild(t, child);
+
+    /** - `ss y ps falsos que reportan el proceso hijo en el puerto` */
+    const fakeBin = createFakeProcessBin({ processId: child.pid, port, command: `node --require ./preload.js ${serverScriptPath}` });
+
+    //  -----  borrar el PATH falso al terminar el test  -----
+    t.after(() => {
+
+        //  -----  eliminar el directorio temporal del PATH falso  -----
+        fakeBin.remove();
+    });
+
+    /** - `resultado del stop` */
+    const { exit, output } = await runStopScript(t, {
+        scriptFile: 'stop-dev-server.js',
+        projectRoot,
+        portVariable: 'DEV_SERVER_PORT',
+        port,
+        fakeBin,
+    });
+
+    //  -----  el stop reconoce y termina la instancia del proyecto  -----
+    assert.equal(exit.code, 0);
+
+    //  -----  la salida confirma la parada de la instancia  -----
+    assert.ok(output.includes('Instancia de desarrollo detenida'));
+
+    //  -----  el proceso hijo terminó tras el stop  -----
+    assert.equal(await waitForChildExit(child, 5000), true);
+});
+
+
+
+//  -----  A9: stop-dev reconoce la ruta relativa  -----
+test('stop-dev-server reconoce la ruta relativa', { skip: STOP_SKIP_REASON }, async (t) => {
+
+    /** - `proyecto temporal desde el que corre el stop` */
+    const projectRoot = createTempProject(t, 'spa-server-cli-stop-');
+
+    /** - `puerto libre del caso` */
+    const port = await findFreePort();
+
+    /** - `ruta del script dentro del monorepo` */
+    const serverScriptPath = path.join(projectRoot, 'packages', 'spa-server', 'src', 'dev-server.js');
+
+    //  -----  crear la carpeta del script del servidor simulado  -----
+    fs.mkdirSync(path.dirname(serverScriptPath), { recursive: true });
+
+    //  -----  escribir el script que solo espera para simular el servidor  -----
+    fs.writeFileSync(serverScriptPath, 'setTimeout(() => {}, 60000);\n', 'utf8');
+
+    /** - `proceso hijo lanzado con la ruta relativa al proyecto` */
+    const child = spawn(process.execPath, ['packages/spa-server/src/dev-server.js'], { cwd: projectRoot, stdio: 'ignore' });
+
+    //  -----  matar el proceso al terminar el test si sigue vivo  -----
+    trackChild(t, child);
+
+    /** - `ss y ps falsos que reportan el proceso hijo en el puerto` */
+    const fakeBin = createFakeProcessBin({ processId: child.pid, port, command: 'node packages/spa-server/src/dev-server.js' });
+
+    //  -----  borrar el PATH falso al terminar el test  -----
+    t.after(() => {
+
+        //  -----  eliminar el directorio temporal del PATH falso  -----
+        fakeBin.remove();
+    });
+
+    /** - `resultado del stop` */
+    const { exit, output } = await runStopScript(t, {
+        scriptFile: 'stop-dev-server.js',
+        projectRoot,
+        portVariable: 'DEV_SERVER_PORT',
+        port,
+        fakeBin,
+    });
+
+    //  -----  el stop reconoce y termina la instancia del proyecto  -----
+    assert.equal(exit.code, 0);
+
+    //  -----  la salida confirma la parada de la instancia  -----
+    assert.ok(output.includes('Instancia de desarrollo detenida'));
+
+    //  -----  el proceso hijo terminó tras el stop  -----
+    assert.equal(await waitForChildExit(child, 5000), true);
+});
+
+
+
+//  -----  A9: stop-dev reconoce la ruta relativa con ./  -----
+test('stop-dev-server reconoce la ruta relativa con ./', { skip: STOP_SKIP_REASON }, async (t) => {
+
+    /** - `proyecto temporal desde el que corre el stop` */
+    const projectRoot = createTempProject(t, 'spa-server-cli-stop-');
+
+    /** - `puerto libre del caso` */
+    const port = await findFreePort();
+
+    /** - `ruta del script dentro del monorepo` */
+    const serverScriptPath = path.join(projectRoot, 'packages', 'spa-server', 'src', 'dev-server.js');
+
+    //  -----  crear la carpeta del script del servidor simulado  -----
+    fs.mkdirSync(path.dirname(serverScriptPath), { recursive: true });
+
+    //  -----  escribir el script que solo espera para simular el servidor  -----
+    fs.writeFileSync(serverScriptPath, 'setTimeout(() => {}, 60000);\n', 'utf8');
+
+    /** - `proceso hijo lanzado con la ruta relativa con ./` */
+    const child = spawn(process.execPath, ['./packages/spa-server/src/dev-server.js'], { cwd: projectRoot, stdio: 'ignore' });
+
+    //  -----  matar el proceso al terminar el test si sigue vivo  -----
+    trackChild(t, child);
+
+    /** - `ss y ps falsos que reportan el proceso hijo en el puerto` */
+    const fakeBin = createFakeProcessBin({ processId: child.pid, port, command: 'node ./packages/spa-server/src/dev-server.js' });
+
+    //  -----  borrar el PATH falso al terminar el test  -----
+    t.after(() => {
+
+        //  -----  eliminar el directorio temporal del PATH falso  -----
+        fakeBin.remove();
+    });
+
+    /** - `resultado del stop` */
+    const { exit, output } = await runStopScript(t, {
+        scriptFile: 'stop-dev-server.js',
+        projectRoot,
+        portVariable: 'DEV_SERVER_PORT',
+        port,
+        fakeBin,
+    });
+
+    //  -----  el stop reconoce y termina la instancia del proyecto  -----
+    assert.equal(exit.code, 0);
+
+    //  -----  la salida confirma la parada de la instancia  -----
+    assert.ok(output.includes('Instancia de desarrollo detenida'));
+
+    //  -----  el proceso hijo terminó tras el stop  -----
+    assert.equal(await waitForChildExit(child, 5000), true);
+});
+
+
+
+//  -----  A9: stop-dev reconoce la instancia tras --env-file  -----
+test('stop-dev-server reconoce la instancia tras --env-file', { skip: STOP_SKIP_REASON }, async (t) => {
+
+    /** - `proyecto temporal desde el que corre el stop` */
+    const projectRoot = createTempProject(t, 'spa-server-cli-stop-');
+
+    /** - `puerto libre del caso` */
+    const port = await findFreePort();
+
+    /** - `ruta del script dentro del monorepo` */
+    const serverScriptPath = path.join(projectRoot, 'packages', 'spa-server', 'src', 'dev-server.js');
+
+    //  -----  escribir el archivo de variables no sensible que consume --env-file  -----
+    fs.writeFileSync(path.join(projectRoot, 'vars.txt'), 'DEMO_VAR=1\n', 'utf8');
+
+    //  -----  crear la carpeta del script del servidor simulado  -----
+    fs.mkdirSync(path.dirname(serverScriptPath), { recursive: true });
+
+    //  -----  escribir el script que solo espera para simular el servidor  -----
+    fs.writeFileSync(serverScriptPath, 'setTimeout(() => {}, 60000);\n', 'utf8');
+
+    /** - `proceso hijo lanzado con --env-file separado antes del script` */
+    const child = spawn(process.execPath, ['--env-file', './vars.txt', serverScriptPath], { cwd: projectRoot, stdio: 'ignore' });
+
+    //  -----  matar el proceso al terminar el test si sigue vivo  -----
+    trackChild(t, child);
+
+    /** - `ss y ps falsos que reportan el proceso hijo en el puerto` */
+    const fakeBin = createFakeProcessBin({ processId: child.pid, port, command: `node --env-file ./vars.txt ${serverScriptPath}` });
+
+    //  -----  borrar el PATH falso al terminar el test  -----
+    t.after(() => {
+
+        //  -----  eliminar el directorio temporal del PATH falso  -----
+        fakeBin.remove();
+    });
+
+    /** - `resultado del stop` */
+    const { exit, output } = await runStopScript(t, {
+        scriptFile: 'stop-dev-server.js',
+        projectRoot,
+        portVariable: 'DEV_SERVER_PORT',
+        port,
+        fakeBin,
+    });
+
+    //  -----  el stop reconoce y termina la instancia del proyecto  -----
+    assert.equal(exit.code, 0);
+
+    //  -----  la salida confirma la parada de la instancia  -----
+    assert.ok(output.includes('Instancia de desarrollo detenida'));
+
+    //  -----  el proceso hijo terminó tras el stop  -----
+    assert.equal(await waitForChildExit(child, 5000), true);
 });
 
 

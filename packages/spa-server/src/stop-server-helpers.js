@@ -158,6 +158,48 @@ export const getProcessCwd = async (processId) => {
 
 
 /**
+ * ---------------------------------------------------
+ * -----  `readProcessArguments(processId)`  -----
+ * ---------------------------------------------------
+ * - Lee el vector exacto de argumentos de un PID desde /proc/<pid>/cmdline.
+ * - Devuelve una lista vacía si el archivo no se puede leer.
+ * @param {number} processId - PID del proceso.
+ * @return {Promise<string[]>} - Argumentos exactos del proceso sin el NUL final.
+ */
+const readProcessArguments = async (processId) => {
+
+    //  -----  intentar leer la línea de argumentos separada por NUL  -----
+    try {
+
+        /** - `contenido de /proc/<pid>/cmdline separado por NUL` */
+        const cmdline = await fs.readFile(`/proc/${processId}/cmdline`, 'utf8');
+
+        /** @type {string[]} - `argumentos del proceso separados por NUL` */
+        const argv = cmdline.split('\u0000');
+
+
+        //  -----  quitar la entrada vacía final que deja el NUL terminador  -----
+        if (argv.length > 0 && argv[argv.length - 1] === '') {
+
+            //  -----  descartar el último NUL  -----
+            argv.pop();
+        }
+
+
+        //  -----  devolver los argumentos exactos  -----
+        return argv;
+    }
+    //  -----  si no se puede leer, tratar el proceso como ajeno  -----
+    catch {
+
+        //  -----  sin argumentos legibles no hay script propio  -----
+        return [];
+    }
+};
+
+
+
+/**
  * ---------------------------------------------------------------------------
  * -----  `waitForProcessIdsToLeavePorts(ports, processIds, timeoutMs)`  -----
  * ---------------------------------------------------------------------------
@@ -200,50 +242,116 @@ export const waitForProcessIdsToLeavePorts = async (ports, processIds, timeoutMs
 
 /**
  * -----------------------------------------------------------------------
- * -----  `isOwnServerCommand(command, serverScripts, projectRoot)`  -----
+ * -----  `isOwnServerCommand(argv, serverScripts, projectRoot)`  -----
  * -----------------------------------------------------------------------
  * - Comprueba si el script ejecutado por el proceso es uno de los aceptados del proyecto.
- * - Toma el primer argumento tras el ejecutable y sus opciones; no busca subcadenas.
- * @param {string} command - Línea de comandos del proceso.
+ * - Recorre el argv exacto saltando opciones y sus valores; eval o print ejecutan código en línea, nunca un script.
+ * @param {string[]} argv - Argumentos exactos del proceso leídos de `/proc/<pid>/cmdline`.
  * @param {string[]} serverScripts - Rutas de los scripts aceptados, relativas a la raíz del proyecto.
  * @param {string} projectRoot - Directorio del proyecto.
  * @return {boolean} - `true` si el script ejecutado es una ruta aceptada del proyecto.
  */
-const isOwnServerCommand = (command, serverScripts, projectRoot) => {
+const isOwnServerCommand = (argv, serverScripts, projectRoot) => {
 
-    /** - `ejecutable y argumentos separados del comando` */
-    const commandMatch = command.trim().match(/^\S+\s+([\s\S]+)$/);
+    /** @type {Set<string>} - `opciones de Node que consumen un valor en el argumento siguiente` */
+    const valueTakingOptions = new Set([
+        '--require',
+        '--import',
+        '--loader',
+        '--experimental-loader',
+        '--conditions',
+        '--input-type',
+        '--env-file',
+        '--env-file-if-exists',
+        '--title',
+        '--watch-path',
+        '--inspect-port',
+        '--debug-port',
+        '--openssl-config',
+        '--icu-data-dir',
+        '--diagnostic-dir',
+        '--redirect-warnings',
+        '--report-dir',
+        '--report-filename',
+        '--report-signal',
+        '--trace-event-file-pattern',
+        '--trace-event-categories',
+        '--v8-pool-size',
+        '--dns-result-order',
+        '--test-reporter',
+        '--test-reporter-destination',
+        '--test-name-pattern',
+        '--test-skip-pattern',
+        '--test-timeout',
+        '--localstorage-file',
+        '--disable-warning',
+    ]);
 
-    //  -----  sin ejecutable y argumentos no hay script que comparar  -----
-    if (commandMatch === null) {
+    /** - `índice del argumento que se está recorriendo` */
+    let index = 1;
 
-        //  -----  el comando no tiene argumentos  -----
-        return false;
+
+    //  -----  recorrer los argumentos del proceso hasta encontrar el script  -----
+    while (index < argv.length) {
+
+        /** - `argumento actual del vector` */
+        const argument = argv[index];
+
+
+        //  -----  una opción de evaluación o impresión ejecuta código en línea, nunca un script  -----
+        if (
+            argument === '-e'
+            || argument === '--eval'
+            || argument.startsWith('--eval=')
+            || (argument.startsWith('-e') && !argument.startsWith('--'))
+            || argument === '-p'
+            || argument === '--print'
+            || argument.startsWith('--print=')
+            || (argument.startsWith('-p') && !argument.startsWith('--'))
+        ) {
+
+            //  -----  el código en línea no puede ser el script del proyecto  -----
+            return false;
+        }
+
+
+        //  -----  el primer argumento que no es opción es el script ejecutado  -----
+        if (!argument.startsWith('-')) {
+
+            //  -----  comparar por ruta resuelta exacta contra las rutas aceptadas  -----
+            return serverScripts.some((scriptPath) => path.resolve(projectRoot, argument) === path.resolve(projectRoot, scriptPath));
+        }
+
+
+        //  -----  las opciones con valor pegado no consumen el argumento siguiente  -----
+        if (argument.includes('=') || ((argument.startsWith('-r') || argument.startsWith('-C')) && argument.length > 2)) {
+
+            //  -----  avanzar solo la opción actual  -----
+            index += 1;
+
+            //  -----  pasar al siguiente argumento  -----
+            continue;
+        }
+
+
+        //  -----  las opciones con valor separado consumen la opción y su valor  -----
+        if (argument === '-r' || argument === '-C' || valueTakingOptions.has(argument)) {
+
+            //  -----  avanzar la opción y su valor  -----
+            index += 2;
+
+            //  -----  pasar al siguiente argumento  -----
+            continue;
+        }
+
+
+        //  -----  cualquier otra opción es un indicador sin valor  -----
+        index += 1;
     }
 
-    /** - `argumentos tras el ejecutable con las opciones iniciales quitadas` */
-    const argumentsText = commandMatch[1].trim().replace(/^(?:-\S+\s+)+/, '').trim();
 
-    //  -----  el script ejecutado debe empezar por una ruta aceptada  -----
-    return serverScripts.some((scriptPath) => {
-
-        /** @type {string[]} - `formas aceptadas de la ruta: absoluta, relativa y con ./` */
-        const acceptedPaths = [
-            path.resolve(projectRoot, scriptPath),
-            scriptPath,
-            `./${scriptPath}`,
-        ];
-
-        //  -----  la ruta aceptada debe ser el inicio del script ejecutado  -----
-        return acceptedPaths.some((acceptedPath) => {
-
-            /** - `carácter que sigue a la ruta aceptada, vacío al final` */
-            const afterChar = argumentsText[acceptedPath.length] ?? '';
-
-            //  -----  vale si empieza por la ruta y acaba en fin o espacio/tab  -----
-            return argumentsText.startsWith(acceptedPath) && (afterChar === '' || afterChar === ' ' || afterChar === '\t');
-        });
-    });
+    //  -----  sin argumento de script el proceso no es la instancia del proyecto  -----
+    return false;
 };
 
 
@@ -289,6 +397,9 @@ export const stopServerInstance = async (options) => {
     //  -----  clasificar cada proceso como propio o ajeno  -----
     for (const processId of processIds) {
 
+        /** - `argumentos exactos del proceso leídos de /proc` */
+        const argv = await readProcessArguments(processId);
+
         /** - `comando completo del proceso` */
         const command = await getProcessCommand(processId);
 
@@ -297,7 +408,7 @@ export const stopServerInstance = async (options) => {
 
 
         //  -----  solo cuenta como propia la instancia del servidor de este proyecto  -----
-        if (isOwnServerCommand(command, serverScripts, projectRoot) && cwd === projectRoot) {
+        if (isOwnServerCommand(argv, serverScripts, projectRoot) && cwd === projectRoot) {
 
             //  -----  guardar el pid como instancia propia  -----
             ownProcessIds.push(processId);
