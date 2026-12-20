@@ -52,7 +52,7 @@ Fuera de la carpeta: `references/arquitectura/01-publicacion-npm-y-starter.md`, 
 
 **T1 — rama y documentos.** Rama `feat/spa-server-publicacion-npm`, SPEC 22, este plan y `odd/tasks/22-publicacion-spa-server.md` con mirror en Engram.
 
-**T2 — suite de caracterización.** `test/site-base.test.js` (A1, A2) con import por URL con query para tener instancia nueva y `document` simulado; `test/engine-shell.test.js` (A3); `test/find-available-port.test.js` (A4); `test/stop-server-helpers.test.js` (A6, Linux) con `ss`/`ps` falsos; `test/cli.test.js` (A7–A9, A10) con subprocesos, proyecto temporal y puertos efímeros. Se conserva `test/project-api.test.js` (A5). El script `test` del paquete no cambia y el filtro de la raíz ya existe.
+**T2 — suite de caracterización.** `test/site-base.test.js` (A1, A2) con import por URL con query para tener instancia nueva y `document` simulado; `test/engine-shell.test.js` (A3); `test/find-available-port.test.js` (A4); `test/stop-server-helpers.test.js` (A6, Linux) con `ss`/`ps` falsos; `test/cli.test.js` (A7–A9, A10) con subprocesos, proyecto temporal y puertos efímeros. Se conserva `test/project-api.test.js` (A5). El script `test` del paquete pasa de `node --test` a `node --test 'test/*.test.js'` (igual que `vanilla-spa-core` y `spa-loading-effect`) para que el runner no ejecute `test/helpers/` como tests; el filtro de la raíz ya existe.
 
 **T3 — versión del logger.** `version: '0.1.0'` en los cinco `createLogger` de `src/`; A10 pasa a verde.
 

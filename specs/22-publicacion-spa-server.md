@@ -68,7 +68,7 @@ packages/spa-server/
 
 ### Infraestructura de test
 
-- `node --test` como hoy (el script `test` del paquete ya existe y no cambia).
+- `node --test 'test/*.test.js'`: el script `test` del paquete pasa del `node --test` pelado al glob, igual que `vanilla-spa-core` y `spa-loading-effect`; sin el glob el runner también ejecuta `test/helpers/` como si fueran tests.
 - **Sin `devDependency` nueva**: la rama navegador de `site-base.js` solo lee `document.baseURI` y se cubre con un `document` simulado (`globalThis.document = { baseURI }`), no hace falta `jsdom`.
 - `site-base.js` evalúa `SITE_BASE` al importarse: cada caso se importa con una URL distinta (`new URL('../src/site-base.js?caso=N', import.meta.url)`) para obtener una instancia nueva, y el `globalThis.document` simulado se borra en `after` de cada caso.
 - Los helpers de stop usan `ss`, `ps` y `/proc`: se saltean fuera de Linux con `{ skip: process.platform !== 'linux' }`.
@@ -83,7 +83,7 @@ packages/spa-server/
 - **A5** — `src/project-api.js`: se conservan los 4 tests actuales de `test/project-api.test.js` (`null` sin `api/src/app.js`, fábrica con `createApp`, error de contrato sin `createApp`, error con contexto ante import roto).
 - **A6** — `src/stop-server-helpers.js` (Linux): `getProcessIdsListeningOnPorts` devuelve el pid de este proceso cuando escucha en un puerto local y `[]` en un puerto libre; `getProcessCommand(process.pid)` contiene la línea de comandos del proceso; `getProcessCwd(process.pid)` es `process.cwd()`; `waitForProcessIdsToLeavePorts` resuelve cuando el puerto se libera; `stopServerInstance` sin pids registra el aviso y vuelve sin llamar a `process.exit`.
 - **A7** — `src/preview-server.js` como subproceso sobre un proyecto temporal con `dist/index.html`: sirve ese HTML en `/`, responde el mismo `index.html` en una ruta desconocida (fallback SPA) y, sin `dist/`, sale con código 1 y registra el error. No se usa `--open`.
-- **A8** — `src/dev-server.js` como subproceso: con `DEV_SERVER_PORT=abc` sale con código 1 y el error de puerto inválido de A4 en la salida. El arranque completo con BrowserSync no se levanta en la suite.
+- **A8** — `src/dev-server.js` como subproceso: con `DEV_SERVER_PORT=abc` (que `Number()` convierte a `NaN`) sale con código 1 y `DEV_SERVER_PORT no es un puerto válido (NaN). Usa un entero entre 1 y 65535.` en la salida, con el prefijo `[spa-server/dev-server]`. El arranque completo con BrowserSync no se levanta en la suite.
 - **A9** — `src/stop-dev-server.js` y `src/stop-preview-server.js` como subproceso con el `PATH` falso: sin ningún proceso en el rango salen con código 0; con un proceso hijo real cuyo comando es `node <tmp>/node_modules/@antonydevtech/spa-server/src/<script>.js` y `cwd` igual al del stop, lo reconocen, lo terminan y salen con código 0. El mismo caso con la ruta del monorepo (`packages/spa-server/src/<script>.js`) sigue funcionando. **Rojo antes del arreglo de S3.**
 - **A10** — Los cinco `createLogger` usan `version: '0.1.0'`, igual que la versión del paquete, con el scope `spa-server/<archivo>` que ya tienen (`dev-server`, `preview-server`, `stop-dev-server`, `stop-preview-server`, `stop-server-helpers`). `src/` sigue sin `console.*`. **Rojo antes de S2.**
 
