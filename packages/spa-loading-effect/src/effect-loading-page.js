@@ -1,7 +1,7 @@
 /*
-    *  ------------------------------------------------------------------------------------  *
+    *  -------------------------------------------------------------------------------------------------  *
     *  -----  effect-loading-page.js  --  /packages/spa-loading-effect/src/effect-loading-page.js  -----  *
-    *  ------------------------------------------------------------------------------------  *
+    *  -------------------------------------------------------------------------------------------------  *
 */
 
 
@@ -11,6 +11,17 @@
 
 //  -----  tipos de espera de la primera ruta  -----
 /// <reference path="../types/spa-route-loaded-options.d.js" />
+
+//  -----  logger de desarrollo del paquete  -----
+import { createLogger } from '@antonydevtech/dev-logger';
+
+
+
+/** - `logger del efecto de carga` */
+const log = createLogger({
+    scope: 'spa-loading-effect/effect-loading-page',
+    version: '0.1.0',
+});
 
 
 
@@ -25,14 +36,8 @@ export const effectLoadingPage = () => {
     /** @type {Window & { __spaFirstRouteLoaded?: boolean }} - `ventana con la marca de la primera ruta` */
     const browserWindow = window;
 
-    //  -----  separar el aviso en consola  -----
-    console.log('\n');
-
-    //  -----  avisar de que el efecto de carga arranca  -----
-    console.warn('-----  effect-loading-page.js  -----');
-
-    //  -----  separar el aviso en consola  -----
-    console.log('\n');
+    //  -----  anunciar el arranque del efecto  -----
+    log.banner('cargado');
 
 
     /**
@@ -129,8 +134,8 @@ export const effectLoadingPage = () => {
              */
             const onRouteLoadError = (event) => {
 
-                //  -----  escribir el fallo en consola  -----
-                console.error('Error en carga inicial de ruta SPA:', event);
+                //  -----  registrar el fallo de la carga inicial  -----
+                log.error('Error en carga inicial de ruta SPA:', event);
 
                 //  -----  resolver la espera para no bloquear el loader  -----
                 resolveOnce();
@@ -141,7 +146,7 @@ export const effectLoadingPage = () => {
             const timeoutId = setTimeout(() => {
 
                 //  -----  avisar de que se agotó la espera  -----
-                console.warn(`Timeout esperando primera ruta SPA (${timeoutMs}ms). Se oculta el loader por fallback.`);
+                log.warn(`Timeout esperando primera ruta SPA (${timeoutMs}ms). Se oculta el loader por fallback.`);
 
                 //  -----  resolver la espera por tiempo límite  -----
                 resolveOnce();
@@ -186,7 +191,6 @@ export const effectLoadingPage = () => {
      * -----  `runLoadingEffect()`  -----
      * ----------------------------------
      * - `Oculta el loader cuando la primera ruta ya está lista`
-     * 
      * `@async`
      * @return {Promise<void>} - `Termina cuando el loader empieza a desaparecer`.
      */
@@ -208,8 +212,8 @@ export const effectLoadingPage = () => {
         //  -----  si falta el loader o el layout, salir  -----
         if (!loader || !layout) {
 
-            //  -----  avisar de que el DOM no tiene los nodos  -----
-            console.error('Loader o layout no encontrado en el DOM');
+            //  -----  registrar que el dom no tiene los nodos  -----
+            log.error('Loader o layout no encontrado en el DOM');
 
             //  -----  no seguir con el efecto  -----
             return;
@@ -246,13 +250,11 @@ export const effectLoadingPage = () => {
 
     
     //  -----  arrancar el efecto y registrar un fallo  -----
-    runLoadingEffect().catch((
-        /** @type {unknown} - `fallo del efecto de carga` */
-        error
-    ) => {
+    runLoadingEffect()
+        .catch(( /** @type {unknown} - `fallo del efecto de carga` */  error ) => {
 
-        //  -----  escribir el fallo en consola  -----
-        console.error('Error en runLoadingEffect:', error);
+        //  -----  registrar el fallo del efecto  -----
+        log.error('Error en runLoadingEffect:', error);
 
     });
 

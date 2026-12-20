@@ -1,16 +1,47 @@
 {
     "name": "@antonydevtech/spa-loading-effect",
-    "version": "0.0.0",
-    "private": true,
-    "description": "Loader inicial de la SPA (#loader / #layout) para el navegador (piloto del workspace)",
+    "version": "0.1.0",
+    "description": "Loader inicial de la SPA para el navegador: effectLoadingPage() funde #loader y #layout cuando carga la primera ruta",
+    "keywords": [
+        "spa",
+        "loader",
+        "loading-effect",
+        "fade",
+        "import-maps",
+        "browser"
+    ],
+    "author": "Antonio Francisco Cutillas García",
+    "license": "ISC",
     "type": "module",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/AntoniCut/mis-frameworks-spa--framework-spa-with-jquery-and-vanilla.git",
+        "directory": "packages/spa-loading-effect"
+    },
     "exports": {
         "./package.json": "./package.json",
         ".": "./src/effect-loading-page.js",
         "./effect-loading-page.js": "./src/effect-loading-page.js"
     },
+    "files": [
+        "src",
+        "types",
+        "README.md",
+        "LICENSE"
+    ],
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "test": "node --test 'test/*.test.js'"
+    },
     "engines": {
         "node": ">=24.0.0"
     },
-    "license": "ISC"
+    "dependencies": {
+        "@antonydevtech/dev-logger": "workspace:*"
+    },
+    "devDependencies": {
+        "jsdom": "^31.2.0"
+    }
 }

@@ -169,7 +169,15 @@ importers:
         specifier: 'catalog:'
         version: 4.3.0
 
-  packages/spa-loading-effect: {}
+  packages/spa-loading-effect:
+    dependencies:
+      '@antonydevtech/dev-logger':
+        specifier: workspace:*
+        version: link:../dev-logger
+    devDependencies:
+      jsdom:
+        specifier: ^31.2.0
+        version: 31.2.0
 
   packages/spa-server:
     dependencies:
