@@ -34,7 +34,7 @@ import { createLogger } from '@antonydevtech/dev-logger';
 /** - `logger del servidor de preview` */
 const log = createLogger({
     scope: 'spa-server/preview-server',
-    version: '0.0.0',
+    version: '0.1.0',
 });
 
 

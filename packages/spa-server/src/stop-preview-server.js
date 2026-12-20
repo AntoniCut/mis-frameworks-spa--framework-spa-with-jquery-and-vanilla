@@ -17,7 +17,7 @@ import { createLogger } from '@antonydevtech/dev-logger';
 /** - `logger del cierre del preview` */
 const log = createLogger({
     scope: 'spa-server/stop-preview-server',
-    version: '0.0.0',
+    version: '0.1.0',
 });
 
 

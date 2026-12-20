@@ -17,7 +17,7 @@ import { createLogger } from '@antonydevtech/dev-logger';
 /** - `logger del cierre del servidor de desarrollo` */
 const log = createLogger({
     scope: 'spa-server/stop-dev-server',
-    version: '0.0.0',
+    version: '0.1.0',
 });
 
 
