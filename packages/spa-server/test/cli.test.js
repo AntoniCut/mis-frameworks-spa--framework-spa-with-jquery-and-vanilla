@@ -1027,6 +1027,59 @@ test('stop-dev-server reconoce la ruta del proyecto con espacios', { skip: STOP_
 
 
 
+//  -----  A9: stop-dev no mata un proceso ajeno con la ruta propia como argumento de datos  -----
+test('stop-dev-server no detiene un proceso ajeno con la ruta propia como argumento de datos', { skip: STOP_SKIP_REASON }, async (t) => {
+
+    /** - `proyecto temporal desde el que corre el stop` */
+    const projectRoot = createTempProject(t, 'spa-server-cli-stop-');
+
+    /** - `puerto libre del caso` */
+    const port = await findFreePort();
+
+    /** - `ruta propia instalada usada como argumento de datos sin comillas` */
+    const expectedPath = path.join(projectRoot, 'node_modules', '@antonydevtech', 'spa-server', 'src', 'dev-server.js');
+
+    /** - `proceso hijo ajeno con la ruta propia como argumento de datos` */
+    const child = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000);', expectedPath], { cwd: projectRoot, stdio: 'ignore' });
+
+    //  -----  matar el proceso al terminar el test si sigue vivo  -----
+    trackChild(t, child);
+
+    /** - `ss y ps falsos que reportan el proceso ajeno en el puerto` */
+    const fakeBin = createFakeProcessBin({ processId: child.pid, port, command: `node -e setTimeout(() => {}, 60000); ${expectedPath}` });
+
+    //  -----  borrar el PATH falso al terminar el test  -----
+    t.after(() => {
+
+        //  -----  eliminar el directorio temporal del PATH falso  -----
+        fakeBin.remove();
+    });
+
+    /** - `resultado del stop` */
+    const { exit, output } = await runStopScript(t, {
+        scriptFile: 'stop-dev-server.js',
+        projectRoot,
+        portVariable: 'DEV_SERVER_PORT',
+        port,
+        fakeBin,
+    });
+
+    //  -----  el stop no reconoce el proceso ajeno y termina con error  -----
+    assert.equal(exit.code, 1);
+
+    //  -----  la salida avisa de que no hay instancia de este proyecto  -----
+    assert.ok(output.includes('No se encontró ninguna instancia'));
+
+    //  -----  esperar un instante para confirmar que el proceso ajeno sigue vivo  -----
+    await new Promise((resolve) => setTimeout(resolve, 200));
+
+    //  -----  el proceso ajeno no terminó ni recibió señal  -----
+    assert.equal(child.exitCode, null);
+    assert.equal(child.signalCode, null);
+});
+
+
+
 //  -----  A10: versión y scope del logger en los cinco archivos  -----
 test('los cinco createLogger usan version 0.1.0 con su scope', () => {
 

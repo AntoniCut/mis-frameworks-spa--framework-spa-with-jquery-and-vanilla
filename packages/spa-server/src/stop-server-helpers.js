@@ -199,86 +199,32 @@ export const waitForProcessIdsToLeavePorts = async (ports, processIds, timeoutMs
 
 
 /**
- * ---------------------------------------------------------------
- * -----  `hasExactPathOccurrence(command, expectedPath)`  -----
- * ---------------------------------------------------------------
- * - Comprueba si la ruta aparece en el comando delimitada por inicio o espacio.
- * - Rechaza la ruta entre comillas o pegada a otra ruta.
- * @param {string} command - Línea de comandos del proceso.
- * @param {string} expectedPath - Ruta exacta que se busca.
- * @return {boolean} - `true` si la ruta aparece con límites de espacio o extremos.
- */
-const hasExactPathOccurrence = (command, expectedPath) => {
-
-    /** - `índice desde el que continúa la búsqueda de la ruta` */
-    let searchFrom = 0;
-
-
-    //  -----  recorrer todas las apariciones de la ruta en el comando  -----
-    while (searchFrom <= command.length) {
-
-        /** - `posición de la siguiente aparición de la ruta` */
-        const foundAt = command.indexOf(expectedPath, searchFrom);
-
-
-        //  -----  si no quedan apariciones, la ruta no está en el comando  -----
-        if (foundAt === -1) {
-
-            //  -----  no se encontró la ruta exacta  -----
-            return false;
-        }
-
-
-        /** - `carácter anterior a la aparición, vacío al inicio` */
-        const beforeChar = foundAt === 0 ? '' : command[foundAt - 1];
-
-        /** - `índice inmediatamente posterior a la aparición` */
-        const afterIndex = foundAt + expectedPath.length;
-
-        /** - `carácter posterior a la aparición, vacío al final` */
-        const afterChar = afterIndex === command.length ? '' : command[afterIndex];
-
-        /** - `indica si el límite izquierdo es inicio o espacio` */
-        const startsAtBoundary = foundAt === 0 || beforeChar === ' ' || beforeChar === '\t';
-
-        /** - `indica si el límite derecho es fin o espacio` */
-        const endsAtBoundary = afterIndex === command.length || afterChar === ' ' || afterChar === '\t';
-
-
-        //  -----  la ruta cuenta si ambos límites son válidos  -----
-        if (startsAtBoundary && endsAtBoundary) {
-
-            //  -----  la ruta exacta está delimitada en el comando  -----
-            return true;
-        }
-
-
-        //  -----  avanzar a la siguiente posición tras la aparición fallida  -----
-        searchFrom = foundAt + 1;
-    }
-
-
-    //  -----  sin límites válidos la ruta no cuenta  -----
-    return false;
-};
-
-
-
-/**
  * -----------------------------------------------------------------------
  * -----  `isOwnServerCommand(command, serverScripts, projectRoot)`  -----
  * -----------------------------------------------------------------------
- * - Comprueba si el comando contiene una ruta aceptada del script del proyecto.
- * - Acepta la ruta absoluta, la relativa al proyecto y la relativa con `./`,
- *   delimitadas por inicio o espacio; no cuentan comillas ni subcadenas.
+ * - Comprueba si el script ejecutado por el proceso es uno de los aceptados del proyecto.
+ * - Toma el primer argumento tras el ejecutable y sus opciones; no busca subcadenas.
  * @param {string} command - Línea de comandos del proceso.
  * @param {string[]} serverScripts - Rutas de los scripts aceptados, relativas a la raíz del proyecto.
  * @param {string} projectRoot - Directorio del proyecto.
- * @return {boolean} - `true` si el comando contiene una ruta aceptada delimitada.
+ * @return {boolean} - `true` si el script ejecutado es una ruta aceptada del proyecto.
  */
 const isOwnServerCommand = (command, serverScripts, projectRoot) => {
 
-    //  -----  comprobar cada script aceptado con sus formas de ruta válidas  -----
+    /** - `ejecutable y argumentos separados del comando` */
+    const commandMatch = command.trim().match(/^\S+\s+([\s\S]+)$/);
+
+    //  -----  sin ejecutable y argumentos no hay script que comparar  -----
+    if (commandMatch === null) {
+
+        //  -----  el comando no tiene argumentos  -----
+        return false;
+    }
+
+    /** - `argumentos tras el ejecutable con las opciones iniciales quitadas` */
+    const argumentsText = commandMatch[1].trim().replace(/^(?:-\S+\s+)+/, '').trim();
+
+    //  -----  el script ejecutado debe empezar por una ruta aceptada  -----
     return serverScripts.some((scriptPath) => {
 
         /** @type {string[]} - `formas aceptadas de la ruta: absoluta, relativa y con ./` */
@@ -288,8 +234,15 @@ const isOwnServerCommand = (command, serverScripts, projectRoot) => {
             `./${scriptPath}`,
         ];
 
-        //  -----  la ruta cuenta si alguna de sus formas aparece delimitada  -----
-        return acceptedPaths.some((acceptedPath) => hasExactPathOccurrence(command, acceptedPath));
+        //  -----  la ruta aceptada debe ser el inicio del script ejecutado  -----
+        return acceptedPaths.some((acceptedPath) => {
+
+            /** - `carácter que sigue a la ruta aceptada, vacío al final` */
+            const afterChar = argumentsText[acceptedPath.length] ?? '';
+
+            //  -----  vale si empieza por la ruta y acaba en fin o espacio/tab  -----
+            return argumentsText.startsWith(acceptedPath) && (afterChar === '' || afterChar === ' ' || afterChar === '\t');
+        });
     });
 };
 
