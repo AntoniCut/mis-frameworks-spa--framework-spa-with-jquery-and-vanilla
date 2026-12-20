@@ -46,6 +46,11 @@ const LOGGER_FILES = [
     ['stop-server-helpers.js', 'spa-server/stop-server-helpers'],
 ];
 
+/** - `motivo para saltear los tests de parada fuera de linux` */
+const STOP_SKIP_REASON = process.platform !== 'linux'
+    ? 'solo linux: los stop scripts usan ss, ps, /proc y ejecutables falsos POSIX'
+    : false;
+
 
 
 /**
@@ -341,6 +346,64 @@ const waitForChildExit = (child, timeoutMs) => new Promise((resolve) => {
 
 
 /**
+ * ------------------------------------------------------------------------
+ * -----  `waitForExit(t, exitPromise, child, timeoutMs, readOutput)`  -----
+ * ------------------------------------------------------------------------
+ * - Espera la terminación de un proceso hijo con un tiempo límite acotado.
+ * - Si agota el tiempo, mata el proceso con SIGKILL, lo recolecta y falla el test con la salida recogida.
+ * @param {import('node:test').TestContext} t - Contexto del test.
+ * @param {Promise<{ code: number | null, signal: string | null }>} exitPromise - Promesa de terminación del proceso.
+ * @param {import('node:child_process').ChildProcess} child - Proceso hijo que se espera.
+ * @param {number} [timeoutMs] - Tiempo máximo de espera en milisegundos.
+ * @param {() => string} [readOutput] - Lector de la salida acumulada del proceso.
+ * @return {Promise<{ code: number | null, signal: string | null }>} - `Terminación observada del proceso`.
+ */
+const waitForExit = (t, exitPromise, child, timeoutMs = 10000, readOutput = () => '') => {
+
+    //  -----  asegurar que el proceso se mate al terminar el test si quedó vivo  -----
+    trackChild(t, child);
+
+    //  -----  esperar la terminación con un temporizador acotado  -----
+    return new Promise((resolve, reject) => {
+
+        /** - `indica si la espera agotó su tiempo límite` */
+        let timedOut = false;
+
+        /** - `temporizador que dispara la muerte del proceso al agotarse el tiempo` */
+        const timer = setTimeout(() => {
+
+            //  -----  marcar que la espera agotó su tiempo límite  -----
+            timedOut = true;
+
+            //  -----  forzar la muerte del proceso hijo  -----
+            child.kill('SIGKILL');
+        }, timeoutMs);
+
+        //  -----  resolver cuando el proceso termine  -----
+        exitPromise.then((exit) => {
+
+            //  -----  cancelar el temporizador de la espera  -----
+            clearTimeout(timer);
+
+            //  -----  si la espera agotó su tiempo límite, fallar con la salida recogida  -----
+            if (timedOut) {
+
+                //  -----  fallar el test con un error de aserción y la salida del proceso  -----
+                reject(new assert.AssertionError({ message: `El proceso no terminó en ${timeoutMs} ms. Salida recogida:\n${readOutput()}` }));
+
+                //  -----  terminar el manejador  -----
+                return;
+            }
+
+            //  -----  devolver la terminación observada  -----
+            resolve(exit);
+        });
+    });
+};
+
+
+
+/**
  * -----------------------------------------
  * -----  `runStopScript(t, options)`  -----
  * -----------------------------------------
@@ -367,11 +430,70 @@ const runStopScript = async (t, options) => {
     //  -----  matar el stop al terminar el test si quedó vivo  -----
     trackChild(t, stop.child);
 
-    //  -----  esperar a que el stop termine  -----
-    const exit = await stop.exitPromise;
+    //  -----  esperar a que el stop termine con un tiempo límite  -----
+    const exit = await waitForExit(t, stop.exitPromise, stop.child, 10000, stop.readOutput);
 
     //  -----  devolver el código, la señal y la salida  -----
     return { exit, output: stop.readOutput() };
+};
+
+
+
+/**
+ * ----------------------------------------------------------------
+ * -----  `assertForeignProcessSurvives(t, options)`  -----
+ * ----------------------------------------------------------------
+ * - Comprueba que un stop no mata un proceso ajeno con una ruta parecida.
+ * - El proceso ajeno corre desde el mismo proyecto y el `ss` falso lo reporta en el puerto.
+ * @param {import('node:test').TestContext} t - Contexto del test.
+ * @param {{ scriptFile: string, projectRoot: string, portVariable: string, foreignScriptPath: string }} options - Stop, proyecto, variable de puerto y ruta parecida del proceso ajeno.
+ * @return {Promise<void>}
+ */
+const assertForeignProcessSurvives = async (t, options) => {
+
+    /** - `stop, proyecto, variable de puerto y ruta parecida del proceso ajeno` */
+    const { scriptFile, projectRoot, portVariable, foreignScriptPath } = options;
+
+    /** - `puerto libre del caso` */
+    const port = await findFreePort();
+
+    /** - `proceso hijo ajeno que simula el servidor en marcha` */
+    const child = spawnServerProcess(t, projectRoot, foreignScriptPath);
+
+    /** - `ss y ps falsos que reportan el proceso ajeno en el puerto` */
+    const fakeBin = createFakeProcessBin({ processId: child.pid, port, command: `node ${foreignScriptPath}` });
+
+    //  -----  borrar el PATH falso al terminar el test  -----
+    t.after(() => {
+
+        //  -----  eliminar el directorio temporal del PATH falso  -----
+        fakeBin.remove();
+    });
+
+    /** - `resultado del stop` */
+    const { exit, output } = await runStopScript(t, {
+        scriptFile,
+        projectRoot,
+        portVariable,
+        port,
+        fakeBin,
+    });
+
+    //  -----  el stop no reconoce el proceso ajeno y termina con error  -----
+    assert.equal(exit.code, 1);
+
+    //  -----  la salida avisa de que no hay instancia de este proyecto  -----
+    assert.ok(output.includes('No se encontró ninguna instancia'));
+
+    //  -----  la salida lista el pid del proceso ajeno  -----
+    assert.ok(output.includes(`- PID ${child.pid}:`));
+
+    //  -----  esperar un instante para confirmar que el proceso ajeno sigue vivo  -----
+    await new Promise((resolve) => setTimeout(resolve, 200));
+
+    //  -----  el proceso ajeno no terminó ni recibió señal  -----
+    assert.equal(child.exitCode, null);
+    assert.equal(child.signalCode, null);
 };
 
 
@@ -423,8 +545,8 @@ test('preview-server sirve dist/index.html en / y en una ruta desconocida', asyn
     //  -----  pedir la parada ordenada del preview  -----
     preview.child.kill('SIGTERM');
 
-    /** - `código y señal de salida del preview` */
-    const exit = await preview.exitPromise;
+    /** - `resultado de la terminación del preview` */
+    const exit = await waitForExit(t, preview.exitPromise, preview.child, 10000, preview.readOutput);
 
     //  -----  el preview termina sin error  -----
     assert.equal(exit.code, 0);
@@ -444,8 +566,11 @@ test('preview-server sin dist sale con código 1 y registra el error', async (t)
     /** - `proceso del preview en marcha` */
     const preview = startScript('preview-server.js', { cwd: projectRoot, env });
 
-    //  -----  esperar a que el preview termine  -----
-    const exit = await preview.exitPromise;
+    //  -----  matar el preview al terminar el test si sigue vivo  -----
+    trackChild(t, preview.child);
+
+    //  -----  esperar a que el preview termine con un tiempo límite  -----
+    const exit = await waitForExit(t, preview.exitPromise, preview.child, 10000, preview.readOutput);
 
     /** - `texto acumulado de stdout y stderr` */
     const output = preview.readOutput();
@@ -475,8 +600,11 @@ test('dev-server con DEV_SERVER_PORT inválido sale con código 1 y el error de 
     /** - `proceso del dev-server en marcha` */
     const devServer = startScript('dev-server.js', { cwd: projectRoot, env });
 
-    //  -----  esperar a que el dev-server termine  -----
-    const exit = await devServer.exitPromise;
+    //  -----  matar el dev-server al terminar el test si sigue vivo  -----
+    trackChild(t, devServer.child);
+
+    //  -----  esperar a que el dev-server termine con un tiempo límite  -----
+    const exit = await waitForExit(t, devServer.exitPromise, devServer.child, 10000, devServer.readOutput);
 
     /** - `texto acumulado de stdout y stderr` */
     const output = devServer.readOutput();
@@ -492,7 +620,7 @@ test('dev-server con DEV_SERVER_PORT inválido sale con código 1 y el error de 
 
 
 //  -----  A9: stop-dev sin proceso  -----
-test('stop-dev-server sin proceso sale con código 0 y avisa de que no hay instancia', async (t) => {
+test('stop-dev-server sin proceso sale con código 0 y avisa de que no hay instancia', { skip: STOP_SKIP_REASON }, async (t) => {
 
     /** - `proyecto temporal desde el que corre el stop` */
     const projectRoot = createTempProject(t, 'spa-server-cli-stop-');
@@ -529,7 +657,7 @@ test('stop-dev-server sin proceso sale con código 0 y avisa de que no hay insta
 
 
 //  -----  A9: stop-preview sin proceso  -----
-test('stop-preview-server sin proceso sale con código 0 y avisa de que no hay instancia', async (t) => {
+test('stop-preview-server sin proceso sale con código 0 y avisa de que no hay instancia', { skip: STOP_SKIP_REASON }, async (t) => {
 
     /** - `proyecto temporal desde el que corre el stop` */
     const projectRoot = createTempProject(t, 'spa-server-cli-stop-');
@@ -566,7 +694,7 @@ test('stop-preview-server sin proceso sale con código 0 y avisa de que no hay i
 
 
 //  -----  A9: stop-preview con la ruta instalada  -----
-test('stop-preview-server detiene la instancia lanzada desde la ruta instalada', async (t) => {
+test('stop-preview-server detiene la instancia lanzada desde la ruta instalada', { skip: STOP_SKIP_REASON }, async (t) => {
 
     /** - `proyecto temporal desde el que corre el stop` */
     const projectRoot = createTempProject(t, 'spa-server-cli-stop-');
@@ -612,7 +740,7 @@ test('stop-preview-server detiene la instancia lanzada desde la ruta instalada',
 
 
 //  -----  A9: stop-dev con la ruta instalada  -----
-test('stop-dev-server detiene la instancia lanzada desde la ruta instalada', async (t) => {
+test('stop-dev-server detiene la instancia lanzada desde la ruta instalada', { skip: STOP_SKIP_REASON }, async (t) => {
 
     /** - `proyecto temporal desde el que corre el stop` */
     const projectRoot = createTempProject(t, 'spa-server-cli-stop-');
@@ -658,7 +786,7 @@ test('stop-dev-server detiene la instancia lanzada desde la ruta instalada', asy
 
 
 //  -----  A9: stop-preview con la ruta del monorepo  -----
-test('stop-preview-server detiene la instancia lanzada desde la ruta del monorepo', async (t) => {
+test('stop-preview-server detiene la instancia lanzada desde la ruta del monorepo', { skip: STOP_SKIP_REASON }, async (t) => {
 
     /** - `proyecto temporal desde el que corre el stop` */
     const projectRoot = createTempProject(t, 'spa-server-cli-stop-');
@@ -704,7 +832,7 @@ test('stop-preview-server detiene la instancia lanzada desde la ruta del monorep
 
 
 //  -----  A9: stop-dev con la ruta del monorepo  -----
-test('stop-dev-server detiene la instancia lanzada desde la ruta del monorepo', async (t) => {
+test('stop-dev-server detiene la instancia lanzada desde la ruta del monorepo', { skip: STOP_SKIP_REASON }, async (t) => {
 
     /** - `proyecto temporal desde el que corre el stop` */
     const projectRoot = createTempProject(t, 'spa-server-cli-stop-');
@@ -738,6 +866,156 @@ test('stop-dev-server detiene la instancia lanzada desde la ruta del monorepo', 
     });
 
     //  -----  la ruta del monorepo sigue funcionando  -----
+    assert.equal(exit.code, 0);
+
+    //  -----  la salida confirma la parada de la instancia  -----
+    assert.ok(output.includes('Instancia de desarrollo detenida'));
+
+    //  -----  el proceso hijo terminó tras el stop  -----
+    assert.equal(await waitForChildExit(child, 5000), true);
+});
+
+
+
+//  -----  A9: stop-preview no mata un proceso ajeno en otro-spa-server  -----
+test('stop-preview-server no detiene un proceso ajeno en otro-spa-server', { skip: STOP_SKIP_REASON }, async (t) => {
+
+    /** - `proyecto temporal desde el que corre el stop` */
+    const projectRoot = createTempProject(t, 'spa-server-cli-stop-');
+
+    //  -----  el stop no debe confundir una ruta parecida con el script del proyecto  -----
+    await assertForeignProcessSurvives(t, {
+        scriptFile: 'stop-preview-server.js',
+        projectRoot,
+        portVariable: 'PREVIEW_SERVER_PORT',
+        foreignScriptPath: path.join(projectRoot, 'otro-spa-server', 'src', 'preview-server.js'),
+    });
+});
+
+
+
+//  -----  A9: stop-preview no mata un proceso ajeno en @antroscope  -----
+test('stop-preview-server no detiene un proceso ajeno en @antroscope', { skip: STOP_SKIP_REASON }, async (t) => {
+
+    /** - `proyecto temporal desde el que corre el stop` */
+    const projectRoot = createTempProject(t, 'spa-server-cli-stop-');
+
+    //  -----  el stop no debe confundir un paquete parecido con el instalado del proyecto  -----
+    await assertForeignProcessSurvives(t, {
+        scriptFile: 'stop-preview-server.js',
+        projectRoot,
+        portVariable: 'PREVIEW_SERVER_PORT',
+        foreignScriptPath: path.join(projectRoot, 'node_modules', '@antroscope', 'spa-server', 'src', 'preview-server.js'),
+    });
+});
+
+
+
+//  -----  A9: stop-dev no mata un proceso ajeno en otro-spa-server  -----
+test('stop-dev-server no detiene un proceso ajeno en otro-spa-server', { skip: STOP_SKIP_REASON }, async (t) => {
+
+    /** - `proyecto temporal desde el que corre el stop` */
+    const projectRoot = createTempProject(t, 'spa-server-cli-stop-');
+
+    //  -----  el stop no debe confundir una ruta parecida con el script del proyecto  -----
+    await assertForeignProcessSurvives(t, {
+        scriptFile: 'stop-dev-server.js',
+        projectRoot,
+        portVariable: 'DEV_SERVER_PORT',
+        foreignScriptPath: path.join(projectRoot, 'otro-spa-server', 'src', 'dev-server.js'),
+    });
+});
+
+
+
+//  -----  A9: stop-dev no mata un proceso ajeno con la ruta propia entre comillas  -----
+test('stop-dev-server no detiene un proceso ajeno con la ruta propia entre comillas', { skip: STOP_SKIP_REASON }, async (t) => {
+
+    /** - `proyecto temporal desde el que corre el stop` */
+    const projectRoot = createTempProject(t, 'spa-server-cli-stop-');
+
+    /** - `puerto libre del caso` */
+    const port = await findFreePort();
+
+    /** - `ruta propia del script usada como argumento entre comillas` */
+    const expectedPath = path.join(projectRoot, 'packages', 'spa-server', 'src', 'dev-server.js');
+
+    /** - `proceso hijo ajeno con la ruta propia entre comillas en sus argumentos` */
+    const child = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000);', `"${expectedPath}"`], { cwd: projectRoot, stdio: 'ignore' });
+
+    //  -----  matar el proceso al terminar el test si sigue vivo  -----
+    trackChild(t, child);
+
+    /** - `ss y ps falsos que reportan el proceso ajeno en el puerto` */
+    const fakeBin = createFakeProcessBin({ processId: child.pid, port, command: `node "${expectedPath}"` });
+
+    //  -----  borrar el PATH falso al terminar el test  -----
+    t.after(() => {
+
+        //  -----  eliminar el directorio temporal del PATH falso  -----
+        fakeBin.remove();
+    });
+
+    /** - `resultado del stop` */
+    const { exit, output } = await runStopScript(t, {
+        scriptFile: 'stop-dev-server.js',
+        projectRoot,
+        portVariable: 'DEV_SERVER_PORT',
+        port,
+        fakeBin,
+    });
+
+    //  -----  el stop no reconoce el proceso ajeno y termina con error  -----
+    assert.equal(exit.code, 1);
+
+    //  -----  la salida avisa de que no hay instancia de este proyecto  -----
+    assert.ok(output.includes('No se encontró ninguna instancia'));
+
+    //  -----  esperar un instante para confirmar que el proceso ajeno sigue vivo  -----
+    await new Promise((resolve) => setTimeout(resolve, 200));
+
+    //  -----  el proceso ajeno no terminó ni recibió señal  -----
+    assert.equal(child.exitCode, null);
+    assert.equal(child.signalCode, null);
+});
+
+
+
+//  -----  A9: stop-dev reconoce la ruta del proyecto con espacios  -----
+test('stop-dev-server reconoce la ruta del proyecto con espacios', { skip: STOP_SKIP_REASON }, async (t) => {
+
+    /** - `proyecto temporal cuyo directorio contiene espacios` */
+    const projectRoot = createTempProject(t, 'spa-server cli stop ');
+
+    /** - `puerto libre del caso` */
+    const port = await findFreePort();
+
+    /** - `ruta del script dentro del monorepo con espacios en el proyecto` */
+    const serverScriptPath = path.join(projectRoot, 'packages', 'spa-server', 'src', 'dev-server.js');
+
+    /** - `proceso hijo que simula el servidor en marcha` */
+    const child = spawnServerProcess(t, projectRoot, serverScriptPath);
+
+    /** - `ss y ps falsos que reportan el proceso hijo en el puerto` */
+    const fakeBin = createFakeProcessBin({ processId: child.pid, port, command: `node ${serverScriptPath}` });
+
+    //  -----  borrar el PATH falso al terminar el test  -----
+    t.after(() => {
+
+        //  -----  eliminar el directorio temporal del PATH falso  -----
+        fakeBin.remove();
+    });
+
+    /** - `resultado del stop` */
+    const { exit, output } = await runStopScript(t, {
+        scriptFile: 'stop-dev-server.js',
+        projectRoot,
+        portVariable: 'DEV_SERVER_PORT',
+        port,
+        fakeBin,
+    });
+
+    //  -----  el stop reconoce y termina la instancia del proyecto  -----
     assert.equal(exit.code, 0);
 
     //  -----  la salida confirma la parada de la instancia  -----

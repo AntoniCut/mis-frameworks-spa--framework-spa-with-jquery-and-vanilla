@@ -1,12 +1,13 @@
 /*
-    *  ------------------------------------------------------------------------  *
+    *  ----------------------------------------------------------------------------------------  *
     *  -----  stop-server-helpers.js  --  packages/spa-server/src/stop-server-helpers.js  -----  *
-    *  ------------------------------------------------------------------------  *
+    *  ----------------------------------------------------------------------------------------  *
 */
 
 
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
+import path from 'node:path';
 import { promisify } from 'node:util';
 
 import { createLogger } from '@antonydevtech/dev-logger';
@@ -198,17 +199,117 @@ export const waitForProcessIdsToLeavePorts = async (ports, processIds, timeoutMs
 
 
 /**
- * ----------------------------------------------
+ * ---------------------------------------------------------------
+ * -----  `hasExactPathOccurrence(command, expectedPath)`  -----
+ * ---------------------------------------------------------------
+ * - Comprueba si la ruta aparece en el comando delimitada por inicio o espacio.
+ * - Rechaza la ruta entre comillas o pegada a otra ruta.
+ * @param {string} command - Línea de comandos del proceso.
+ * @param {string} expectedPath - Ruta exacta que se busca.
+ * @return {boolean} - `true` si la ruta aparece con límites de espacio o extremos.
+ */
+const hasExactPathOccurrence = (command, expectedPath) => {
+
+    /** - `índice desde el que continúa la búsqueda de la ruta` */
+    let searchFrom = 0;
+
+
+    //  -----  recorrer todas las apariciones de la ruta en el comando  -----
+    while (searchFrom <= command.length) {
+
+        /** - `posición de la siguiente aparición de la ruta` */
+        const foundAt = command.indexOf(expectedPath, searchFrom);
+
+
+        //  -----  si no quedan apariciones, la ruta no está en el comando  -----
+        if (foundAt === -1) {
+
+            //  -----  no se encontró la ruta exacta  -----
+            return false;
+        }
+
+
+        /** - `carácter anterior a la aparición, vacío al inicio` */
+        const beforeChar = foundAt === 0 ? '' : command[foundAt - 1];
+
+        /** - `índice inmediatamente posterior a la aparición` */
+        const afterIndex = foundAt + expectedPath.length;
+
+        /** - `carácter posterior a la aparición, vacío al final` */
+        const afterChar = afterIndex === command.length ? '' : command[afterIndex];
+
+        /** - `indica si el límite izquierdo es inicio o espacio` */
+        const startsAtBoundary = foundAt === 0 || beforeChar === ' ' || beforeChar === '\t';
+
+        /** - `indica si el límite derecho es fin o espacio` */
+        const endsAtBoundary = afterIndex === command.length || afterChar === ' ' || afterChar === '\t';
+
+
+        //  -----  la ruta cuenta si ambos límites son válidos  -----
+        if (startsAtBoundary && endsAtBoundary) {
+
+            //  -----  la ruta exacta está delimitada en el comando  -----
+            return true;
+        }
+
+
+        //  -----  avanzar a la siguiente posición tras la aparición fallida  -----
+        searchFrom = foundAt + 1;
+    }
+
+
+    //  -----  sin límites válidos la ruta no cuenta  -----
+    return false;
+};
+
+
+
+/**
+ * -----------------------------------------------------------------------
+ * -----  `isOwnServerCommand(command, serverScripts, projectRoot)`  -----
+ * -----------------------------------------------------------------------
+ * - Comprueba si el comando contiene una ruta aceptada del script del proyecto.
+ * - Acepta la ruta absoluta, la relativa al proyecto y la relativa con `./`,
+ *   delimitadas por inicio o espacio; no cuentan comillas ni subcadenas.
+ * @param {string} command - Línea de comandos del proceso.
+ * @param {string[]} serverScripts - Rutas de los scripts aceptados, relativas a la raíz del proyecto.
+ * @param {string} projectRoot - Directorio del proyecto.
+ * @return {boolean} - `true` si el comando contiene una ruta aceptada delimitada.
+ */
+const isOwnServerCommand = (command, serverScripts, projectRoot) => {
+
+    //  -----  comprobar cada script aceptado con sus formas de ruta válidas  -----
+    return serverScripts.some((scriptPath) => {
+
+        /** @type {string[]} - `formas aceptadas de la ruta: absoluta, relativa y con ./` */
+        const acceptedPaths = [
+            path.resolve(projectRoot, scriptPath),
+            scriptPath,
+            `./${scriptPath}`,
+        ];
+
+        //  -----  la ruta cuenta si alguna de sus formas aparece delimitada  -----
+        return acceptedPaths.some((acceptedPath) => hasExactPathOccurrence(command, acceptedPath));
+    });
+};
+
+
+
+/**
+ * -------------------------------------------
  * -----  `stopServerInstance(options)`  -----
- * ----------------------------------------------
- * - Detiene la instancia activa del servidor indicado por `serverScript`.
- * - Solo detiene procesos cuyo comando incluya `serverScript` y que corran
- *   desde `projectRoot`; los procesos ajenos se listan y no se tocan.
+ * -------------------------------------------
+ * - Detiene la instancia activa del servidor indicado por `serverScripts`.
+ * - Solo detiene procesos cuyo comando ejecute uno de los scripts aceptados
+ *   y que corran desde `projectRoot`; los procesos ajenos se listan y no se tocan.
  * - Termina el proceso con código 1 cuando no se puede detener la instancia.
- * @param {{ ports: number[], serverScript: string, instanceLabel: string, projectRoot: string }} options - Puertos candidatos, guion del servidor, etiqueta legible de la instancia y raíz del proyecto.
+ * @param {{ ports: number[], serverScripts: string[], instanceLabel: string, projectRoot: string }} options - Puertos candidatos, rutas de los scripts del servidor, etiqueta legible de la instancia y raíz del proyecto.
  * @return {Promise<void>}
  */
-export const stopServerInstance = async ({ ports, serverScript, instanceLabel, projectRoot }) => {
+export const stopServerInstance = async (options) => {
+
+    /** - `puertos candidatos, rutas de scripts, etiqueta de instancia y raíz del proyecto` */
+    const { ports, serverScripts, instanceLabel, projectRoot } = options;
 
     /** - `PID que escuchan en alguno de los puertos candidatos` */
     const processIds = await getProcessIdsListeningOnPorts(ports);
@@ -218,7 +319,7 @@ export const stopServerInstance = async ({ ports, serverScript, instanceLabel, p
     if (processIds.length === 0) {
 
         //  -----  avisar de que no hay instancia activa  -----
-        log.info(`No hay ninguna instancia activa de ${serverScript} escuchando entre los puertos ${ports[0]} y ${ports[ports.length - 1]}.`);
+        log.info(`No hay ninguna instancia activa de ${serverScripts.join(' o ')} escuchando entre los puertos ${ports[0]} y ${ports[ports.length - 1]}.`);
 
         //  -----  salir sin error  -----
         return;
@@ -243,7 +344,7 @@ export const stopServerInstance = async ({ ports, serverScript, instanceLabel, p
 
 
         //  -----  solo cuenta como propia la instancia del servidor de este proyecto  -----
-        if (command.includes(serverScript) && cwd === projectRoot) {
+        if (isOwnServerCommand(command, serverScripts, projectRoot) && cwd === projectRoot) {
 
             //  -----  guardar el pid como instancia propia  -----
             ownProcessIds.push(processId);
@@ -262,7 +363,7 @@ export const stopServerInstance = async ({ ports, serverScript, instanceLabel, p
     if (ownProcessIds.length === 0) {
 
         //  -----  avisar de que no hay instancia de este proyecto  -----
-        log.error(`No se encontró ninguna instancia de ${serverScript} de este proyecto para detener.`);
+        log.error(`No se encontró ninguna instancia de ${serverScripts.join(' o ')} de este proyecto para detener.`);
 
 
         //  -----  si hay procesos ajenos, listarlos  -----

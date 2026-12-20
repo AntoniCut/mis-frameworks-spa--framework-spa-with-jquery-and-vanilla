@@ -16,13 +16,13 @@ Si se clona este mismo repo, los paquetes siguen siendo código local y se puede
 
 ## Deltas al 2026-12-20
 
-Las specs de publicación ya ejecutaron parte de esta propuesta. El snapshot de "Estado actual" de abajo es el de 2026-12-05 y se conserva como historia.
+Las specs de publicación (17, 19, 20, 21 y 22) dejaron cada paquete listo para npm con su tarball verificado y su `LICENSE`, `README.md` y `CHANGELOG.md`; el publish real lo corre el dueño. El snapshot de "Estado actual" de abajo es el de 2026-12-05 y se conserva como historia.
 
 - `@antonydevtech/dev-logger` → `0.1.1` (SPEC 17).
 - `@antonydevtech/jquery-spa-core` → `0.1.0` (SPEC 19).
 - `@antonydevtech/vanilla-spa-core` → `0.1.0` (SPEC 20).
 - `@antonydevtech/spa-loading-effect` → `0.1.0` (SPEC 21).
-- `@antonydevtech/spa-server` → `0.1.0` (SPEC 22): metadata, `LICENSE`, `README.md`, `CHANGELOG.md`, tarball de 13 archivos verificado y `catalog:`/`workspace:*` reescritos a versión en el tarball. Los stop scripts ya no dependen de la ruta del monorepo: reconocen el proceso por `spa-server/src/<script>.js`, que sirve en `packages/` y en `node_modules/@antonydevtech/spa-server/`.
+- `@antonydevtech/spa-server` → `0.1.0` (SPEC 22): metadata, `LICENSE`, `README.md`, `CHANGELOG.md`, tarball de 13 archivos verificado y `catalog:`/`workspace:*` reescritos a versión en el tarball. Los stop scripts ya no dependen de la ruta del monorepo: identifican el proceso por ruta exacta del script resuelta contra `projectRoot` (`packages/spa-server/src/<script>.js` o `node_modules/@antonydevtech/spa-server/src/<script>.js`) y no tocan procesos señuelo.
 - Queda pendiente: `@antonydevtech/spa-build`, migrar los consumidores del repo a la ruta instalada (`import.meta.resolve`, `bin`/exports) y el starter.
 
 ## Estado actual

@@ -77,10 +77,10 @@ const closeServer = (server) => new Promise((resolve) => {
 
 
 /**
- * ------------------------------------------------
+ * ----------------------------------------------------------------
  * -----  `occupyConsecutivePorts(t, count)`  -----
- * ------------------------------------------------
- * - Ocupa `count` puertos consecutivos y los cierra al terminar el test.
+ * ----------------------------------------------------------------
+ * - Ocupa `count` puertos consecutivos y garantiza que el siguiente esté libre.
  * - Reintenta con otros puertos efímeros si el rango elegido ya está cogido.
  * @param {import('node:test').TestContext} t - Contexto del test.
  * @param {number} count - Puertos consecutivos que hay que ocupar.
@@ -129,6 +129,25 @@ const occupyConsecutivePorts = async (t, count) => {
                 //  -----  abrir el siguiente puerto consecutivo  -----
                 attemptServers.push(await listenOn(basePort + offset, '127.0.0.1'));
             }
+
+            /** - `puerto siguiente al rango ocupado que debe quedar libre` */
+            const nextPort = basePort + count;
+
+            //  -----  el siguiente puerto debe ser un puerto tcp válido  -----
+            if (nextPort > 65535) {
+
+                //  -----  el rango se pasa del último puerto válido y se reintenta  -----
+                throw new Error('El rango de puertos supera el último puerto TCP válido.');
+            }
+
+            /** - `servidor de sonda que comprueba que el siguiente puerto está libre` */
+            const probeServer = await listenOn(nextPort, '127.0.0.1');
+
+            //  -----  guardar la sonda para cerrarla al terminar el test  -----
+            attemptServers.push(probeServer);
+
+            //  -----  liberar el siguiente puerto para que quede disponible  -----
+            await closeServer(probeServer);
 
             //  -----  guardar los servidores definitivos del test  -----
             servers.push(...attemptServers);

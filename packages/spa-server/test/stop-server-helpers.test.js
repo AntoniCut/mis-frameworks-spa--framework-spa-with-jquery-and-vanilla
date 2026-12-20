@@ -308,7 +308,7 @@ test('stopServerInstance sin procesos registra el aviso y vuelve sin salir', { s
     //  -----  sin procesos la función vuelve sin lanzar ni salir  -----
     await stopServerInstance({
         ports: [freePort],
-        serverScript: 'x',
+        serverScripts: ['x'],
         instanceLabel: 'prueba',
         projectRoot: process.cwd(),
     });

@@ -1,7 +1,7 @@
 /*
-    *  ------------------------------------------------------------------------  *
+    *  ----------------------------------------------------------------------------------------  *
     *  -----  stop-preview-server.js  --  packages/spa-server/src/stop-preview-server.js  -----  *
-    *  ------------------------------------------------------------------------  *
+    *  ------------------------------------------------------------------------ ---------------  *
 */
 
 
@@ -28,8 +28,11 @@ const PREVIEW_SERVER_PORT = Number(process.env.PREVIEW_SERVER_PORT || 8765);
 /** - `puertos candidatos: el de partida y los siguientes que prueba preview-server.js si está ocupado` */
 const PREVIEW_SERVER_PORTS = getPortRange(PREVIEW_SERVER_PORT);
 
-/** - `fragmento del comando que identifica preview-server en el proceso: sirve en el monorepo y en node_modules` */
-const PREVIEW_SERVER_SCRIPT = 'spa-server/src/preview-server.js';
+/** - `rutas relativas del comando que identifican preview-server: cubren el monorepo y node_modules` */
+const PREVIEW_SERVER_SCRIPTS = [
+    'packages/spa-server/src/preview-server.js',
+    'node_modules/@antonydevtech/spa-server/src/preview-server.js',
+];
 
 /** - `etiqueta legible de la instancia para los mensajes` */
 const PREVIEW_SERVER_LABEL = 'preview';
@@ -52,7 +55,7 @@ const main = async () => {
     await stopServerInstance({
 
         ports: PREVIEW_SERVER_PORTS,
-        serverScript: PREVIEW_SERVER_SCRIPT,
+        serverScripts: PREVIEW_SERVER_SCRIPTS,
         instanceLabel: PREVIEW_SERVER_LABEL,
         projectRoot: PROJECT_ROOT,
     });

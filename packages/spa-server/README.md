@@ -51,7 +51,7 @@ Si el puerto de partida está ocupado, el servidor prueba los 19 siguientes; los
 - Opcional: `api/src/app.js` que exporte `createApp()` para montar la API en `{SITE_BASE}/api` (con `SITE_BASE` vacío, `/api`) en el dev server.
 - Opcional: archivos `.php`, que se ejecutan con `php-cgi` si está instalado.
 
-Los scripts de parada solo detienen el proceso cuyo comando incluye el script del servidor y cuyo `cwd` es el del proyecto; usan `ss`, `ps` y `/proc` (Linux).
+Los scripts de parada solo detienen el proceso que ejecuta el script del servidor **de este proyecto** —desde el monorepo (`packages/spa-server/src/...`) o desde el paquete instalado (`node_modules/@antonydevtech/spa-server/src/...`)— y cuyo `cwd` es el directorio del proyecto; usan `ss`, `ps` y `/proc` (Linux).
 
 ## Tipos
 
