@@ -69,4 +69,15 @@ Más la instalación del `.tgz` en un `mktemp -d` fuera del repo.
 
 ## Evidencia de cierre
 
-Pendiente (T2–T6).
+- `pnpm --filter @antonydevtech/spa-build test`: **31/31** (A1–A9; A1–A8 verdes sobre el código original, A9 rojo hasta T3). Suite creada en T2 por `gentle-ai-worker`; `test/helpers/spa-build-project.js` con proyectos temporales y subprocesos con deadline.
+- `pnpm test` (raíz): **164/164** en siete filtros (11 API + 58 spa-server + 31 spa-build + 20 dev-logger + 12 jquery-spa-core + 25 vanilla-spa-core + 7 spa-loading-effect).
+- `pnpm typecheck`: **1296** (baseline), 0 en `packages/spa-build/test`; el único de `packages/spa-build` es el previo de `create-gulp-tasks.js`.
+- Logging: `@antonydevtech/dev-logger: workspace:*` (lockfile actualizado); los diez `console.*` (8 en `create-gulp-tasks.js`, 2 en `generate-markdown-shiki.js`) migrados a `createLogger` con scopes `spa-build/create-gulp-tasks` y `spa-build/generate-markdown-shiki` y `version: '0.1.0'`; `grep console.` en `src/`: sin coincidencias.
+- Metadata: `0.1.0`, sin `private`, `files: ["src", "types", "README.md", "LICENSE"]`, `publishConfig.access: public`, `repository.directory: packages/spa-build`, `exports` sin cambios; `LICENSE` ISC byte-idéntica a `vanilla-spa-core`; `README.md` y `CHANGELOG.md` (fuera de `files`).
+- Tarball (`pack --pack-destination /tmp`): **15 archivos** (`package.json`, `README.md`, `LICENSE`, 5 `src/*.js`, 7 `types/*`); `dev-logger` `0.1.1`, `spa-server` `0.1.0` y los once del catálogo con rango; sin `catalog:` ni `workspace:*`.
+- `publish --dry-run --access public --no-git-checks`: exit 0 (`Skip publishing @antonydevtech/spa-build@0.1.0 (dry run)`).
+- Instalación del `.tgz` en un `mktemp -d` fuera del repo: `npm install` trae `spa-build@0.1.0`, `spa-server@0.1.0` y `dev-logger@0.1.1`; `import` de `registerGulp`/`generateMarkdownShiki` desde `node_modules`; proyecto temporal con `spa.config.js` (rutas a `node_modules/@antonydevtech/...`) que corre `build` con el paquete instalado: 38 tareas vanilla, `dist/index.html` filtrado y con `/demo/`, `site-base` y no-op del logger reales, SCSS con `site-base()` resuelto, HTML de Shiki en `dist/app/markdown-shiki/pages/home/home.html` y CLI con prefijo `[spa-build/generate-markdown-shiki]`.
+- `SPA_ENGINE=jquery pnpm build` y `SPA_ENGINE=vanilla pnpm build`: exit 0; `dist/app/framework/` con el motor elegido + `spa-loading-effect` + `dev-logger`; `git status` limpio.
+- Docs: `references/arquitectura/01-publicacion-npm-y-starter.md`, `AGENTS.md` (seis paquetes publicables), `README.md` (specs 01..23) y `specs/03-spa-build.md` (línea `Publicación`) actualizados; `specs/23-publicacion-spa-build.md` en `Implementada` con `Resultado`.
+- `git diff --check`: limpio.
+- `Risk: item 5` (publicación npm con once dependencias de terceros y dos del workspace). Pendientes: revisión nativa sobre el rango commiteado (T7) y publicación real, tag `spa-build@0.1.0` y GitHub Release (T8, dueño).

@@ -1,6 +1,7 @@
 # SPEC 03 — `@antonydevtech/spa-build`
 
 > **Estado:** Implementado
+> **Publicación:** preparada para `@antonydevtech/spa-build@0.1.0` (SPEC 23, `specs/23-publicacion-spa-build.md`); pendiente de publicación real.
 > **Depende de:** SPEC 02 implementada (`specs/02-spa-server.md`)
 > **Referencia:** SPEC 03 en `specs/arquitectura/01-framework-en-paquetes.md`
 > **Fecha:** 2026-11-22

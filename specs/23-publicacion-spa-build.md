@@ -1,6 +1,6 @@
 # SPEC 23 — Caracterización y publicación de `@antonydevtech/spa-build@0.1.0`
 
-> **Estado:** Propuesta
+> **Estado:** Implementada
 > **Depende de:** SPEC 03 (`specs/03-spa-build.md`), SPEC 16 (`specs/16-dev-logger-no-op-produccion.md`); patrón espejo de la SPEC 22 (`specs/22-publicacion-spa-server.md`)
 > **Referencia:** `references/plan/23-publicacion-spa-build.md`
 > **Fecha:** 2026-12-26
@@ -115,15 +115,19 @@ Tarball esperado bajo `package/` (**15 archivos**): `package.json`, `README.md`,
 
 ## Criterios de aceptación
 
-- [ ] `pnpm --filter @antonydevtech/spa-build test` en verde con A1–A9.
-- [ ] `pnpm test` de la raíz en verde con el filtro de `spa-build` ampliado.
-- [ ] `src/` sin `console.*` y los dos loggers con `version: '0.1.0'`.
-- [ ] `pnpm --filter @antonydevtech/spa-build pack --pack-destination /tmp` produce el tarball con exactamente los 15 archivos listados.
-- [ ] `publish --dry-run --access public` imprime `0.1.0`, acceso `public`, los mismos archivos y las dependencias reescritas (sin `catalog:` ni `workspace:*`).
-- [ ] Instalación del `.tgz` en una carpeta fuera del repo: `registerGulp` y `generateMarkdownShiki` resuelven desde `node_modules`, un proyecto temporal con `spa.config.js` corre `refresh`/`build` desde el paquete instalado y el CLI de Shiki genera los bloques.
-- [ ] `pnpm build` de los dos motores en el repo sigue produciendo lo mismo y el demo no cambia `gulpfile.js`, `spa.config.js`, el import map ni sus scripts.
-- [ ] `references/arquitectura/01-publicacion-npm-y-starter.md`, `AGENTS.md`, `README.md` y `specs/03-spa-build.md` actualizados; la spec en `Implementada`.
-- [ ] Publicación real en npm de `@antonydevtech/spa-build@0.1.0` (`latest`), tag anotado `spa-build@0.1.0` y GitHub Release publicado.
+- [x] `pnpm --filter @antonydevtech/spa-build test` en verde con A1–A9.
+- [x] `pnpm test` de la raíz en verde con el filtro de `spa-build` ampliado.
+- [x] `src/` sin `console.*` y los dos loggers con `version: '0.1.0'`.
+- [x] `pnpm --filter @antonydevtech/spa-build pack --pack-destination /tmp` produce el tarball con exactamente los 15 archivos listados.
+- [x] `publish --dry-run --access public` imprime `0.1.0`, acceso `public`, los mismos archivos y las dependencias reescritas (sin `catalog:` ni `workspace:*`).
+- [x] Instalación del `.tgz` en una carpeta fuera del repo: `registerGulp` y `generateMarkdownShiki` resuelven desde `node_modules`, un proyecto temporal con `spa.config.js` corre `refresh`/`build` desde el paquete instalado y el CLI de Shiki genera los bloques.
+- [x] `pnpm build` de los dos motores en el repo sigue produciendo lo mismo y el demo no cambia `gulpfile.js`, `spa.config.js`, el import map ni sus scripts.
+- [x] `references/arquitectura/01-publicacion-npm-y-starter.md`, `AGENTS.md`, `README.md` y `specs/03-spa-build.md` actualizados; la spec en `Implementada`.
+- [ ] Publicación real en npm de `@antonydevtech/spa-build@0.1.0` (`latest`), tag anotado `spa-build@0.1.0` y GitHub Release publicado. (Pendiente: T8, la corre el dueño.)
+
+## Resultado
+
+Implementada el 2026-12-26 (rama `feat/spa-build-publicacion-npm`): suite A1–A9 con **31 tests** (`node --test` sobre proyectos temporales y subprocesos, sin dependencia nueva; A1–A8 verdes sobre el código original, A9 rojo hasta T3), `pnpm test` de la raíz **164/164** en siete filtros (11 API + 58 spa-server + 31 spa-build + 20 dev-logger + 12 jquery-spa-core + 25 vanilla-spa-core + 7 spa-loading-effect), `pnpm typecheck` en el baseline de **1296** con 0 en `packages/spa-build/test` (el único de `packages/spa-build` es el previo de `create-gulp-tasks.js`). `@antonydevtech/dev-logger: workspace:*` en `dependencies`; los diez `console.*` de `create-gulp-tasks.js` (8) y `generate-markdown-shiki.js` (2) migrados a `createLogger` con scopes `spa-build/create-gulp-tasks` y `spa-build/generate-markdown-shiki` y versión `0.1.0`, con los textos preservados. `package.json` en `0.1.0`, sin `private`, con `files`, `publishConfig`, `repository.directory`, `author`, `keywords`, `description` nueva y `exports` sin cambios; `LICENSE` ISC byte-idéntica a `vanilla-spa-core`; `README.md` y `CHANGELOG.md` (fuera de `files`). Tarball de **15 archivos** con `dev-logger` `0.1.1`, `spa-server` `0.1.0` y los once paquetes del catálogo reescritos a rango; dry-run exit 0; instalación del `.tgz` fuera del repo con `npm install`, `import` de `registerGulp`/`generateMarkdownShiki` desde `node_modules` y un proyecto temporal que corre `build` con el paquete instalado (38 tareas vanilla, `site-base` y no-op del logger reales, Shiki y CLI con prefijo). `SPA_ENGINE=jquery pnpm build` y `SPA_ENGINE=vanilla pnpm build`: exit 0 y demo sin cambios. Docs actualizados: `references/arquitectura/01-publicacion-npm-y-starter.md`, `AGENTS.md`, `README.md`, `specs/03-spa-build.md`. Revisión nativa (T7) y publicación real, tag y GitHub Release (T8): pendientes.
 
 ## Verificación
 

@@ -2,7 +2,7 @@
 
 > **Estado:** Propuesta — parcialmente ejecutada
 > **Fecha:** 2026-12-05
-> **Actualizado:** 2026-12-20
+> **Actualizado:** 2026-12-26
 > **Objetivo:** Separar el desarrollo de los paquetes de su consumo, para que un starter pueda usar `@antonydevtech/*` desde NPM sin incluir `packages/` ni tocar el código de los paquetes.
 
 ## Idea principal
@@ -16,14 +16,15 @@ Si se clona este mismo repo, los paquetes siguen siendo código local y se puede
 
 ## Deltas al 2026-12-20
 
-Las specs de publicación (17, 19, 20, 21 y 22) dejaron cada paquete listo para npm con su tarball verificado y su `LICENSE`, `README.md` y `CHANGELOG.md`; el publish real lo corrió el dueño (los cinco paquetes están publicados, `spa-server@0.1.0` el 2026-12-20). El snapshot de "Estado actual" de abajo es el de 2026-12-05 y se conserva como historia.
+Las specs de publicación (17, 19, 20, 21, 22 y 23) dejaron cada paquete listo para npm con su tarball verificado y su `LICENSE`, `README.md` y `CHANGELOG.md`; el publish real lo corrió el dueño (los cinco primeros están publicados, `spa-server@0.1.0` el 2026-12-20; `spa-build@0.1.0` está preparado y el publish real queda pendiente). El snapshot de "Estado actual" de abajo es el de 2026-12-05 y se conserva como historia.
 
 - `@antonydevtech/dev-logger` → `0.1.1` (SPEC 17).
 - `@antonydevtech/jquery-spa-core` → `0.1.0` (SPEC 19).
 - `@antonydevtech/vanilla-spa-core` → `0.1.0` (SPEC 20).
 - `@antonydevtech/spa-loading-effect` → `0.1.0` (SPEC 21).
 - `@antonydevtech/spa-server` → `0.1.0` (SPEC 22): metadata, `LICENSE`, `README.md`, `CHANGELOG.md`, tarball de 13 archivos verificado y `catalog:`/`workspace:*` reescritos a versión en el tarball. Los stop scripts ya no dependen de la ruta del monorepo: identifican el proceso por ruta exacta del script resuelta contra `projectRoot` (`packages/spa-server/src/<script>.js` o `node_modules/@antonydevtech/spa-server/src/<script>.js`) y no tocan procesos señuelo. Publicado en npm el 2026-12-20 (tag `spa-server@0.1.0`, GitHub Release).
-- Queda pendiente: `@antonydevtech/spa-build`, migrar los consumidores del repo a la ruta instalada (`import.meta.resolve`, `bin`/exports) y el starter.
+- `@antonydevtech/spa-build` → `0.1.0` (SPEC 23): metadata, `LICENSE`, `README.md`, `CHANGELOG.md`, logging con `dev-logger` `0.1.0` (scopes `spa-build/create-gulp-tasks` y `spa-build/generate-markdown-shiki`), tarball de 15 archivos verificado (dos `workspace:*` y once `catalog:` reescritos), dry-run e instalación fuera del repo con el pipeline real (`registerGulp` + `generateMarkdownShiki` + `build` en vanilla). Preparado para publicar; el publish real, el tag `spa-build@0.1.0` y el GitHub Release quedan pendientes del dueño.
+- Queda pendiente: el publish real de `spa-build@0.1.0` (SPEC 23 T8), migrar los consumidores del repo a la ruta instalada (`import.meta.resolve`, `bin`/exports) y el starter. Los defaults de `build-paths.js` siguen apuntando a `packages/...`: un proyecto instalado desde npm declara `siteBase.packageFile` y `framework.*` en su `spa.config.js` (documentado en el README del paquete).
 
 ## Estado actual
 
