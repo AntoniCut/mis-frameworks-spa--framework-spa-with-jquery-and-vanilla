@@ -309,7 +309,7 @@ framework-spa-with-jquery-and-vanilla-js-ts/
 ├── docker/mysql/init/                # SQL del primer arranque del contenedor local
 ├── docker-compose.yml                # MySQL 8.4 local, puerto 3307
 ├── types/                            # Tipos JSDoc del dominio del sitio (rutas, plugin…)
-├── specs/                            # Specs ODD por funcionalidad (01..22)
+├── specs/                            # Specs ODD por funcionalidad (01..23)
 ├── odd/tasks/                        # Seguimiento de tareas ODD de las funcionalidades grandes
 ├── references/plan/                  # Planes y guías (publicar en npm, home y motores, scope npm)
 ├── references/env-files.md           # Guía de variables de entorno y archivos .env

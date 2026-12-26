@@ -59,10 +59,19 @@ import { base } from '@antonydevtech/spa-server/site-base.js';
 //  -----  filtrado del shell por motor (SPEC 07)  -----
 import { resolveEngineShell } from '@antonydevtech/spa-server/engine-shell.js';
 
+//  -----  logger de desarrollo de las tareas  -----
+import { createLogger } from '@antonydevtech/dev-logger';
+
 
 //  -----  tipos de tareas gulp y vinyl  -----
 /// <reference path="../types/gulp-task.d.js" />
 
+
+/** - `logger de desarrollo de las tareas gulp` */
+const logger = createLogger({
+    scope: 'spa-build/create-gulp-tasks',
+    version: '0.1.0',
+});
 
 /** - `métodos de gulp usados en las tareas` */
 const { src, dest, watch, series, parallel } = gulp;
@@ -159,8 +168,8 @@ export const createGulpTasks = (options) => {
              */
             errorHandler(err) {
 
-                //  -----  escribir el error en consola  -----
-                console.error(err.message);
+                //  -----  escribir el error en el logger  -----
+                logger.error(err.message);
 
                 /** @type {NodeJS.ReadWriteStream} - `stream que plumber enlaza a this` */
                 const stream = /** @type {NodeJS.ReadWriteStream} */ (this);
@@ -212,15 +221,15 @@ export const createGulpTasks = (options) => {
                 //  -----  si el archivo está vacío, avisar  -----
                 if (file.isNull()) {
 
-                    //  -----  escribir la advertencia  -----
-                    console.warn(`[${taskName}] Archivo vacío: ${rel}`);
+                    //  -----  escribir la advertencia en el logger  -----
+                    logger.warn(`[${taskName}] Archivo vacío: ${rel}`);
                 }
 
                 //  -----  si el archivo llega como stream, avisar  -----
                 if (file.isStream()) {
 
-                    //  -----  escribir la advertencia  -----
-                    console.warn(`[${taskName}] Stream no soportado: ${rel}`);
+                    //  -----  escribir la advertencia en el logger  -----
+                    logger.warn(`[${taskName}] Stream no soportado: ${rel}`);
                 }
 
                 //  -----  dejar pasar el archivo  -----
@@ -554,7 +563,7 @@ export const createGulpTasks = (options) => {
         if (sources.length === 0) {
 
             //  -----  avisar de que no hay png  -----
-            console.log('ℹ️  No hay PNG en src/assets/img/clase-*');
+            logger.info('ℹ️  No hay PNG en src/assets/img/clase-*');
 
             //  -----  terminar la tarea  -----
             return;
@@ -591,7 +600,7 @@ export const createGulpTasks = (options) => {
                 await writeAvifImage(inputPath, avifPath, size.width, size.height);
 
                 //  -----  confirmar el archivo escrito  -----
-                console.log(`✅  ${avifPath}`);
+                logger.success(`✅  ${avifPath}`);
 
             }
 
@@ -1466,8 +1475,8 @@ export const createGulpTasks = (options) => {
             //  -----  si el script falla, devolver el error a gulp  -----
             if (err) {
 
-                //  -----  escribir el error en consola  -----
-                console.error(err);
+                //  -----  escribir el error en el logger  -----
+                logger.error(err);
 
                 //  -----  terminar la tarea con error  -----
                 cb(err);
@@ -1479,14 +1488,14 @@ export const createGulpTasks = (options) => {
 
             //  -----  si hay salida estándar, mostrarla  -----
             if (stdout)
-                //  -----  escribir la salida en consola  -----
-                console.log(stdout);
+                //  -----  escribir la salida en el logger  -----
+                logger.info(stdout);
 
 
             //  -----  si hay salida de error, mostrarla  -----
             if (stderr)
-                //  -----  escribir la salida de error en consola  -----
-                console.error(stderr);
+                //  -----  escribir la salida de error en el logger  -----
+                logger.error(stderr);
 
 
             //  -----  avisar a gulp de que la tarea terminó  -----
