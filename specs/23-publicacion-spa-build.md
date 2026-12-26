@@ -151,7 +151,7 @@ Más la instalación del `.tgz` en un `mktemp -d` fuera del repo.
 
 ## Riesgos
 
-- **Item 5** (delivery/environment): se publica una versión nueva en npm con diez dependencias de terceros de build (`del`, `dotenv`, `gulp`, `gulp-clean-css`, `gulp-htmlmin`, `gulp-plumber`, `gulp-sass`, `gulp-terser`, `sass`, `sharp`, `shiki`) y dos del workspace (`spa-server`, `dev-logger`). Mitigación: dry-run, auditoría del tarball con las dependencias reescritas e instalación del `.tgz` fuera del repo corriendo el pipeline real; el publish lo ejecuta el dueño.
+- **Item 5** (delivery/environment): se publica una versión nueva en npm con once dependencias de terceros de build (`del`, `dotenv`, `gulp`, `gulp-clean-css`, `gulp-htmlmin`, `gulp-plumber`, `gulp-sass`, `gulp-terser`, `sass`, `sharp`, `shiki`) y dos del workspace (`spa-server`, `dev-logger`). Mitigación: dry-run, auditoría del tarball con las dependencias reescritas e instalación del `.tgz` fuera del repo corriendo el pipeline real; el publish lo ejecuta el dueño.
 - La suite ejecuta Gulp, Sass, Shiki y `sharp` en proyectos temporales: puede ser lenta y sensible a rutas. Mitigación: un solo proyecto temporal por caso con limpieza en `after`, límites acotados, `convertImages` sin PNG y `watch` fuera de la suite.
 - El contrato de `registerGulp` (38/40 claves según motor) lo consume el `gulpfile.js` raíz: A1 fija el conjunto actual, incluido `copyFrameworkVanillaSpaCore` desestructurado en jquery.
 - La migración de logging cambia el formato de la salida de consola de las tareas y del CLI: A9 fija el prefijo y los textos.

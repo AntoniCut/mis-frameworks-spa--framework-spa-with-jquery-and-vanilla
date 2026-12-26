@@ -62,7 +62,7 @@ Más la instalación del `.tgz` en un `mktemp -d` fuera del repo.
 
 ## Riesgos
 
-- **Item 5**: versión nueva en npm con diez dependencias de terceros y dos del workspace. Se cubre con dry-run, auditoría del tarball e instalación fuera del repo corriendo el pipeline real; el publish queda para el dueño.
+- **Item 5**: versión nueva en npm con once dependencias de terceros y dos del workspace. Se cubre con dry-run, auditoría del tarball e instalación fuera del repo corriendo el pipeline real; el publish queda para el dueño.
 - La suite ejecuta Gulp/Sass/Shiki/`sharp` en proyectos temporales: limpieza en `after`, un temporal por caso, `convertImages` sin PNG y `watch` fuera de la suite.
 - El contrato de `registerGulp` (38/40 claves según motor) lo consume el `gulpfile.js` raíz; A1 lo fija.
 - La migración de logging cambia el prefijo de la salida de consola; A9 fija prefijo, versión y textos.

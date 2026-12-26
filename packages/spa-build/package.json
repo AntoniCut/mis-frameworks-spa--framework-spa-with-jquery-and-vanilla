@@ -1,13 +1,40 @@
 {
     "name": "@antonydevtech/spa-build",
-    "version": "0.0.0",
-    "private": true,
-    "description": "Pipeline Gulp y generador Shiki para la SPA (piloto del workspace)",
+    "version": "0.1.0",
+    "description": "Pipeline Gulp y generador de bloques Shiki para la SPA: copia y compila src/ a app/, minifica a dist/ y publica el no-op del logger",
+    "keywords": [
+        "spa",
+        "gulp",
+        "build",
+        "shiki",
+        "sass",
+        "terser",
+        "htmlmin",
+        "clean-css",
+        "site-base",
+        "node"
+    ],
+    "author": "Antonio Francisco Cutillas García",
+    "license": "ISC",
     "type": "module",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/AntoniCut/mis-frameworks-spa--framework-spa-with-jquery-and-vanilla.git",
+        "directory": "packages/spa-build"
+    },
     "exports": {
         "./package.json": "./package.json",
         "./register-gulp.js": "./src/register-gulp.js",
         "./generate-markdown-shiki.js": "./src/generate-markdown-shiki.js"
+    },
+    "files": [
+        "src",
+        "types",
+        "README.md",
+        "LICENSE"
+    ],
+    "publishConfig": {
+        "access": "public"
     },
     "scripts": {
         "test": "node --test 'test/*.test.js'"
@@ -15,7 +42,6 @@
     "engines": {
         "node": ">=24.0.0"
     },
-    "license": "ISC",
     "dependencies": {
         "@antonydevtech/dev-logger": "workspace:*",
         "@antonydevtech/spa-server": "workspace:*",
