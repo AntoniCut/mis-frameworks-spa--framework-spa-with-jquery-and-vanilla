@@ -50,6 +50,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 //  -----  base pública del sitio, leída de SITE_BASE  -----
 import { base } from '@antonydevtech/spa-server/site-base.js';
 
+//  -----  logger de desarrollo del generador  -----
+import { createLogger } from '@antonydevtech/dev-logger';
+
 
 //  -----  tipos de las rutas del proyecto  -----
 /// <reference path="../../../types/route.d.js" />
@@ -58,6 +61,12 @@ import { base } from '@antonydevtech/spa-server/site-base.js';
 
 /** - `ruta absoluta de este módulo` */
 const __filename = fileURLToPath(import.meta.url);
+
+/** - `logger de desarrollo del generador de bloques` */
+const logger = createLogger({
+    scope: 'spa-build/generate-markdown-shiki',
+    version: '0.1.0',
+});
 
 /** - `marca que separa la carpeta de salida en la url` */
 const MARKER = 'markdown-shiki/';
@@ -395,8 +404,8 @@ export const generateMarkdownShiki = async ({ projectRoot, config }) => {
     //  -----  mostrar el resultado de cada entrada  -----
     for (const result of results) {
 
-        //  -----  escribir el mensaje en consola  -----
-        console.log(result.message);
+        //  -----  escribir el mensaje en el logger  -----
+        logger.info(result.message);
 
     }
 
@@ -407,7 +416,7 @@ export const generateMarkdownShiki = async ({ projectRoot, config }) => {
     const skipped = results.filter((r) => r.status === 'skipped').length;
 
     //  -----  resumir generados y omitidos  -----
-    console.log(`\n🎉  Completado — generados: ${generated} | omitidos: ${skipped}`);
+    logger.info(`\n🎉  Completado — generados: ${generated} | omitidos: ${skipped}`);
 
     //  -----  devolver el recuento  -----
     return { generated, skipped };

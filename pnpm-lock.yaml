@@ -132,6 +132,9 @@ importers:
 
   packages/spa-build:
     dependencies:
+      '@antonydevtech/dev-logger':
+        specifier: workspace:*
+        version: link:../dev-logger
       '@antonydevtech/spa-server':
         specifier: workspace:*
         version: link:../spa-server

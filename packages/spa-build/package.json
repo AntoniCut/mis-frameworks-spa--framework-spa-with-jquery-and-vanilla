@@ -17,6 +17,7 @@
     },
     "license": "ISC",
     "dependencies": {
+        "@antonydevtech/dev-logger": "workspace:*",
         "@antonydevtech/spa-server": "workspace:*",
         "del": "catalog:",
         "dotenv": "catalog:",

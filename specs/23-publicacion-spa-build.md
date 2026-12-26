@@ -12,7 +12,7 @@
 
 Hoy está en `0.0.0`, `"private": true`, sin `README`, `LICENSE` ni `CHANGELOG`, sin `files`, `publishConfig` ni `repository.directory`, y solo dos archivos de test (5 casos: 2 de `build-paths.js` para `devLogger` y 3 de `dev-logger-prod.js`). Los cinco módulos de `src/` (5 archivos, ~74 kB, `create-gulp-tasks.js` con 1565 líneas y 40 tareas) no tienen suite de caracterización.
 
-Tiene además un hueco de publicación propio: `create-gulp-tasks.js` (10 llamadas) y `generate-markdown-shiki.js` (2 llamadas) siguen con `console.*`, que la SPEC 15 dejó pendiente y la SPEC 21 ya cerró para `spa-loading-effect` migrando a `@antonydevtech/dev-logger`.
+Tiene además un hueco de publicación propio: `create-gulp-tasks.js` (8 llamadas) y `generate-markdown-shiki.js` (2 llamadas) siguen con `console.*`, que la SPEC 15 dejó pendiente y la SPEC 21 ya cerró para `spa-loading-effect` migrando a `@antonydevtech/dev-logger`.
 
 Publicar sin caracterizar repite el error que la SPEC 18 vino a evitar: `registerGulp()` es el contrato que el `gulpfile.js` raíz desestructura (40 nombres) y `generateMarkdownShiki` es la entrada de `pnpm code-highlight`, que el demo usa en cada `pnpm refresh` y `pnpm build`.
 
@@ -88,7 +88,7 @@ packages/spa-build/
 
 ### Logging
 
-`@antonydevtech/dev-logger` pasa a ser dependencia del paquete (`workspace:*`, reescrita a su versión en el tarball) y se migran los 12 `console.*` de `src/`:
+`@antonydevtech/dev-logger` pasa a ser dependencia del paquete (`workspace:*`, reescrita a su versión en el tarball) y se migran los 10 `console.*` de `src/`:
 
 | Archivo | Scope | Llamadas actuales | Después |
 |---|---|---|---|
