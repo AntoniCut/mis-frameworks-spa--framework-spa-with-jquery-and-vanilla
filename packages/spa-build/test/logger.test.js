@@ -26,8 +26,12 @@ import {
     SHIKI_CLI_PATH,
     createTempConfig,
     createTempProject,
+    runGulp,
+    runGulpWithNullSource,
     runNodeScript,
     writeEsmPackage,
+    writeGulpfile,
+    writeMinimalProjectFiles,
     writeProjectFile,
     writeSpaConfig,
 } from './helpers/spa-build-project.js';
@@ -207,20 +211,77 @@ test('A9: los avisos de tarea de create-gulp-tasks pasan por logger.warn con su 
     /** - `código de las tareas gulp` */
     const source = readSource('create-gulp-tasks.js');
 
-    /** - `posición del texto del aviso de archivo vacío` */
-    const warningIndex = source.indexOf('Archivo vacío:');
+    /** - `textos de los avisos que deben salir por logger.warn` */
+    const warnings = ['Archivo vacío:', 'Stream no soportado:'];
 
-    //  -----  el texto del aviso se conserva  -----
-    assert.ok(warningIndex !== -1, 'no se encontró el aviso Archivo vacío');
+    //  -----  recorrer cada aviso esperado  -----
+    for (const warning of warnings) {
 
-    /** - `fragmento anterior al texto del aviso` */
-    const beforeWarning = source.slice(Math.max(0, warningIndex - 250), warningIndex);
+        /** - `posición del texto del aviso` */
+        const warningIndex = source.indexOf(warning);
 
-    //  -----  el aviso sale por logger.warn, no por console  -----
-    assert.equal(/logger\.warn\(/.test(beforeWarning), true, 'el aviso Archivo vacío no usa logger.warn');
+        //  -----  el texto del aviso se conserva  -----
+        assert.ok(warningIndex !== -1, `no se encontró el aviso ${warning}`);
 
-    //  -----  el aviso de stream también pasa por logger.warn  -----
-    assert.ok(source.includes('logger.warn('));
+        /** - `fragmento anterior al texto del aviso` */
+        const beforeWarning = source.slice(Math.max(0, warningIndex - 250), warningIndex);
+
+        //  -----  el aviso sale por logger.warn, no por console  -----
+        assert.equal(/logger\.warn\(/.test(beforeWarning), true, `el aviso ${warning} no usa logger.warn`);
+    }
+});
+
+
+
+test('A9: una tarea real imprime su aviso con el prefijo del scope en la salida', (t) => {
+
+    /** - `proyecto temporal mínimo` */
+    const projectRoot = createTempProject(t, 'spa-build-logger-task-');
+
+    //  -----  escribir los fuentes mínimos sin capturas PNG  -----
+    writeMinimalProjectFiles(projectRoot, { siteBase: '/demo' });
+
+    //  -----  escribir el config temporal  -----
+    writeSpaConfig(projectRoot, createTempConfig({ engine: 'vanilla' }));
+
+    //  -----  escribir el gulpfile con la tarea de imágenes  -----
+    writeGulpfile(projectRoot, ['convertImages']);
+
+    //  -----  ejecutar la tarea de imágenes en un subproceso  -----
+    const run = runGulp(projectRoot, ['convertImages'], { siteBase: '/demo' });
+
+    //  -----  la tarea termina sin error ni timeout  -----
+    assert.equal(run.timedOut, false, `convertImages agotó el deadline: ${run.output}`);
+    assert.equal(run.status, 0, `fallo de convertImages: ${run.output}`);
+
+    //  -----  la salida observable lleva el prefijo del scope y el aviso  -----
+    assert.ok(run.output.includes('[spa-build/create-gulp-tasks]'));
+    assert.ok(run.output.includes('No hay PNG en src/assets/img/clase-*'));
+});
+
+
+
+test('A9: el aviso Archivo vacío sale por logger.warn con el prefijo del scope en la tarea', (t) => {
+
+    /** - `proyecto temporal mínimo` */
+    const projectRoot = createTempProject(t, 'spa-build-logger-null-');
+
+    //  -----  escribir los fuentes mínimos del proyecto  -----
+    writeMinimalProjectFiles(projectRoot, { siteBase: '/demo' });
+
+    //  -----  escribir el config temporal  -----
+    writeSpaConfig(projectRoot, createTempConfig({ engine: 'vanilla' }));
+
+    //  -----  ejecutar copyPages con una fuente vinyl nula inyectada  -----
+    const run = runGulpWithNullSource(projectRoot, 'copyPages', 'src/pages/archivo-vacio.html', { siteBase: '/demo' });
+
+    //  -----  la tarea termina sin error ni timeout  -----
+    assert.equal(run.timedOut, false, `copyPages agotó el deadline: ${run.output}`);
+    assert.equal(run.status, 0, `fallo de copyPages: ${run.output}`);
+
+    //  -----  la salida observable lleva el prefijo y el aviso completo  -----
+    assert.ok(run.output.includes('[spa-build/create-gulp-tasks]'));
+    assert.ok(run.output.includes('Archivo vacío: src/pages/archivo-vacio.html'));
 });
 
 

@@ -346,6 +346,75 @@ export const runGulp = (projectRoot, taskNames, options = {}) => {
 
 
 /**
+ * --------------------------------------------------------------------------
+ * -----  `runGulpWithNullSource(projectRoot, taskName, relativePath)`  -----
+ * --------------------------------------------------------------------------
+ * - Ejecuta una tarea Gulp en un subproceso con una fuente vinyl nula (contents null) para disparar los avisos de validateFiles.
+ * @param {string} projectRoot - Raíz del proyecto temporal.
+ * @param {string} taskName - Nombre de la tarea a ejecutar.
+ * @param {string} relativePath - Ruta relativa del archivo nulo inyectado.
+ * @param {{ siteBase?: string, engine?: string, timeoutMs?: number }} [options] - Entorno y deadline.
+ * @return {{ status: number | null, signal: string | null, stdout: string, stderr: string, timedOut: boolean, output: string }} - `Resultado del subproceso`.
+ */
+export const runGulpWithNullSource = (projectRoot, taskName, relativePath, options = {}) => {
+
+    /** - `ruta absoluta del archivo nulo inyectado` */
+    const absolutePath = path.join(projectRoot, relativePath);
+
+    /** - `carpeta base del archivo nulo inyectado` */
+    const baseDir = path.dirname(absolutePath);
+
+    /** - `código del runner con src y dest sustituidos para inyectar el archivo nulo` */
+    const code = [
+        `import gulpModule from ${JSON.stringify(GULP_MODULE_URL)};`,
+        "import { Readable, Writable } from 'node:stream';",
+        'const gulp = gulpModule.default ?? gulpModule;',
+        'const realSrc = gulp.src.bind(gulp);',
+        'let injected = false;',
+        'gulp.src = (...args) => {',
+        '    if (injected) return realSrc(...args);',
+        '    injected = true;',
+        '    const fake = {',
+        `        path: ${JSON.stringify(absolutePath)},`,
+        `        base: ${JSON.stringify(baseDir)},`,
+        `        cwd: ${JSON.stringify(projectRoot)},`,
+        `        dirname: ${JSON.stringify(baseDir)},`,
+        `        relative: ${JSON.stringify(relativePath)},`,
+        '        contents: null,',
+        '        stat: undefined,',
+        '        isNull: () => true,',
+        '        isBuffer: () => false,',
+        '        isStream: () => false,',
+        '        isSymbolic: () => false,',
+        '        isDirectory: () => false,',
+        '    };',
+        '    return Readable.from([fake], { objectMode: true });',
+        '};',
+        'gulp.dest = () => new Writable({ objectMode: true, write(_file, _enc, cb) { cb(); } });',
+        `const { registerGulp } = await import(${JSON.stringify(pathToFileURL(REGISTER_GULP_PATH).href)});`,
+        "const config = (await import('./spa.config.js')).default;",
+        "const tasks = registerGulp({ projectRoot: process.cwd(), config });",
+        'try {',
+        '    await new Promise((resolve, reject) => {',
+        `        gulp.series(tasks[${JSON.stringify(taskName)}])((error) => {`,
+        '            if (error) reject(error);',
+        '            else resolve();',
+        '        });',
+        '    });',
+        '}',
+        'catch (error) {',
+        '    console.error(error);',
+        '    process.exitCode = 1;',
+        '}',
+    ].join('\n');
+
+    //  -----  ejecutar la tarea en un subproceso temporal  -----
+    return runNodeEval(projectRoot, code, options);
+};
+
+
+
+/**
  * ---------------------------------------------------------------
  * -----  `runNodeScript(projectRoot, scriptPath, options)`  -----
  * ---------------------------------------------------------------
