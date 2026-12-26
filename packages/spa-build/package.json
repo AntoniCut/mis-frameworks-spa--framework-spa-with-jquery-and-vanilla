@@ -10,7 +10,7 @@
         "./generate-markdown-shiki.js": "./src/generate-markdown-shiki.js"
     },
     "scripts": {
-        "test": "node --test"
+        "test": "node --test 'test/*.test.js'"
     },
     "engines": {
         "node": ">=24.0.0"
