@@ -8,9 +8,6 @@
 //  -----  tipos del paquete vanilla-spa-core  -----
 /// <reference path="../../../packages/vanilla-spa-core/types/vanilla-spa-core-package.d.ts" />
 
-//  -----  tipos del paquete spa-loading-effect  -----
-/// <reference path="../../../packages/spa-loading-effect/types/spa-loading-effect-package.d.ts" />
-
 //  -----  efecto de carga inicial (framework spa-loading-effect)  -----
 import { effectLoadingPage } from '@antonydevtech/spa-loading-effect';
 

@@ -5,32 +5,19 @@
 */
 
 
-//  -----  resolución de tipos para imports @antonydevtech/jquery-spa-core en checkJs  -----
-//  -----  `JquerySpaCoreStartOptions` vive solo en jquery-spa-core-start.d.js (@typedef)  -----
+//  -----  tipos públicos de @antonydevtech/jquery-spa-core  -----
 
 
-/// <reference path="./jquery-spa-core-start.d.js" />
+/** - `opciones que el sitio pasa a start() del core` */
+export interface JquerySpaCoreStartOptions {
 
+    /** - `true: carga ESM; false: fallback CDN clásico` */
+    isJQueryModule?: boolean;
 
-declare module '@antonydevtech/jquery-spa-core' {
-
-    /** - `arranque del motor jQuery + plugin SPA v6` */
-    export function start(options: JquerySpaCoreStartOptions): void;
-
+    /** - `registra el plugin y arranca la SPA del proyecto (spa.js)` */
+    initSpa: () => void;
 }
 
 
-declare module '@antonydevtech/jquery-spa-core/start.js' {
-
-    /** - `arranque del motor jQuery + plugin SPA v6` */
-    export function start(options: JquerySpaCoreStartOptions): void;
-
-}
-
-
-declare module '@antonydevtech/jquery-spa-core/libs/jquery-module/loader/load-jquery-ui-by-import.js' {
-
-    /** - `carga bajo demanda de un módulo jQuery UI` */
-    export function loadJQueryUILib(name: string): Promise<void>;
-
-}
+/** - `arranque del motor jQuery + plugin SPA v6` */
+export function start(options: JquerySpaCoreStartOptions): void;

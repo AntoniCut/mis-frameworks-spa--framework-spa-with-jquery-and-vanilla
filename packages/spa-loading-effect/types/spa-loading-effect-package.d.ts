@@ -5,23 +5,8 @@
 */
 
 
-//  -----  resolución de tipos para imports @antonydevtech/spa-loading-effect en checkJs  -----
+//  -----  tipos públicos de @antonydevtech/spa-loading-effect  -----
 
 
-/// <reference path="./spa-loading-effect.d.js" />
-
-
-declare module '@antonydevtech/spa-loading-effect' {
-
-    /** - `oculta el loader tras la primera ruta o timeout` */
-    export function effectLoadingPage(): void;
-
-}
-
-
-declare module '@antonydevtech/spa-loading-effect/effect-loading-page.js' {
-
-    /** - `oculta el loader tras la primera ruta o timeout` */
-    export function effectLoadingPage(): void;
-
-}
+/** - `oculta el loader tras la primera ruta o timeout` */
+export function effectLoadingPage(): void;

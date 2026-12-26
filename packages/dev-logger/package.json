@@ -10,10 +10,17 @@
         "url": "git+https://github.com/AntoniCut/mis-frameworks-spa--framework-spa-with-jquery-and-vanilla.git",
         "directory": "packages/dev-logger"
     },
+    "types": "./types/dev-logger-package.d.ts",
     "exports": {
         "./package.json": "./package.json",
-        ".": "./src/index.js",
-        "./global.js": "./src/global.js"
+        ".": {
+            "types": "./types/dev-logger-package.d.ts",
+            "default": "./src/index.js"
+        },
+        "./global.js": {
+            "types": "./types/global.d.ts",
+            "default": "./src/global.js"
+        }
     },
     "files": [
         "src",
