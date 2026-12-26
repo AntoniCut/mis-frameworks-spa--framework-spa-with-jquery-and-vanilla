@@ -75,11 +75,11 @@ const setupProject = (t, options) => {
  */
 const assertGulpOk = (run, context) => {
 
-    //  -----  comprobar que gulp terminó con código 0  -----
-    assert.equal(run.status, 0, `fallo de gulp en ${context}: ${run.output}`);
-
     //  -----  comprobar que gulp no agotó el deadline  -----
     assert.equal(run.timedOut, false, `gulp agotó el deadline en ${context}: ${run.output}`);
+
+    //  -----  comprobar que gulp terminó con código 0  -----
+    assert.equal(run.status, 0, `fallo de gulp en ${context}: ${run.output}`);
 };
 
 

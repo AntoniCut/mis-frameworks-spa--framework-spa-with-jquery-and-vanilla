@@ -14,7 +14,7 @@ Hay dos roles distintos y no conviene mezclarlos:
 
 Si se clona este mismo repo, los paquetes siguen siendo código local y se pueden editar. NPM no cambia eso: para que estén abstraídos hace falta un starter separado, o una carpeta `templates/` generada desde este repo.
 
-## Deltas al 2026-12-20
+## Deltas al 2026-12-26
 
 Las specs de publicación (17, 19, 20, 21, 22 y 23) dejaron cada paquete listo para npm con su tarball verificado y su `LICENSE`, `README.md` y `CHANGELOG.md`; el publish real lo corrió el dueño (los seis paquetes están publicados: `spa-server@0.1.0` el 2026-12-20 y `spa-build@0.1.0` el 2026-12-26). El snapshot de "Estado actual" de abajo es el de 2026-12-05 y se conserva como historia.
 
