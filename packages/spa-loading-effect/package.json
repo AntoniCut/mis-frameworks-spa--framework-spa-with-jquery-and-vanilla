@@ -1,6 +1,6 @@
 {
     "name": "@antonydevtech/spa-loading-effect",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Loader inicial de la SPA para el navegador: effectLoadingPage() funde #loader y #layout cuando carga la primera ruta",
     "keywords": [
         "spa",

@@ -3,6 +3,18 @@
 Versiones publicadas de `@antonydevtech/jquery-spa-core` en npm. La versión del
 paquete es independiente de la versión del demo de este repositorio.
 
+## 0.1.1 — 2026-12-26
+
+### Añadido
+
+- Tipos públicos normalizados en `types/jquery-spa-core-package.d.ts` como
+  módulo real (`JquerySpaCoreStartOptions` y `start`), sin `declare module`
+  ambiente.
+- `package.json` declara `"types"` y la condición `"types"` en `"exports"` para
+  `.` y `./start.js`.
+
+Sin cambios en la API ni en el comportamiento.
+
 ## 0.1.0 — 2026-12-13
 
 Primera versión estable.

@@ -3,6 +3,17 @@
 Versiones publicadas de `@antonydevtech/spa-loading-effect` en npm. La versión
 del paquete es independiente de la versión del demo de este repositorio.
 
+## 0.1.1 — 2026-12-26
+
+### Añadido
+
+- Tipos públicos normalizados en `types/spa-loading-effect-package.d.ts` como
+  módulo real (`effectLoadingPage`), sin `declare module` ambiente.
+- `package.json` declara `"types"` y la condición `"types"` en `"exports"` para
+  `.` y `./effect-loading-page.js`.
+
+Sin cambios en la API ni en el comportamiento.
+
 ## 0.1.0 — 2026-12-20
 
 Primera versión estable.

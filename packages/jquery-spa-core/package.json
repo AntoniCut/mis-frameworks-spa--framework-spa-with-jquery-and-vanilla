@@ -1,6 +1,6 @@
 {
     "name": "@antonydevtech/jquery-spa-core",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Motor SPA jQuery v6: plugin spaWithMethodLoadFromJQuery, loaders de jQuery y jQuery UI, y start() para el navegador",
     "keywords": [
         "jquery",
