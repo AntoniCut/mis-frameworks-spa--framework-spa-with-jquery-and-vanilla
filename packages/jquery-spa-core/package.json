@@ -19,10 +19,17 @@
         "url": "git+https://github.com/AntoniCut/mis-frameworks-spa--framework-spa-with-jquery-and-vanilla.git",
         "directory": "packages/jquery-spa-core"
     },
+    "types": "./types/jquery-spa-core-package.d.ts",
     "exports": {
         "./package.json": "./package.json",
-        ".": "./src/start.js",
-        "./start.js": "./src/start.js"
+        ".": {
+            "types": "./types/jquery-spa-core-package.d.ts",
+            "default": "./src/start.js"
+        },
+        "./start.js": {
+            "types": "./types/jquery-spa-core-package.d.ts",
+            "default": "./src/start.js"
+        }
     },
     "files": [
         "src",

@@ -18,10 +18,17 @@
         "url": "git+https://github.com/AntoniCut/mis-frameworks-spa--framework-spa-with-jquery-and-vanilla.git",
         "directory": "packages/spa-loading-effect"
     },
+    "types": "./types/spa-loading-effect-package.d.ts",
     "exports": {
         "./package.json": "./package.json",
-        ".": "./src/effect-loading-page.js",
-        "./effect-loading-page.js": "./src/effect-loading-page.js"
+        ".": {
+            "types": "./types/spa-loading-effect-package.d.ts",
+            "default": "./src/effect-loading-page.js"
+        },
+        "./effect-loading-page.js": {
+            "types": "./types/spa-loading-effect-package.d.ts",
+            "default": "./src/effect-loading-page.js"
+        }
     },
     "files": [
         "src",
