@@ -2,7 +2,7 @@
 
 Motor SPA para jQuery: el plugin **`spaWithMethodLoadFromJQuery`** (generación **v6**), los loaders de jQuery y jQuery UI, y `start()`. Carga vistas con `jQuery.load()`, resuelve rutas con un manifiesto ligero y trae **jQuery 4.1.0** y **jQuery UI 1.14.2** incluidos, sin peers ni instalación aparte.
 
-- Versión del paquete: **0.1.2**. Generación del plugin: **v6**.
+- Versión del paquete: **0.1.3**. Generación del plugin: **v6**.
 - Sin dependencias de runtime más allá de `@antonydevtech/dev-logger`.
 - Pensado para navegador con **import maps** (o un bundler ESM). No requiere Node en el cliente.
 
