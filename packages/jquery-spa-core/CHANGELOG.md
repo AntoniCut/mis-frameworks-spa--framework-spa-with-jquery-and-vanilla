@@ -3,6 +3,33 @@
 Versiones publicadas de `@antonydevtech/jquery-spa-core` en npm. La versión del
 paquete es independiente de la versión del demo de este repositorio.
 
+## 0.1.2 — 2026-12-27
+
+### Añadido
+
+- Tipos públicos del plugin v6 y de los globales jQuery en
+  `types/jquery-spa-core-package.d.ts`: `RouteManifestEntry`, `SpaPluginOptions`
+  (`routeManifest`, `routeModulesBase`, `base`, `draggable`, `libLoader`,
+  `pathThemes`), `JquerySpaCoreStartOptions` y `start`, con
+  `/// <reference types="jquery" />`.
+- Augmentación global de `JQuery` en
+  `src/plugins/spa-with-method-load-from-jquery/jquery-spa-plugin.d.ts`
+  (`spaWithMethodLoadFromJQuery(options: SpaPluginOptions): JQuery`) y de
+  `Window` (`$`, `jQuery` y `__spaFirstRouteLoaded`).
+- Dependencia solo de tipos `@types/jquery@^4.0.0`; el consumidor puede eliminar
+  su `types/globals.d.ts` local.
+- Test `test/public-types.test.js` que valida el contrato y compila un consumidor
+  temporal con `tsc` en variantes `@types/jquery` explícita y anidada.
+
+### Cambiado
+
+- `src/start.js` referencia el entry público de tipos y se elimina
+  `src/libs/jquery/jquery-global.d.ts`; `ConfigOptionsSPA` deriva de
+  `SpaPluginOptions`.
+- El README documenta los tipos públicos y los globales.
+
+Sin cambios en el runtime ni en el comportamiento.
+
 ## 0.1.1 — 2026-12-26
 
 ### Añadido
