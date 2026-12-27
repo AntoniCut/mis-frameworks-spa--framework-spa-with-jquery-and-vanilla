@@ -44,7 +44,8 @@
         "test": "node --test --experimental-test-module-mocks 'test/*.test.js'"
     },
     "dependencies": {
-        "@antonydevtech/dev-logger": "workspace:*"
+        "@antonydevtech/dev-logger": "workspace:*",
+        "@types/jquery": "catalog:"
     },
     "devDependencies": {
         "jsdom": "^31.2.0"

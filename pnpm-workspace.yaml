@@ -26,6 +26,8 @@ allowBuilds:
   sharp: true
 
 catalog:
+  '@types/jquery': ^4.0.0
+  '@types/jqueryui': ^1.12.24
   browser-sync: ^3.0.3
   del: ^8.0.1
   dotenv: ^16.4.7
