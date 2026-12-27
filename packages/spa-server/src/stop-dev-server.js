@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+
 /*
     *  --------------------------------------------------------------------------------  *
     *  -----  stop-dev-server.js  --  packages/spa-server/src/stop-dev-server.js  -----  *
@@ -17,7 +19,7 @@ import { createLogger } from '@antonydevtech/dev-logger';
 /** - `logger del cierre del servidor de desarrollo` */
 const log = createLogger({
     scope: 'spa-server/stop-dev-server',
-    version: '0.1.0',
+    version: '0.1.1',
 });
 
 
@@ -28,10 +30,11 @@ const DEV_SERVER_PORT = Number(process.env.DEV_SERVER_PORT || 9876);
 /** - `puertos candidatos: el de partida y los siguientes que prueba dev-server.js si está ocupado` */
 const DEV_SERVER_PORTS = getPortRange(DEV_SERVER_PORT);
 
-/** - `rutas relativas del comando que identifican dev-server: cubren el monorepo y node_modules` */
+/** - `rutas relativas del comando que identifican dev-server: monorepo, node_modules y bin público` */
 const DEV_SERVER_SCRIPTS = [
     'packages/spa-server/src/dev-server.js',
     'node_modules/@antonydevtech/spa-server/src/dev-server.js',
+    'node_modules/.bin/spa-server-dev',
 ];
 
 /** - `etiqueta legible de la instancia para los mensajes` */

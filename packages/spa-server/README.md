@@ -2,7 +2,7 @@
 
 Runtime local de la SPA: el servidor de desarrollo, el de preview y los módulos que comparten con el build —`site-base.js`, `engine-shell.js` y el cierre por puerto.
 
-- Versión del paquete: **0.1.0**.
+- Versión del paquete: **0.1.1**.
 - Requiere **Node >= 24** (ESM; la suite corre con `node --test`).
 - Dependencias de runtime: `@antonydevtech/dev-logger`, `browser-sync`, `dotenv` y `express`.
 
@@ -23,14 +23,33 @@ npm install --save-dev @antonydevtech/spa-server
 | `@antonydevtech/spa-server/stop-dev-server.js` | Detiene la instancia de desarrollo de este proyecto |
 | `@antonydevtech/spa-server/stop-preview-server.js` | Detiene la instancia de preview de este proyecto |
 
-Las entradas CLI se ejecutan con `node`:
+## Uso para consumidores
 
-```bash
-node node_modules/@antonydevtech/spa-server/src/dev-server.js
-node node_modules/@antonydevtech/spa-server/src/preview-server.js --open
-node node_modules/@antonydevtech/spa-server/src/stop-dev-server.js
-node node_modules/@antonydevtech/spa-server/src/stop-preview-server.js
+El paquete publica cuatro binarios en `node_modules/.bin`, sin rutas hardcodeadas a `node_modules`:
+
+| Bin | Qué hace |
+|---|---|
+| `spa-server-dev` | Levanta el servidor de desarrollo en el proyecto actual |
+| `spa-server-stop-dev` | Detiene la instancia de desarrollo de este proyecto |
+| `spa-server-preview` | Sirve `dist/`; acepta `--open` para abrir el navegador |
+| `spa-server-stop-preview` | Detiene la instancia de preview de este proyecto |
+
+En `package.json` del consumidor:
+
+```json
+{
+  "scripts": {
+    "serve:dev": "spa-server-dev",
+    "stop:dev": "spa-server-stop-dev",
+    "preview": "spa-server-preview --open",
+    "stop:preview": "spa-server-stop-preview"
+  }
+}
 ```
+
+También se pueden ejecutar directamente con `pnpm exec spa-server-dev` o `npx spa-server-dev` (y los otros tres bins).
+
+Las entradas por `exports` siguen disponibles si se prefiere invocarlas con `node`, pero la parada no reconoce un proceso lanzado con `-e`/`--eval`: usá los bins para arrancar y parar.
 
 ## Variables de entorno
 
@@ -51,7 +70,7 @@ Si el puerto de partida está ocupado, el servidor prueba los 19 siguientes; los
 - Opcional: `api/src/app.js` que exporte `createApp()` para montar la API en `{SITE_BASE}/api` (con `SITE_BASE` vacío, `/api`) en el dev server.
 - Opcional: archivos `.php`, que se ejecutan con `php-cgi` si está instalado.
 
-Los scripts de parada solo detienen el proceso que ejecuta el script del servidor **de este proyecto** —desde el monorepo (`packages/spa-server/src/...`) o desde el paquete instalado (`node_modules/@antonydevtech/spa-server/src/...`)— y cuyo `cwd` es el directorio del proyecto; usan `ss`, `ps` y `/proc` (Linux).
+Los scripts de parada solo detienen el proceso que ejecuta el servidor **de este proyecto** —lanzado con los bins (`node_modules/.bin/spa-server-dev` o `node_modules/.bin/spa-server-preview`, incluida la resolución de symlinks de pnpm), desde el monorepo (`packages/spa-server/src/...`) o desde el paquete instalado (`node_modules/@antonydevtech/spa-server/src/...`)— y cuyo `cwd` es el directorio del proyecto; rechazan procesos ajenos y la invocación con `-e`/`--eval`, y usan `ss`, `ps` y `/proc` (Linux).
 
 ## Tipos
 
