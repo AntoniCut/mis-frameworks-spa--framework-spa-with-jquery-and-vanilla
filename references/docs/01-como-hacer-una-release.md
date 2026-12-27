@@ -59,7 +59,7 @@ Un `PUT` rechazado **no deja rastro**: la versión sigue libre y se puede public
 
 ## Paso 0 — publicar en npm
 
-El release supone que la versión ya está en el registry. Publicar es el paso previo y tiene sus propias guardas.
+El release supone que la versión ya está en el registry. Publicar es el paso previo y tiene sus propias guardas. Los comandos por paquete y las verificaciones npm están en `references/docs/02-comandos-para-publicar-en-npm.md`.
 
 ```bash
 git switch main && git pull --ff-only
@@ -227,6 +227,7 @@ git fetch --prune
 ## Referencias
 
 - `AGENTS.md` — convenciones del repositorio y forma de trabajo.
+- `references/docs/02-comandos-para-publicar-en-npm.md` — comandos de test, dry-run, publish y verificación npm de los seis paquetes.
 - `references/arquitectura/01-publicacion-npm-y-starter.md` — publicación de los paquetes y starter.
 - `specs/17-publicacion-npm-dev-logger.md` — preparación de la primera publicación de `dev-logger`.
 - `specs/18-caracterizacion-jquery-spa-core.md` — suite de caracterización previa a publicar.

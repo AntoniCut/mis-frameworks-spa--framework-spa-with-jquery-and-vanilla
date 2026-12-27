@@ -37,7 +37,7 @@ Arrancamos la SPEC 22: caracterización y publicación de @antonydevtech/spa-ser
     Lee primero:
     - AGENTS.md (forma de trabajo ODD)
     - specs/21-publicacion-spa-loading-effect.md y references/plan/21-publicacion-spa-loading-effect.md (modelo a espejar)
-    - references/docs/como-hacer-una-release.md (publicación, tag y release)
+    - references/docs/01-como-hacer-una-release.md (publicación, tag y release)
     - packages/spa-server/ (estado actual del paquete)
 
     Reglas:
