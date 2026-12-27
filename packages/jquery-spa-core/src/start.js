@@ -9,8 +9,8 @@
 //  -----  tipos de arranque del core  -----
 /// <reference path="../types/jquery-spa-core-start.d.js" />
 
-//  -----  globals jQuery tras los loaders  -----
-/// <reference path="./libs/jquery/jquery-global.d.ts" />
+//  -----  tipos públicos: plugin y globals jQuery tras los loaders  -----
+/// <reference path="../types/jquery-spa-core-package.d.ts" />
 
 
 //  -----  logger de desarrollo del core  -----

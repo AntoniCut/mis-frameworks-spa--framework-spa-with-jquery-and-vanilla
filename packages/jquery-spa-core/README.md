@@ -81,7 +81,7 @@ $('#layout').spaWithMethodLoadFromJQuery({
 
 | Opción | Tipo | Por defecto | Qué hace |
 |---|---|---|---|
-| `routeManifest` | `RouteManifest[]` | `[]` | Manifiesto de rutas: `{ id, path, file }` |
+| `routeManifest` | `RouteManifestEntry[]` | `[]` | Manifiesto de rutas: `{ id, path, file }` |
 | `routeModulesBase` | `string` | `''` | Base desde la que se importan los módulos de ruta |
 | `base` | `string` | `''` | Prefijo público del sitio, sin `/` final |
 | `draggable` | `boolean` | `false` | Carga el widget `draggable` de jQuery UI |
@@ -89,6 +89,38 @@ $('#layout').spaWithMethodLoadFromJQuery({
 | `pathThemes` | `string` | derivado del paquete | Carpeta de temas de jQuery UI; se lee como `${pathThemes}/${tema}/jquery-ui.min.css` |
 
 `pathThemes` por defecto apunta a los temas que vienen en el paquete (`src/libs/jquery/ui/themes`), derivados de la ubicación del propio módulo.
+
+## Tipos públicos (TypeScript)
+
+El paquete publica sus tipos en `types/jquery-spa-core-package.d.ts` (campos `types` y `exports` del `package.json`), así que el proyecto consumidor no necesita copiar declaraciones ni mantener un `types/globals.d.ts`:
+
+- `SpaPluginOptions` — opciones de `spaWithMethodLoadFromJQuery()` (las seis de la tabla anterior, todas opcionales).
+- `RouteManifestEntry` — entrada del manifiesto de rutas: `{ id, path, file }`.
+- `JquerySpaCoreStartOptions` y `start()` — arranque del core.
+- Augmentación global de `JQuery` (`jQuery.fn`): `spaWithMethodLoadFromJQuery(options: SpaPluginOptions): JQuery`, encadenable con el resto de jQuery.
+- Augmentación global de `Window`: `$` y `jQuery` (`JQueryStatic`) y `__spaFirstRouteLoaded?: boolean`.
+
+`@types/jquery@^4.0.0` viaja en `dependencies` como dependencia **solo de tipos** (no agrega código de runtime): con `checkJs` + `strict` el consumidor usa `$`, `jQuery`, `window.$` y `window.jQuery` sin declararlos a mano.
+
+```js
+import { start } from '@antonydevtech/jquery-spa-core';
+
+const base = '/mi-sitio';
+
+/** @type {import('@antonydevtech/jquery-spa-core').SpaPluginOptions} */
+const options = {
+    routeManifest: [{ id: 'home', path: '/', file: 'route-home' }],
+    routeModulesBase: `${base}/app/routes`,
+    base,
+};
+
+start({
+    isJQueryModule: true,
+    initSpa: () => $('#layout').spaWithMethodLoadFromJQuery(options),
+});
+```
+
+Si el consumidor agrega `@types/jquery` a sus propias dependencias, conviene alinear la versión a `^4.0.0` para no dejar dos copias con globales duplicados. El tarball publica el rango resuelto (`^4.0.0`), no el protocolo `catalog:` del monorepo.
 
 ## Rutas internas
 
