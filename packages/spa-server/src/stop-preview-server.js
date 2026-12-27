@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+
 /*
     *  ----------------------------------------------------------------------------------------  *
     *  -----  stop-preview-server.js  --  packages/spa-server/src/stop-preview-server.js  -----  *
@@ -17,7 +19,7 @@ import { createLogger } from '@antonydevtech/dev-logger';
 /** - `logger del cierre del preview` */
 const log = createLogger({
     scope: 'spa-server/stop-preview-server',
-    version: '0.1.0',
+    version: '0.1.1',
 });
 
 
@@ -28,10 +30,11 @@ const PREVIEW_SERVER_PORT = Number(process.env.PREVIEW_SERVER_PORT || 8765);
 /** - `puertos candidatos: el de partida y los siguientes que prueba preview-server.js si está ocupado` */
 const PREVIEW_SERVER_PORTS = getPortRange(PREVIEW_SERVER_PORT);
 
-/** - `rutas relativas del comando que identifican preview-server: cubren el monorepo y node_modules` */
+/** - `rutas relativas del comando que identifican preview-server: monorepo, node_modules y bin público` */
 const PREVIEW_SERVER_SCRIPTS = [
     'packages/spa-server/src/preview-server.js',
     'node_modules/@antonydevtech/spa-server/src/preview-server.js',
+    'node_modules/.bin/spa-server-preview',
 ];
 
 /** - `etiqueta legible de la instancia para los mensajes` */

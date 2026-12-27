@@ -6,6 +6,7 @@
 
 
 import { execFile } from 'node:child_process';
+import { realpathSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
@@ -17,7 +18,7 @@ import { createLogger } from '@antonydevtech/dev-logger';
 /** - `logger del cierre de instancias` */
 const log = createLogger({
     scope: 'spa-server/stop-server-helpers',
-    version: '0.1.0',
+    version: '0.1.1',
 });
 
 
@@ -241,6 +242,52 @@ export const waitForProcessIdsToLeavePorts = async (ports, processIds, timeoutMs
 
 
 /**
+ * -----------------------------------------------
+ * -----  `getRealPathOrNull(targetPath)`  -----
+ * -----------------------------------------------
+ * - Resuelve la ruta real de un archivo siguiendo symlinks.
+ * @param {string} targetPath - Ruta a resolver.
+ * @return {string | null} - Ruta real o `null` si no se puede resolver.
+ */
+const getRealPathOrNull = (targetPath) => {
+
+    //  -----  intentar resolver la ruta real  -----
+    try {
+
+        //  -----  devolver la ruta con los symlinks resueltos  -----
+        return realpathSync(targetPath);
+    }
+    //  -----  si la ruta no existe o no se puede leer, devolver null  -----
+    catch {
+
+        //  -----  sin ruta real no hay coincidencia por symlink  -----
+        return null;
+    }
+};
+
+
+
+/**
+ * ---------------------------------------------------------
+ * -----  `isPathInsideProject(targetPath, projectRoot)`  -----
+ * ---------------------------------------------------------
+ * - Comprueba si una ruta resuelta está dentro de la raíz del proyecto.
+ * @param {string} targetPath - Ruta resuelta a comprobar.
+ * @param {string} projectRoot - Directorio del proyecto.
+ * @return {boolean} - `true` si la ruta está dentro del proyecto.
+ */
+const isPathInsideProject = (targetPath, projectRoot) => {
+
+    /** - `ruta relativa del proyecto al destino` */
+    const relativePath = path.relative(projectRoot, targetPath);
+
+    //  -----  aceptar la raíz o una ruta sin escape hacia el padre  -----
+    return relativePath === '' || (relativePath !== '..' && !relativePath.startsWith(`..${path.sep}`) && !path.isAbsolute(relativePath));
+};
+
+
+
+/**
  * -----------------------------------------------------------------------
  * -----  `isOwnServerCommand(argv, serverScripts, projectRoot)`  -----
  * -----------------------------------------------------------------------
@@ -318,8 +365,38 @@ const isOwnServerCommand = (argv, serverScripts, projectRoot) => {
         //  -----  el primer argumento que no es opción es el script ejecutado  -----
         if (!argument.startsWith('-')) {
 
-            //  -----  comparar por ruta resuelta exacta contra las rutas aceptadas  -----
-            return serverScripts.some((scriptPath) => path.resolve(projectRoot, argument) === path.resolve(projectRoot, scriptPath));
+            /** - `ruta del script ejecutado resuelta contra la raíz del proyecto` */
+            const candidatePath = path.resolve(projectRoot, argument);
+
+            //  -----  sólo cuentan las rutas dentro del proyecto  -----
+            if (!isPathInsideProject(candidatePath, projectRoot)) {
+
+                //  -----  una ruta fuera del proyecto es ajena  -----
+                return false;
+            }
+
+            /** - `ruta real del script ejecutado o null si no existe` */
+            const candidateRealPath = getRealPathOrNull(candidatePath);
+
+            //  -----  comparar por ruta exacta o por ruta real con symlinks resueltos  -----
+            return serverScripts.some((scriptPath) => {
+
+                /** - `ruta aceptada resuelta contra la raíz del proyecto` */
+                const acceptedPath = path.resolve(projectRoot, scriptPath);
+
+                //  -----  coincidencia exacta de la ruta del script  -----
+                if (candidatePath === acceptedPath) {
+
+                    //  -----  la ruta exacta es una ruta aceptada  -----
+                    return true;
+                }
+
+                /** - `ruta real de la ruta aceptada o null si no existe` */
+                const acceptedRealPath = getRealPathOrNull(acceptedPath);
+
+                //  -----  coincidencia de ruta real para symlinks de pnpm y node_modules  -----
+                return candidateRealPath !== null && acceptedRealPath !== null && candidateRealPath === acceptedRealPath;
+            });
         }
 
 

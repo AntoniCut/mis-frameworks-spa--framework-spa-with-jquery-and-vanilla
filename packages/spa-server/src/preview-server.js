@@ -1,7 +1,9 @@
+#!/usr/bin/env node
+
 /*
-    *  --------------------------------------------------------------  *
+    *  ------------------------------------------------------------------------------  *
     *  -----  preview-server.js  --  packages/spa-server/src/preview-server.js  -----  *
-    *  --------------------------------------------------------------  *
+    *  ------------------------------------------------------------------------------  *
 */
 
 
@@ -34,7 +36,7 @@ import { createLogger } from '@antonydevtech/dev-logger';
 /** - `logger del servidor de preview` */
 const log = createLogger({
     scope: 'spa-server/preview-server',
-    version: '0.1.0',
+    version: '0.1.1',
 });
 
 

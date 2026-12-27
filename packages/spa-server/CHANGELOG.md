@@ -3,6 +3,29 @@
 Versiones publicadas de `@antonydevtech/spa-server` en npm. La versión
 del paquete es independiente de la versión del demo de este repositorio.
 
+## 0.1.1 — 2026-12-27
+
+Preparada para publicación; el publish real lo corre el dueño con `npm login` y 2FA.
+
+### Añadido
+
+- Binarios públicos `spa-server-dev`, `spa-server-stop-dev`, `spa-server-preview` y
+  `spa-server-stop-preview` en `package.json`, sin rutas hardcodeadas a `node_modules`.
+- Shebang `#!/usr/bin/env node` y permiso de ejecución en los cuatro entrypoints.
+- Tests de bins: arranque y parada con los nuevos binarios, layout de pnpm con
+  symlinks y `realpath`, compatibilidad con las rutas anteriores y rechazo de
+  procesos ajenos y de `-e`/`--eval`.
+
+### Cambiado
+
+- Los stop scripts reconocen instancias lanzadas con `spa-server-dev` y
+  `spa-server-preview` (symlink de `node_modules/.bin` y resolución real de pnpm),
+  mantienen compatibilidad con `packages/spa-server/src/...` y
+  `node_modules/@antonydevtech/spa-server/src/...`, exigen `cwd === projectRoot` y
+  siguen rechazando procesos ajenos y la invocación con `-e`/`--eval`.
+- `README.md` documenta el uso con bins para consumidores.
+- Versión del logger a `0.1.1`, igual que la versión del paquete.
+
 ## 0.1.0 — 2026-12-20
 
 Primera versión estable.

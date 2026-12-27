@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+
 /*
     *  ----------------------------------------------------------------------  *
     *  -----  dev-server.js  --  packages/spa-server/src/dev-server.js  -----  *
@@ -46,7 +48,7 @@ import { createLogger } from '@antonydevtech/dev-logger';
 /** - `logger del servidor de desarrollo` */
 const log = createLogger({
     scope: 'spa-server/dev-server',
-    version: '0.1.0',
+    version: '0.1.1',
 });
 
 

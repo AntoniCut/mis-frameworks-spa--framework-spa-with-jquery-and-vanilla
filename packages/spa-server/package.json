@@ -1,6 +1,6 @@
 {
     "name": "@antonydevtech/spa-server",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Servidores de desarrollo y preview locales para la SPA: SITE_BASE, shell por motor, API opcional y parada por puerto",
     "keywords": [
         "spa",
@@ -20,6 +20,12 @@
         "type": "git",
         "url": "git+https://github.com/AntoniCut/mis-frameworks-spa--framework-spa-with-jquery-and-vanilla.git",
         "directory": "packages/spa-server"
+    },
+    "bin": {
+        "spa-server-dev": "./src/dev-server.js",
+        "spa-server-stop-dev": "./src/stop-dev-server.js",
+        "spa-server-preview": "./src/preview-server.js",
+        "spa-server-stop-preview": "./src/stop-preview-server.js"
     },
     "exports": {
         "./package.json": "./package.json",

@@ -1360,7 +1360,7 @@ test('stop-dev-server reconoce la instancia tras --env-file', { skip: STOP_SKIP_
 
 
 //  -----  A10: versión y scope del logger en los cinco archivos  -----
-test('los cinco createLogger usan version 0.1.0 con su scope', () => {
+test('los cinco createLogger usan version 0.1.1 con su scope', () => {
 
     //  -----  recorrer cada archivo con logger  -----
     for (const [fileName, scope] of LOGGER_FILES) {
@@ -1372,7 +1372,7 @@ test('los cinco createLogger usan version 0.1.0 con su scope', () => {
         assert.ok(source.includes(`scope: '${scope}'`), `${fileName} no declara el scope ${scope}`);
 
         //  -----  el logger usa la versión publicable del paquete  -----
-        assert.ok(source.includes("version: '0.1.0'"), `${fileName} no usa version: '0.1.0'`);
+        assert.ok(source.includes("version: '0.1.1'"), `${fileName} no usa version: '0.1.1'`);
     }
 });
 
