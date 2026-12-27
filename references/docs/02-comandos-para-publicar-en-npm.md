@@ -19,7 +19,8 @@ pnpm test
 - El publish real pide `npm login` + 2FA y lo ejecuta el dueño.
 - Si `npm view` devuelve 404 justo después del publish, esperá ~75 s y reintentá; no repitas el publish.
 - Orden por dependencias del workspace: `dev-logger`, `jquery-spa-core`, `vanilla-spa-core`, `spa-loading-effect`, `spa-server`, `spa-build`.
-- Versiones actuales en los `package.json` (2026-12-27), todas ya publicadas en npm: `dev-logger` `0.1.2`, `jquery-spa-core` `0.1.2`, `vanilla-spa-core` `0.1.0`, `spa-loading-effect` `0.1.1`, `spa-server` `0.1.0`, `spa-build` `0.1.0`. Para publicar una versión nueva: bump en `package.json` + `CHANGELOG.md` + `README.md` (si aplica), mergear en `main` limpia y actualizar las líneas `npm view` a la versión nueva.
+- Los seis `package.json` declaran `"readmeFilename": "README.md"`. `pnpm publish` no lo envía por su cuenta: sin ese campo el registry guarda `readmeFilename: ""` y npmjs.com muestra *This package does not have a README* aunque el tarball traiga `README.md` (le pasó a `jquery-spa-core` `0.1.2`). No lo borres al editar la metadata; con el campo, la página del paquete tarda unos minutos en reflejar el README por la caché del registry y de la web.
+- Versiones actuales en los `package.json` (2026-12-27), todas ya publicadas en npm: `dev-logger` `0.1.2`, `jquery-spa-core` `0.1.3`, `vanilla-spa-core` `0.1.0`, `spa-loading-effect` `0.1.1`, `spa-server` `0.1.0`, `spa-build` `0.1.0`. Para publicar una versión nueva: bump en `package.json` + `CHANGELOG.md` + `README.md` (si aplica), mergear en `main` limpia y actualizar las líneas `npm view` a la versión nueva.
 
 ## Comandos por paquete
 
@@ -35,14 +36,14 @@ npm view @antonydevtech/dev-logger versions --json
 npm view @antonydevtech/dev-logger dist-tags --json
 ```
 
-### `@antonydevtech/jquery-spa-core` (actual: `0.1.2`)
+### `@antonydevtech/jquery-spa-core` (actual: `0.1.3`)
 
 ```bash
 pnpm --filter @antonydevtech/jquery-spa-core test
 pnpm --filter @antonydevtech/jquery-spa-core publish --dry-run --access public
 pnpm --filter @antonydevtech/jquery-spa-core publish --access public
 
-npm view @antonydevtech/jquery-spa-core@0.1.2 version
+npm view @antonydevtech/jquery-spa-core@0.1.3 version
 npm view @antonydevtech/jquery-spa-core versions --json
 npm view @antonydevtech/jquery-spa-core dist-tags --json
 ```
