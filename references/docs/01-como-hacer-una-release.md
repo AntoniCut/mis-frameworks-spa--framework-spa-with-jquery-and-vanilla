@@ -180,6 +180,7 @@ git log --oneline -1 <tag>          # el commit publicado
 | Deprecar o despublicar `0.0.0-stage` | Es el placeholder del flujo de publicación con aprobación en dos pasos, no una versión propia | Ignorarlo |
 | `npm publish` falla con `E404` en el `PUT` | No es el paquete: es la credencial vencida (npm devuelve 404 en vez de 401/403) | `npm whoami` primero; si da 401, `npm login` |
 | Repetir el publish porque `npm view` todavía da 404 | Choca con la versión que el registry está procesando | Esperar ~75 s; el publish exitoso ya avisó "being processed" |
+| Falta `readmeFilename` en el `package.json` | npmjs.com muestra *This package does not have a README* aunque el tarball traiga `README.md`: `pnpm publish` envía `readme` y no `readmeFilename`, y el registry guarda `readmeFilename: ""` | Declarar `"readmeFilename": "README.md"` en el manifiesto antes de publicar; la versión publicada es inmutable y hay que bumpear (le pasó a `jquery-spa-core` `0.1.2`, corregido en `0.1.3`) |
 | Dry-run desde una rama de trabajo | `ERR_PNPM_GIT_NOT_CORRECT_BRANCH`: aborta antes de mostrar destino | Publicar y verificar desde `main`; `--no-git-checks` sólo para mirar |
 | Dry-run con cambios sin commitear | `ERR_PNPM_GIT_UNCLEAN`: mismo efecto | Commitear o stash antes; el dry-run no es la excepción |
 | `pnpm pack` | Deja el `.tgz` en la raíz del repo y aparece como archivo sin trackear | `--pack-destination /tmp` o moverlo antes de commitear |
