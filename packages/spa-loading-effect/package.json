@@ -12,6 +12,7 @@
     ],
     "author": "Antonio Francisco Cutillas García",
     "license": "ISC",
+    "readmeFilename": "README.md",
     "type": "module",
     "repository": {
         "type": "git",

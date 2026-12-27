@@ -3,6 +3,19 @@
 Versiones publicadas de `@antonydevtech/jquery-spa-core` en npm. La versión del
 paquete es independiente de la versión del demo de este repositorio.
 
+## 0.1.3 — 2026-12-27
+
+### Corregido
+
+- Metadato `readmeFilename` en `package.json` para que npmjs.com muestre el
+  README del paquete. El tarball publicado de `0.1.2` ya incluía `README.md`,
+  pero `pnpm publish` enviaba `readme` sin `readmeFilename` y el registry
+  guardaba `readmeFilename: ""`, así que la página del paquete decía *This
+  package does not have a README*. `0.1.2` es inmutable y queda sin README en
+  npmjs.com.
+
+Sin cambios en el runtime ni en la API.
+
 ## 0.1.2 — 2026-12-27
 
 ### Añadido

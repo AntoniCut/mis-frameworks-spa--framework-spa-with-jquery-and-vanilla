@@ -4,6 +4,7 @@
     "description": "Logger de desarrollo para navegador y Node: niveles, colores y banner sin dependencias",
     "author": "Antonio Francisco Cutillas García",
     "license": "ISC",
+    "readmeFilename": "README.md",
     "type": "module",
     "repository": {
         "type": "git",
