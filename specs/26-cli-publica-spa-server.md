@@ -1,7 +1,7 @@
 # SPEC 26 — CLI pública de `@antonydevtech/spa-server` (0.1.1)
 
-> **Estado:** Implementada (pendiente de revisión y publicación del dueño)
-> **Publicación:** preparada para `@antonydevtech/spa-server@0.1.1`; el publish real lo corre el dueño.
+> **Estado:** Implementada y publicada
+> **Publicación:** publicada en npm como `@antonydevtech/spa-server@0.1.1` el 2026-12-27 (PR #47 mergeada en `0f3f390`); tag `spa-server@0.1.1` y GitHub Release publicados.
 > **Depende de:** SPEC 22 implementada (`specs/22-publicacion-spa-server.md`)
 > **Fecha:** 2026-12-27
 > **Objetivo:** que un consumidor pueda arrancar y parar dev/preview sin rutas hardcodeadas a `node_modules`, mediante binarios públicos de `spa-server`, y que los stop scripts reconozcan instancias lanzadas con esos binarios.
@@ -62,7 +62,7 @@ Al invocar el paquete por sus exports públicos con `node --input-type=module -e
 - **D1** — La identidad del proceso se sigue decidiendo por `argv` exacto leído de `/proc/<pid>/cmdline`; se añade resolución de `realpath` para aceptar el symlink del bin (`.bin/spa-server-dev` → `node_modules/@antonydevtech/spa-server/src/dev-server.js` o la ruta real de pnpm), manteniendo la comparación exacta contra las rutas aceptadas del proyecto. Un proceso con `-e`/`--eval` o una ruta fuera del proyecto sigue siendo ajeno.
 - **D2** — Los bins de parada (`spa-server-stop-dev` y `spa-server-stop-preview`) ejecutan los stop scripts existentes; sólo los bins de servidor (`spa-server-dev` y `spa-server-preview`) forman parte de las rutas aceptadas por los stop scripts.
 - **D3** — La versión de logger sube a `0.1.1` en los cinco `createLogger`, igual que la versión del paquete, como establece la SPEC 22.
-- **D4** — No se toca `spa-build` ni los scripts del demo: el `workspace:*` de `spa-build` se reescribe al empaquetar y publicar `spa-server@0.1.1` queda en manos del dueño.
+- **D4** — No se toca `spa-build` ni los scripts del demo: el `workspace:*` de `spa-build` se reescribe al empaquetar y `spa-server@0.1.1` se publicó el 2026-12-27.
 
 ## Riesgos
 
@@ -71,9 +71,10 @@ Al invocar el paquete por sus exports públicos con `node --input-type=module -e
 
 ## Resultado
 
-Implementada en la rama `feat/cli-publica-spa-server` (sin commit; el dueño revisa y commitea):
+Implementada y publicada (PR #47 mergeada en `0f3f390`):
 
 - `package.json` en `0.1.1` con `bin` para los cuatro entrypoints; shebang y modo `755` en `dev-server.js`, `preview-server.js`, `stop-dev-server.js` y `stop-preview-server.js`; logger de los cinco archivos en `0.1.1`.
 - `stop-server-helpers.js` acepta la ruta exacta o el `realpath` de rutas dentro de `projectRoot` contra las rutas aceptadas; `stop-dev-server.js` y `stop-preview-server.js` suman `node_modules/.bin/spa-server-dev` y `node_modules/.bin/spa-server-preview` manteniendo las rutas antiguas, `cwd === projectRoot` y el rechazo de procesos ajenos y `-e`/`--eval`.
 - `test/bin.test.js` (6 tests nuevos): metadata `bin`/shebang/permisos, arranque y parada con bins de dev y preview, layout pnpm con symlink y `realpath`, rechazo de bin de otro proyecto y rechazo de `--input-type=module -e` con la ruta del bin.
 - Verificación: `pnpm --filter @antonydevtech/spa-server test` **64/64** exit 0 (RED previo 58/64); `pnpm typecheck` **1296** total y **43** en `spa-server` (mismo baseline, 0 errores nuevos); `pack --pack-destination /tmp` exit 0 con 13 archivos, entrypoints `-rwxr-xr-x`, `bin` en `package.json` y los cuatro shebangs; `publish --dry-run --access public --no-git-checks` exit 0 (`Skip publishing @antonydevtech/spa-server@0.1.1 (dry run)`); consumidor temporal en `mktemp -d` con el `.tgz`: `npm install` 205 paquetes exit 0, dev listo y `spa-server-stop-dev` exit 0 con instancia detenida, proceso terminado y puerto libre, preview con `--open` y `spa-server-stop-preview` exit 0 con instancia detenida, proceso terminado y puerto libre; `git diff --check` limpio.
+- Publicación y release: `@antonydevtech/spa-server@0.1.1` en npm (`latest`); tag anotado `spa-server@0.1.1` (16b32075, peeled `0f3f3903`) y GitHub Release `spa-server@0.1.1` publicados. Revisión nativa `review-369e390577480cd9` aprobada y acknowledgement quemado, con el advisory no bloqueante `R3-pnpm-bin-not-launched` como trabajo posterior. La página de npmjs.com muestra el fallo de README de la incidencia activa de npm (`npm/cli#10570`) aunque el registry y el tarball tienen el README y `readmeFilename` correctos. La prueba en el spike consumidor queda pendiente.

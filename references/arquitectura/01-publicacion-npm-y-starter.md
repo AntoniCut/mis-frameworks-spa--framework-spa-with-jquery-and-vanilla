@@ -16,15 +16,16 @@ Si se clona este mismo repo, los paquetes siguen siendo código local y se puede
 
 ## Deltas al 2026-12-26
 
-Las specs de publicación (17, 19, 20, 21, 22 y 23) dejaron cada paquete listo para npm con su tarball verificado y su `LICENSE`, `README.md` y `CHANGELOG.md`; el publish real lo corrió el dueño (los seis paquetes están publicados: `spa-server@0.1.0` el 2026-12-20 y `spa-build@0.1.0` el 2026-12-26). El snapshot de "Estado actual" de abajo es el de 2026-12-05 y se conserva como historia.
+Las specs de publicación (17, 19, 20, 21, 22 y 23) dejaron cada paquete listo para npm con su tarball verificado y su `LICENSE`, `README.md` y `CHANGELOG.md`; el publish real lo corrió el dueño (los seis paquetes están publicados: `spa-server@0.1.0` el 2026-12-20, `spa-server@0.1.1` el 2026-12-27 con bins públicos (SPEC 26) y `spa-build@0.1.0` el 2026-12-26). El snapshot de "Estado actual" de abajo es el de 2026-12-05 y se conserva como historia.
 
 - `@antonydevtech/dev-logger` → `0.1.1` (SPEC 17).
 - `@antonydevtech/jquery-spa-core` → `0.1.0` (SPEC 19).
 - `@antonydevtech/vanilla-spa-core` → `0.1.0` (SPEC 20).
 - `@antonydevtech/spa-loading-effect` → `0.1.0` (SPEC 21).
 - `@antonydevtech/spa-server` → `0.1.0` (SPEC 22): metadata, `LICENSE`, `README.md`, `CHANGELOG.md`, tarball de 13 archivos verificado y `catalog:`/`workspace:*` reescritos a versión en el tarball. Los stop scripts ya no dependen de la ruta del monorepo: identifican el proceso por ruta exacta del script resuelta contra `projectRoot` (`packages/spa-server/src/<script>.js` o `node_modules/@antonydevtech/spa-server/src/<script>.js`) y no tocan procesos señuelo. Publicado en npm el 2026-12-20 (tag `spa-server@0.1.0`, GitHub Release).
+- `@antonydevtech/spa-server` → `0.1.1` (SPEC 26): bins públicos `spa-server-dev`, `spa-server-stop-dev`, `spa-server-preview` y `spa-server-stop-preview`, shebang y permiso de ejecución en los cuatro entrypoints; los stop scripts reconocen los bins y el `realpath` de pnpm manteniendo las rutas antiguas, `cwd === projectRoot` y el rechazo de procesos ajenos y `-e`/`--eval`. Tarball de 13 archivos verificado. Publicado en npm el 2026-12-27 (tag `spa-server@0.1.1` sobre `0f3f390`, GitHub Release; PR #47).
 - `@antonydevtech/spa-build` → `0.1.0` (SPEC 23): metadata, `LICENSE`, `README.md`, `CHANGELOG.md`, logging con `dev-logger` `0.1.0` (scopes `spa-build/create-gulp-tasks` y `spa-build/generate-markdown-shiki`), tarball de 15 archivos verificado (dos `workspace:*` y once `catalog:` reescritos), dry-run e instalación fuera del repo con el pipeline real (`registerGulp` + `generateMarkdownShiki` + `build` en vanilla). Publicado en npm el 2026-12-26 (tag `spa-build@0.1.0` sobre `f3b64cb`, GitHub Release).
-- Quedan pendientes: migrar los consumidores del repo a la ruta instalada (`import.meta.resolve`, `bin`/exports; `spa-server` 0.1.1 prepara sus bins públicos en SPEC 26), el starter y el pipeline de estilos/scripts configurable (SPEC 24 → `0.2.0`). Los defaults de `build-paths.js` siguen apuntando a `packages/...`: un proyecto instalado desde npm declara `siteBase.packageFile` y `framework.*` en su `spa.config.js` (documentado en el README del paquete).
+- Quedan pendientes: migrar los consumidores del repo a la ruta instalada (`import.meta.resolve`, `bin`/exports; `spa-server` `0.1.1` ya publica sus bins públicos en SPEC 26), el starter y el pipeline de estilos/scripts configurable (SPEC 24 → `0.2.0`). Los defaults de `build-paths.js` siguen apuntando a `packages/...`: un proyecto instalado desde npm declara `siteBase.packageFile` y `framework.*` en su `spa.config.js` (documentado en el README del paquete).
 
 ## Estado actual
 

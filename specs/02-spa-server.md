@@ -1,7 +1,7 @@
 # SPEC 02 — `@antonydevtech/spa-server`
 
 > **Estado:** Implementado
-> **Publicación:** publicada en npm como `@antonydevtech/spa-server@0.1.0` (SPEC 22, `specs/22-publicacion-spa-server.md`), 2026-12-20; tag `spa-server@0.1.0` sobre `8fb2d30` y GitHub Release publicados. `0.1.1` preparada para publicación con bins públicos (SPEC 26, `specs/26-cli-publica-spa-server.md`).
+> **Publicación:** publicada en npm como `@antonydevtech/spa-server@0.1.0` (SPEC 22, `specs/22-publicacion-spa-server.md`), 2026-12-20; tag `spa-server@0.1.0` sobre `8fb2d30` y GitHub Release publicados. `0.1.1` publicada en npm el 2026-12-27 (SPEC 26, `specs/26-cli-publica-spa-server.md`); tag `spa-server@0.1.1` sobre `0f3f390` y GitHub Release publicados.
 > **Depende de:** SPEC 01 implementada (`specs/01-assets-en-src.md`)
 > **Referencia:** SPEC 02 en `specs/arquitectura/01-framework-en-paquetes.md`
 > **Fecha:** 2026-11-22
@@ -124,4 +124,4 @@ Contratos existentes:
 - `package.json` declara los bins `spa-server-dev`, `spa-server-stop-dev`, `spa-server-preview` y `spa-server-stop-preview`.
 - Los cuatro entrypoints empiezan con `#!/usr/bin/env node` y tienen permiso de ejecución.
 - Los stop scripts reconocen los bins (`node_modules/.bin/...` y `realpath` de pnpm) además de las rutas antiguas, manteniendo `cwd === projectRoot` y el rechazo de procesos ajenos y `-e`/`--eval`.
-- Versión del paquete y del logger preparadas en `0.1.1`; el detalle y la verificación viven en `specs/26-cli-publica-spa-server.md`.
+- Versión del paquete y del logger publicadas en `0.1.1`; el detalle y la verificación viven en `specs/26-cli-publica-spa-server.md`.

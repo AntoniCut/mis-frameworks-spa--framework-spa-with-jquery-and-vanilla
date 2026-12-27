@@ -20,7 +20,7 @@ pnpm test
 - Si `npm view` devuelve 404 justo después del publish, esperá ~75 s y reintentá; no repitas el publish.
 - Orden por dependencias del workspace: `dev-logger`, `jquery-spa-core`, `vanilla-spa-core`, `spa-loading-effect`, `spa-server`, `spa-build`.
 - Los seis `package.json` declaran `"readmeFilename": "README.md"`. `pnpm publish` no lo envía por su cuenta: sin ese campo el registry guarda `readmeFilename: ""` y npmjs.com muestra *This package does not have a README* aunque el tarball traiga `README.md` (le pasó a `jquery-spa-core` `0.1.2`). No lo borres al editar la metadata; con el campo, la página del paquete tarda unos minutos en reflejar el README por la caché del registry y de la web.
-- Versiones actuales en los `package.json` (2026-12-27), todas ya publicadas en npm: `dev-logger` `0.1.2`, `jquery-spa-core` `0.1.3`, `vanilla-spa-core` `0.1.0`, `spa-loading-effect` `0.1.1`, `spa-server` `0.1.0`, `spa-build` `0.1.0`. Para publicar una versión nueva: bump en `package.json` + `CHANGELOG.md` + `README.md` (si aplica), mergear en `main` limpia y actualizar las líneas `npm view` a la versión nueva.
+- Versiones actuales en los `package.json` (2026-12-27), todas ya publicadas en npm: `dev-logger` `0.1.2`, `jquery-spa-core` `0.1.3`, `vanilla-spa-core` `0.1.0`, `spa-loading-effect` `0.1.1`, `spa-server` `0.1.1`, `spa-build` `0.1.0`. Para publicar una versión nueva: bump en `package.json` + `CHANGELOG.md` + `README.md` (si aplica), mergear en `main` limpia y actualizar las líneas `npm view` a la versión nueva.
 
 ## Comandos por paquete
 
@@ -72,14 +72,14 @@ npm view @antonydevtech/spa-loading-effect versions --json
 npm view @antonydevtech/spa-loading-effect dist-tags --json
 ```
 
-### `@antonydevtech/spa-server` (actual: `0.1.0`)
+### `@antonydevtech/spa-server` (actual: `0.1.1`)
 
 ```bash
 pnpm --filter @antonydevtech/spa-server test
 pnpm --filter @antonydevtech/spa-server publish --dry-run --access public
 pnpm --filter @antonydevtech/spa-server publish --access public
 
-npm view @antonydevtech/spa-server@0.1.0 version
+npm view @antonydevtech/spa-server@0.1.1 version
 npm view @antonydevtech/spa-server versions --json
 npm view @antonydevtech/spa-server dist-tags --json
 ```

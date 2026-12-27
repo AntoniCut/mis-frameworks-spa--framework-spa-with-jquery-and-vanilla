@@ -1,6 +1,6 @@
 # Plan — CLI pública de `@antonydevtech/spa-server` (0.1.1)
 
-> Estado: implementado (2026-12-27; sin commit, pendiente de revisión del dueño)
+> Estado: implementado, publicado y con release (2026-12-27)
 > Spec: `specs/26-cli-publica-spa-server.md`
 > Rama: `feat/cli-publica-spa-server`
 
@@ -33,7 +33,7 @@ packages/spa-server/
     bin.test.js                   (bins, arranque/parada con bins y symlink pnpm, rechazos)
 specs/
   26-cli-publica-spa-server.md
-  02-spa-server.md                (nota de publicación 0.1.1 preparada)
+  02-spa-server.md                (actualización SPEC 26: 0.1.1 publicada)
 references/plan/26-cli-publica-spa-server.md
 odd/tasks/26-cli-publica-spa-server.md
 ```
@@ -75,4 +75,4 @@ Más la prueba en un `mktemp -d` fuera del repo con el `.tgz`.
 - **T5 (tarball)**: `pnpm --filter @antonydevtech/spa-server pack --pack-destination /tmp` exit 0; `antonydevtech-spa-server-0.1.1.tgz` con 13 archivos, los cuatro entrypoints `-rwxr-xr-x`, `bin` y `version: 0.1.1` en el `package.json` del tarball, shebangs `#!/usr/bin/env node` en los cuatro, dependencias reescritas (`dev-logger` 0.1.2, `browser-sync` ^3.0.3, `dotenv` ^16.4.7, `express` ^5.1.0).
 - **T5 (dry-run)**: `pnpm --filter @antonydevtech/spa-server publish --dry-run --access public --no-git-checks` exit 0 (`Skip publishing @antonydevtech/spa-server@0.1.1 (dry run)`).
 - **T5 (consumidor temporal)**: `mktemp -d` + `npm install /tmp/antonydevtech-spa-server-0.1.1.tgz` (205 paquetes, exit 0); `spa-server-dev` + `spa-server-stop-dev`: listo exit 0, stop exit 0 (`Instancia de desarrollo detenida`), proceso terminado exit 0, puerto libre exit 0; `spa-server-preview --open` (con `xdg-open` falso en `PATH`) + `spa-server-stop-preview`: listo exit 0, stop exit 0 (`Instancia de preview detenida`), proceso terminado exit 0, puerto libre exit 0.
-- Sin commit, push, tag, release ni publish real; spike y `spa-build` intactos.
+- **Cierre**: PR #47 mergeada en `main` (`0f3f390`); `@antonydevtech/spa-server@0.1.1` publicada en npm (`latest`) por el dueño; tag anotado `spa-server@0.1.1` (`16b32075`, peeled `0f3f3903`) y GitHub Release publicados; revisión nativa `review-369e390577480cd9` aprobada con acknowledgement quemado (advisory no bloqueante `R3-pnpm-bin-not-launched`); documentación de publicación actualizada; prueba en el spike consumidor pendiente; `spa-build` intacto.

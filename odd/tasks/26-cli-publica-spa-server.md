@@ -2,7 +2,7 @@
 
 Objetivo, alcance y criterios: `specs/26-cli-publica-spa-server.md` (fuente de verdad, no se copia aquí).
 Plan: `references/plan/26-cli-publica-spa-server.md`.
-Rama: `feat/cli-publica-spa-server`. Entrega: sin commit; el usuario revisa. Verificación: tests del paquete, typecheck, pack + `tar -tzf`, `publish --dry-run --access public --no-git-checks`, consumidor temporal en `mktemp -d` y `git diff --check`.
+Rama: `feat/cli-publica-spa-server`. Estado: PR #47 mergeada en `main` (`0f3f390`), `@antonydevtech/spa-server@0.1.1` publicada en npm (`latest`), tag anotado `spa-server@0.1.1` y GitHub Release publicados (2026-12-27). Verificación: tests del paquete, typecheck, pack + `tar -tzf`, `publish --dry-run --access public --no-git-checks`, consumidor temporal en `mktemp -d` y `git diff --check`.
 
 ## Specs
 
@@ -19,6 +19,7 @@ Rama: `feat/cli-publica-spa-server`. Entrega: sin commit; el usuario revisa. Ver
 - [x] T3 — S1, S2 — inline — bins, shebang, permisos y matcher de stop con realpath.
 - [x] T4 — S4 — inline — release 0.1.1, README, CHANGELOG y referencias.
 - [x] T5 — S5 — inline — verificación completa y cierre.
+- [x] T6 — S1-S5 — dueño — publicación de `0.1.1` en npm, tag `spa-server@0.1.1`, GitHub Release y documentación de cierre.
 
 ## Log
 
@@ -62,3 +63,4 @@ Límites:
 - L4 (2026-12-27, T3): `package.json` con `bin` para los cuatro entrypoints; shebang `#!/usr/bin/env node` y modo `755` en `dev-server.js`, `preview-server.js`, `stop-dev-server.js` y `stop-preview-server.js`; `stop-server-helpers.js` compara ruta exacta o `realpath` (con la ruta candidata dentro de `projectRoot`); stop scripts suman `node_modules/.bin/spa-server-dev` y `node_modules/.bin/spa-server-preview` manteniendo las rutas antiguas. `pnpm --filter @antonydevtech/spa-server test`: **64/64** exit 0.
 - L5 (2026-12-27, T4): versión del paquete y de los cinco `createLogger` a `0.1.1`; A10 actualizado a `0.1.1`; `CHANGELOG.md` con entrada `0.1.1`; `README.md` con sección de uso para consumidores (bins, scripts y advertencia de `-e`/`--eval`); `specs/02-spa-server.md` con actualización SPEC 26; `references/arquitectura/01-publicacion-npm-y-starter.md` con nota de bins preparados. `pnpm typecheck`: 1296 totales / 43 en `spa-server` (sin errores nuevos).
 - L6 (2026-12-27, T5): verificación completa. `pnpm --filter @antonydevtech/spa-server test` 64/64 exit 0; `pnpm typecheck` 1296/43 (baseline); `pack --pack-destination /tmp` exit 0, tarball de 13 archivos con entrypoints `-rwxr-xr-x`, `bin` y shebangs; `publish --dry-run --access public --no-git-checks` exit 0 (`Skip publishing @antonydevtech/spa-server@0.1.1 (dry run)`); consumidor temporal en `mktemp -d` con el `.tgz`: `npm install` 205 paquetes exit 0, dev y preview listos, `spa-server-stop-dev`/`spa-server-stop-preview` exit 0 con instancia detenida, proceso terminado y puerto libre; `git diff --check` limpio. Sin commit, push, tag, release ni publish real; spike y `spa-build` intactos. Detenido a la espera de revisión del dueño.
+- L7 (2026-12-27, cierre T6): PR #47 mergeada en `main` = `0f3f390`; `@antonydevtech/spa-server@0.1.1` publicada en npm (`latest`) por el dueño; tag anotado `spa-server@0.1.1` (`16b32075`, peeled `0f3f3903`) pusheado y GitHub Release `spa-server@0.1.1` publicado (no draft/prerelease). Revisión nativa `review-369e390577480cd9` aprobada con acknowledgement quemado; advisory no bloqueante `R3-pnpm-bin-not-launched` queda como trabajo posterior. La página de npmjs.com muestra el fallo de README de la incidencia activa de npm (`npm/cli#10570`) aunque registry y tarball tienen README y `readmeFilename` correctos. Documentación actualizada: `references/docs/02-comandos-para-publicar-en-npm.md` (`spa-server` `0.1.1`), `specs/26`, plan 26, `specs/02`, arquitectura y CHANGELOG de `0.1.1` como publicada. Prueba en el spike consumidor pendiente.

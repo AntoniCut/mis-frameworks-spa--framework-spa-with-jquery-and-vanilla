@@ -5,7 +5,7 @@ del paquete es independiente de la versión del demo de este repositorio.
 
 ## 0.1.1 — 2026-12-27
 
-Preparada para publicación; el publish real lo corre el dueño con `npm login` y 2FA.
+Publicada el 2026-12-27 (tag `spa-server@0.1.1`, GitHub Release).
 
 ### Añadido
 
